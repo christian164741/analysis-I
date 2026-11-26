@@ -1,0 +1,557 @@
+\section{Grundlagen der komplexen Zahlen }
+
+\begin{center}
+	\fbox{\parbox  {65mm} {
+			\begin{center}
+				Definition: komplexe Zahlen:\\
+			\end{center}
+			\begin{center}
+				$ \mathbb{C}:=\{x+y\mathrm{i}\mid x,y\in\mathbb{R}\},\qquad \mathrm{i}^2=-1$
+			\end{center}
+			
+	}}
+\end{center}
+In $\mathbb{C}$ gelten die gewohnten Grundrechenregeln; außerdem ist die Division durch jede von null verschiedene komplexe Zahl möglich.\vspace*{2mm}\\
+Beispiel:\\
+\textbullet $ \;\;(7+6\mathrm{i})+(1+1\mathrm{i})=(7+1)+(6\mathrm{i}+1\mathrm{i})=8+7\mathrm{i} \in  \mathbb{C}$\\
+\textbullet $ \;\;(1+2\mathrm{i}) (2+1\mathrm{i})=2+1\mathrm{i}+4\mathrm{i}+2\mathrm{i}^2=2+5\mathrm{i}+2(-1)=0+5\mathrm{i}=5\mathrm{i} \in  \mathbb{C}$\\
+\textbullet $ \;\;7+0\mathrm{i}=7 \in \mathbb{R}\subset  \mathbb{C} $\\
+\textbullet $\;\; 0+6\mathrm{i} \in  \mathbb{C} $\\
+\begin{center}
+	\fbox{\parbox  {65mm} {
+			\begin{center}
+				Definition: Realteil\\
+				$ \mathrm{Re}: \mathbb{C}\longrightarrow \mathbb{R} \text{ mit } \mathrm{Re}(x+\mathrm{i}y)=x $
+			\end{center}
+			\begin{center}
+				Definition: Imaginärteil\\
+				$ \mathrm{Im}: \mathbb{C}\longrightarrow \mathbb{R} \text{ mit } \mathrm{Im}(x+\mathrm{i}y)=y $
+				
+			\end{center}
+	}}
+\end{center}
+Beispiel:\\
+\textbullet$ \;\;\mathrm{Re}(7+6\mathrm{i})=7 $\\
+\textbullet$ \;\; \mathrm{Im}(7+6\mathrm{i})=6 $\vspace*{4mm}\\
+\newpage
+\noindent
+Darstellung in der Gaußschen Zahlenebene:\\
+\begin{center}
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (0,7) grid (8,0);
+		% x-Achse
+		\draw[->] (0,0) -- (8,0) node[below,xshift=-1em] {$\mathrm{Re}$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {1,...,7}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		%\foreach \x in {1,...,3}
+		%\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,0) -- (0,7) node[left,yshift=-4em,xshift=-1em] {$\mathrm{Im}$};%node[above left]
+		%Zahlen auf y-Achse
+		%\foreach \y in {-1,...,-1}
+		%\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,6}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		\draw[->] (0,0) -- (7,6) node[yshift=1em]{\footnotesize $z=7+6\mathrm{i}$};
+		
+		
+		%\draw[thick,color=black] plot[samples=200, domain=2:7] 
+		%(\x,{\x-1}) node[below, xshift=1em]{$g(x)$};
+		
+		
+		
+	\end{tikzpicture}\\
+\end{center}
+Interpretation: Darstellung als Punkt $ (7,6) $ oder als Vektor $ \binom{7}{6} $\vspace*{4mm}\\
+Addition von komplexen Zahlen ist gleich der Addition der Vektoren $ \binom{5}{2}+\binom{2}{4} $.\\
+$ (5+2\mathrm{i})+(2+4\mathrm{i})=(7+6\mathrm{i}) $\\
+\begin{center}
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (0,7) grid (8,0);
+		% x-Achse
+		\draw[->] (0,0) -- (8,0) node[below,xshift=-1em] {$Re$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {1,...,7}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		%\foreach \x in {1,...,3}
+		%\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,0) -- (0,7) node[left,yshift=-4em,xshift=-1em] {$\mathrm{Im}$};%node[above left]
+		%Zahlen auf y-Achse
+		%\foreach \y in {-1,...,-1}
+		%\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,6}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		\draw[->] (0,0) -- (7,6) node[yshift=1em]{\footnotesize $7+6i$};
+		\draw[->] (0,0) -- (5,2) node[yshift=-1em]{\footnotesize $5+2i$};
+		\draw[->] (0,0) -- (2,4) node[yshift=1em]{\footnotesize $2+4i$};
+		\draw[->,color=blue,dashed] (5,2) -- (7,6) ;
+		%\draw[thick,color=black] plot[samples=200, domain=2:7] 
+		%(\x,{\x-1}) node[below, xshift=1em]{$g(x)$};
+		
+		
+		
+	\end{tikzpicture}\\
+\end{center}
+\begin{center}
+	\fbox{\parbox  {80mm} {
+			\begin{center}
+				Betrag einer komplexen Zahl\vspace*{2mm}\\
+				$  |\cdot|:\mathbb{C}\longrightarrow [0,\infty) \text{ mit } |x+\mathrm{i}y|=\sqrt{x^2+y^2} $
+			\end{center}
+	}}
+\end{center}
+Beispiel:\\
+$ |7+6\mathrm{i}|=\sqrt{7^2+6^2}=\sqrt{85} $\\
+\begin{center}
+	\fbox{\parbox  {80mm} {
+			\begin{center}
+				Konjugation einer komplexen Zahl \vspace*{2mm}\\
+				$  z\longmapsto\overline z\text{ mit }\overline{(x+\mathrm{i}y)}=(x-\mathrm{i}y) $
+			\end{center}
+	}}
+\end{center}
+Beispiel:\vspace*{2mm}\\
+$\overline{(3+3\mathrm{i})}=(3-3\mathrm{i})$\\
+\begin{center}
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-4);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$\mathrm{Re}$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-4) -- (0,4) node[left,yshift=-1em] {$\mathrm{Im}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-3,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		\draw[thick,color=black,->] plot[samples=200, domain=0:3] 
+		(\x,{-1*\x}) node[below, xshift=0.8em] {$\overline{(3+3\mathrm{i})}$};
+		
+		\draw[thick,color=blue,->] plot[samples=200, domain=0:3] 
+		(\x,{\x}) node[below, xshift=1em]{$3+3\mathrm{i}$};
+		
+		
+		
+	\end{tikzpicture}\\
+\end{center}
+Die Konjugation einer komplexen Zahl entspricht der Spiegelung des Vektors  an der Re-Achse.\\
+\subsection{Aufgabe 1 zu Grundlagen der komplexen Zahlen }
+
+Skiziere die folgende Menge in die Gaußsche Zahlenebene:\\
+\begin{align*}
+	\mathbb{A}= \{z \in  \mathbb{C}\;|\; 1\leq|z| \leq 4\}\cap\{z\in  \mathbb{C}\;|\; \mathrm{Re}(z)\geq 1\}
+\end{align*}
+Zuerst für $ z=x+\mathrm{i}y $, $ |z|=\sqrt{x^2+y^2} $ und für $ \mathrm{Re}(z)=x$ einsetzen.\\
+\begin{align*}
+	\Leftrightarrow\mathbb{A}= \{x+\mathrm{i}y \in  \mathbb{C}\;|\; 1\leq \sqrt{x^2+y^2} \leq 4\}\cap\{x+\mathrm{i}y\in  \mathbb{C}\;|\; x\geq 1\}
+\end{align*}
+Zur Darstellung in die Zahlenebene benötigt man die Kreisgleichung.\\
+\begin{center}
+	\fbox{\parbox  {60mm} {
+			\begin{center}
+				Kreisgleichung
+			\end{center}
+			\begin{align*}
+				(x-x_0)^2+(y-y_0)^2=r^2\\
+				\scriptscriptstyle \text{Radius }=r \text{ Mittelpunkt= }\scriptscriptstyle (x_0,y_0)
+			\end{align*}
+			%	$\scriptscriptstyle r \overset{\wedge}{=} \text{Radius } \text{ Mittelpunkt= }\scriptscriptstyle (x_0,y_0)  $
+	}}
+\end{center}
+Dann gilt:\\
+\begin{align*}
+	\sqrt{(x-0)^2+(y-0)^2}=4\Leftrightarrow (x-0)^2+(y-0)^2=4^2\Rightarrow \text{ Kreis mit } r=4 \text{ vom Mittelpunkt } (0,0)\\
+\end{align*}
+Da $x\geq1$ gilt, ist $|z|=\sqrt{x^2+y^2}\geq1$ automatisch erfüllt. Gesucht ist also der Teil der abgeschlossenen Kreisscheibe $x^2+y^2\leq16$ rechts der Geraden $x=1$.\par
+
+\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+		
+		% Kreisring: 1 <= |z| <= 4
+		\fill[blue!55, even odd rule]
+		(0,0) circle (4)
+		(0,0) circle (1);
+		
+		% Halbebene: Re(z) >= 1
+		\fill[green!45]
+		(1,-6) rectangle (6,6);
+		
+		% Schnittmenge A: rot hervorheben
+		\begin{scope}
+			\clip (1,-6) rectangle (6,6);
+			\fill[red!75, even odd rule]
+			(0,0) circle (4)
+			(0,0) circle (1);
+		\end{scope}
+		
+		% Gitternetz
+		\draw[step=1cm, very thin, color=gray!40]
+		(-6,-6) grid (6,6);
+		
+		% Achsen
+		\draw[->] (-6,0) -- (6.2,0)
+		node[right] {$\mathrm{Re}$};
+		\draw[->] (0,-6) -- (0,6.2)
+		node[above] {$\mathrm{Im}$};
+		
+		% Achsenbeschriftung
+		\foreach \x in {-5,-4,-3,-2,-1,1,2,3,4,5}
+		\draw (\x,0.08) -- (\x,-0.08)
+		node[below] {\small $\x$};
+		
+		\foreach \y in {-5,-4,-3,-2,-1,1,2,3,4,5}
+		\draw (0.08,\y) -- (-0.08,\y)
+		node[left] {\small $\y$};
+		
+		% Ursprung
+		\node[below right] at (0,0) {$0$};
+		
+		% Beschriftungen
+		\node[blue!80!black] at (-3.2,4.0)
+		{$1\leq\sqrt{x^2+y^2}\leq4$};
+		
+		\node[green!40!black] at (2.6,5.0)
+		{$x\geq1$};
+		
+		\node[black] at (2.5,1.0) {\Large $A$};
+		
+	\end{tikzpicture}
+\end{center}
+
+
+
+
+
+\subsection{Aufgabe 2 zu Grundlagen der komplexen Zahlen}
+
+Skiziere die folgende Menge in die Gaußsche Zahlenebene:\\
+\begin{align*}
+	\mathbb{A}=\{z \in \mathbb{C}\;|\;|\mathrm{Im}(z)|\leq 2\cdot|\mathrm{Re}(z)|\}\cap\{z\in \mathbb{C}\;|\;|z|\leq 1 \}
+\end{align*}
+Zuerst für $ z=x+\mathrm{i}y $, $ \mathrm{Im}(z)=y $ und $ \mathrm{Re}(z)=x$ und $ |z|=\sqrt{x^2+y^2} $ ersetzen.\\
+\begin{align*}
+	\mathbb{A}=\{x+\mathrm{i}y \in \mathbb{C}\;|\;|y|\leq 2\cdot|x|\}\cap\{x+\mathrm{i}y\in \mathbb{C}\;|\;\sqrt{x^2+y^2}\leq 1 \}
+\end{align*}
+Vorgehensweise:\\
+\textbullet \;\;Zeichne die Menge $|y|\leq 2\cdot|x| $im I.Quadranten:\\
+\begin{quote}
+	Es gilt: $ y\leq2x  $\\	
+	Zeichne zuerst die Menge: $ y=2x $ \\
+	Wähle einen Punkt für die, die Gleichung $ y\leq2x $ gilt:\\Für den  Punkt$P=(1,1)  $ erhält man $1\leq2\cdot1  $, deshalb ist die Menge unterhalb der Geraden.\\
+	
+	\begin{center}
+		\begin{tikzpicture}
+			\filldraw [red,opacity=0.5] (0,0)--(1,2)--(2,4)--(4,4)--(4,0)--(0,0);
+			% Gitternetzlinien
+			\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-2);
+			% x-Achse
+			\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$\mathrm{Re}$}; 
+			%Zahlen auf x-Achse
+			\foreach \x in {-3,...,-1}
+			\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+			\foreach \x in {1,...,3}
+			\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+			% y-Achse 
+			\draw[->] (0,-2) -- (0,4) node[left,yshift=-1em] {$\mathrm{Im}$};%node[above left]
+			%Zahlen auf y-Achse
+			\foreach \y in {-1,...,-1}
+			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+			\foreach \y in {1,...,3}
+			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+			%Ursprung
+			\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+			
+			\draw[thick,color=black] plot[samples=200, domain=0:2] 
+			(\x,{2*\x}) node[below, xshift=1.5em] {$y=2x$};
+			
+			
+			
+			
+			
+			\fill [black] (1,1) circle (.051cm) ;
+			\draw (1,1) node[xshift=-0.6em]{P};
+			
+			
+			
+			
+			
+		\end{tikzpicture}\\
+	\end{center}
+\end{quote}
+\textbullet \;\;Zeichne die Menge im II.Quadranten:\\
+
+\begin{quote}
+	Es gilt: $ y\leq-2x  $\\	
+	Zeichne zuerst die Menge: $ y=-2x $ \\
+	Wähle einen Punkt für die, die Gleichung $ y\leq-2x $ gilt:\\Für den Punkt $P=(-1,1)$ erhält man $1\leq-2\cdot(-1)$, deshalb ist die Menge unterhalb der Geraden.\\
+	\begin{center}
+		\begin{tikzpicture}
+			\filldraw [red,opacity=0.5] (0,0)--(-1,2)--(-2,4)--(-4,4)--(-4,0)--(0,0);
+			% Gitternetzlinien
+			\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-2);
+			% x-Achse
+			\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$\mathrm{Re}$}; 
+			%Zahlen auf x-Achse
+			\foreach \x in {-3,...,-1}
+			\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+			\foreach \x in {1,...,3}
+			\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+			% y-Achse 
+			\draw[->] (0,-2) -- (0,4) node[left,yshift=-1em] {$\mathrm{Im}$};%node[above left]
+			%Zahlen auf y-Achse
+			\foreach \y in {-1,...,-1}
+			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+			\foreach \y in {1,...,3}
+			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+			%Ursprung
+			\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+			
+			\draw[thick,color=black] plot[samples=200, domain=-2:0] 
+			(\x,{-2*\x}) node[below, xshift=-6.5em, yshift=9em] {$y=-2x$};
+			
+			
+			
+			
+			
+			\fill [black] (-1,1) circle (.051cm) ;
+			\draw (-1,1) node[xshift=-0.6em]{P};
+			
+			
+			
+			
+			
+		\end{tikzpicture}\\
+	\end{center}
+\end{quote}
+\textbullet \;\;Zeichne die Menge im III.Quadranten:\\
+\begin{quote}
+	Es gilt: $ -y\leq-2x  $\\	
+	Zeichne zuerst die Menge: $ -y=-2x $ \\
+	Wähle einen Punkt für die, die Gleichung $ -y\leq-2x $ gilt:\\Für den  Punkt $P=(-1,-1)  $ erhält man $1\leq-2\cdot-1  $, deshalb liegt der Punkt im Bereich oberhalb der Geraden.\\
+	\begin{center}
+		\begin{tikzpicture}
+			\filldraw [red,opacity=0.5] (0,0)--(-4,0)--(-4,-4)--(-2,-4)--(0,0);
+			% Gitternetzlinien
+			\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,-4) grid (4,4);
+			% x-Achse
+			\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$Re$}; 
+			%Zahlen auf x-Achse
+			\foreach \x in {-3,...,-1}
+			\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+			\foreach \x in {1,...,3}
+			\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+			% y-Achse 
+			\draw[->] (0,-4) -- (0,4) node[left,yshift=-1em] {$Im$};%node[above left]
+			%Zahlen auf y-Achse
+			\foreach \y in {-3,...,-1}
+			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+			\foreach \y in {1,...,3}
+			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+			%Ursprung
+			\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+			
+			\draw[thick,color=black] plot[samples=200, domain=-2:0] 
+			(\x,{2*\x}) node[below, xshift=-7em, yshift=-8em] {$-y=-2x$};
+			
+			
+			
+			
+			
+			\fill [black] (-1,-1) circle (.051cm) ;
+			\draw (-1,-1) node[xshift=-0.6em]{P};
+			
+			
+			
+			
+			
+		\end{tikzpicture}\\
+	\end{center}
+\end{quote}
+\newpage
+\textbullet \;\;Zeichne die Menge im IV.Quadranten:\\
+
+\begin{quote}
+	Es gilt: $ -y\leq 2x  $\\	
+	Zeichne zuerst die Menge: $ -y= 2x $ \\
+	Wähle einen Punkt für die, die Gleichung $ -y\leq 2x $ gilt:\\Für den  Punkt $P=(1,-1)  $ erhält man $1\leq2\cdot1  $, deshalb liegt der Punkt im Bereich oberhalb der Geraden.\\
+	\begin{center}
+		\begin{tikzpicture}
+			\filldraw [red,opacity=0.5] (0,0)--(4,0)--(4,-4)--(2,-4)--(0,0);
+			% Gitternetzlinien
+			\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-4);
+			% x-Achse
+			\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$\mathrm{Re}$}; 
+			%Zahlen auf x-Achse
+			\foreach \x in {-3,...,-1}
+			\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+			\foreach \x in {1,...,3}
+			\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+			% y-Achse 
+			\draw[->] (0,-4) -- (0,4) node[left,yshift=-1em] {$\mathrm{Im}$};%node[above left]
+			%Zahlen auf y-Achse
+			\foreach \y in {-3,...,-1}
+			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+			\foreach \y in {1,...,3}
+			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+			%Ursprung
+			\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+			
+			\draw[thick,color=black] plot[samples=200, domain=0:2] 
+			(\x,{-2*\x}) node[below, xshift=2.5em, yshift=2.5em] {$-y=2x$};
+			
+			
+			
+			
+			
+			\fill [black] (1,-1) circle (.051cm) ;
+			\draw (1,-1) node[xshift=-0.6em]{P};
+			
+			
+			
+			
+			
+		\end{tikzpicture}\\
+	\end{center}
+\end{quote}
+Die gesamte Menge $|y|\leq 2\cdot|x|$ besteht aus den beiden geschlossenen Winkelbereichen entlang der reellen Achse:\\
+\begin{center}
+	\begin{tikzpicture}
+		\filldraw [red,opacity=0.5] (0,0)--(4,0)--(4,-4)--(2,-4)--(0,0);
+		\filldraw [red,opacity=0.5] (0,0)--(-1,2)--(-2,4)--(-4,4)--(-4,0)--(0,0);
+		\filldraw [red,opacity=0.5] (0,0)--(1,2)--(2,4)--(4,4)--(4,0)--(0,0);
+		\filldraw [red,opacity=0.5] (0,0)--(-4,0)--(-4,-4)--(-2,-4)--(0,0);
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,-4) grid (4,4);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$\mathrm{Re}$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-4) -- (0,4) node[left,yshift=-1em] {$\mathrm{Im}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-3,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		\draw[thick,color=black] plot[samples=200, domain=-2:0] 
+		(\x,{2*\x}) node[below, xshift=-7em, yshift=-8em] {$-y=-2x$};
+		
+		\draw[thick,color=black] plot[samples=200, domain=-2:0] 
+		(\x,{-2*\x}) node[below, xshift=-6.5em, yshift=9em] {$y=-2x$};
+		
+		\draw[thick,color=black] plot[samples=200, domain=0:2] 
+		(\x,{2*\x}) node[below, xshift=1.5em] {$y=2x$};
+		
+		\draw[thick,color=black] plot[samples=200, domain=0:2] 
+		(\x,{-2*\x}) node[below, xshift=2.5em, yshift=2.5em] {$-y=2x$};
+		\fill [black] (-1,-1) circle (.051cm) ;
+		\draw (-1,-1) node[xshift=-0.6em]{P};
+		
+		\fill [black] (-1,1) circle (.051cm) ;
+		\draw (-1,1) node[xshift=-0.6em]{P};
+		
+		\fill [black] (1,1) circle (.051cm) ;
+		\draw (1,1) node[xshift=-0.6em]{P};
+		\fill [black] (1,-1) circle (.051cm) ;
+		\draw (1,-1) node[xshift=-0.6em]{P};
+	\end{tikzpicture}\\
+\end{center}
+\textbullet\;\;Zeichne die Menge $ \sqrt{x^2+y^2}\leq 1 $\\
+\begin{quote}
+	\begin{align*}
+		\sqrt{x^2+y^2}\leq1\ \Longleftrightarrow\ x^2+y^2\leq1
+	\end{align*}
+\end{quote}
+Die Bedingung $x^2+y^2\leq1$ beschreibt die abgeschlossene Einheitskreisscheibe. Die gesuchte Menge ist ihr Schnitt mit den beiden Winkelbereichen $|y|\leq2|x|$; alle Randlinien gehören dazu.\\
+
+
+\begin{center}
+	\begin{tikzpicture}[scale=2.4]
+        % Schnitt der Einheitskreisscheibe mit |y| <= 2|x|.
+        \begin{scope}
+          \clip (0,0) circle (1);
+          \fill[red!30] (0,0)--(1.1,2.2)--(1.1,-2.2)--cycle;
+          \fill[red!30] (0,0)--(-1.1,2.2)--(-1.1,-2.2)--cycle;
+        \end{scope}
+        % Gitternetz
+        \draw[xstep=.25cm,ystep=.25cm,very thin,color=lightgray] (-1.15,-1.15) grid (1.15,1.15);
+        \draw[->] (-1.2,0)--(1.25,0) node[below] {$\mathrm{Re}$};
+        \draw[->] (0,-1.2)--(0,1.25) node[left] {$\mathrm{Im}$};
+        \draw[thick,blue] (0,0) circle (1);
+        \draw[dashed] (-.5,-1)--(.5,1) node[above right] {$y=2x$};
+        \draw[dashed] (-.5,1)--(.5,-1) node[below right] {$y=-2x$};
+        \node at (.65,.12) {$\mathbb{A}$};
+        \fill (0,0) circle (.6pt);
+        \node[below left] at (0,0) {\footnotesize $0$};
+      \end{tikzpicture}\\
+\end{center}
+\subsection{Aufgabe 1 zur Darstellung komplexer Zahlen in kartesischen Koordinaten}
+
+Stelle folgende komplexe Zahl in der Form $ x+\mathrm{i}y\; |\; x,y \in \mathbb{R}$ dar:\\
+\begin{align*}
+	\frac{8-\mathrm{i}}{5-\mathrm{i}}
+\end{align*}
+Durch Erweitern mit der konjugiert komplexen Zahl $ (5+\mathrm{i}) $ und Ausnützung der 3. binomischen Formel erhält man:\\
+\begin{align*}
+	\frac{8-\mathrm{i}}{5-\mathrm{i}}
+ &=\frac{(8-\mathrm{i})(5+\mathrm{i})}{(5-\mathrm{i})(5+\mathrm{i})}\\
+ &=\frac{40+8\mathrm{i}-5\mathrm{i}-\mathrm{i}^2}{5^2-\mathrm{i}^2}\\
+ &=\frac{40+3\mathrm{i}-(-1)}{25-(-1)}\\
+ &=\frac{41+3\mathrm{i}}{26}=\frac{41}{26}+\mathrm{i}\frac{3}{26}.
+\end{align*}
+Damit gilt $x=\frac{41}{26}$ und $y=\frac{3}{26}$.
+\subsection{Aufgabe 2 zur Darstellung komplexer Zahlen in kartesischen Koordinaten}
+
+Stelle folgende komplexe Zahl in der Form $ x+\mathrm{i}y $ mit $ x,y \in \mathbb{R} $ dar.\\
+\begin{align*}
+	\sum\limits_{n=1}^{493836} \mathrm{i}^n\;\; \;\; n\in\mathbb{N}
+\end{align*}
+Für die Summe gilt doch:
+\begin{align*}
+	\sum\limits_{n=1}^{493836} \mathrm{i}^n= \mathrm{i}^1+\mathrm{i}^2+\mathrm{i}^3+\cdots+\mathrm{i}^{493836}\\
+\end{align*}
+\newpage
+\noindent
+Es gilt:\\
+\begin{align*}
+	&\mathrm{i}^1=\mathrm{i}\\
+	&\mathrm{i}^2=-1\\
+	&\mathrm{i}^3=-\mathrm{i}\\
+	&\mathrm{i}^4=\mathrm{i}^2\cdot \mathrm{i}^2=(-1)(-1)=1\\
+\quad &\sum\limits_{n=1}^{493836}\mathrm{i}^n
+   =\underbrace{(\mathrm{i}+\mathrm{i}^2+\mathrm{i}^3+\mathrm{i}^4)}_{=0}
+   +\underbrace{(\mathrm{i}^5+\mathrm{i}^6+\mathrm{i}^7+\mathrm{i}^8)}_{=0}+\cdots\\
+\end{align*}
+Die Summe jedes Blocks von vier aufeinanderfolgenden Potenzen ist gleich null. Da $493836=4\cdot123459$ ist, enthält die Summe genau $123459$ vollständige Viererblöcke.\\
+Es gilt dann:\\
+\begin{align*}
+	& \sum\limits_{n=1}^{493836} \mathrm{i}^n=\sum\limits_{j=0}^{123458}\bigl(\mathrm{i}^{4j+1}+\mathrm{i}^{4j+2}+\mathrm{i}^{4j+3}+\mathrm{i}^{4j+4}\bigr)\\
+	&\hspace{1.4cm}=123459(\mathrm{i}+\mathrm{i}^2+\mathrm{i}^3+\mathrm{i}^4)=\frac{493836}{4}(\mathrm{i}+(-1)+(-1\cdot \mathrm{i})+1)=123459\cdot 0\\
+	&\hspace{1.4cm}=0+0\mathrm{i}\\
+\end{align*}

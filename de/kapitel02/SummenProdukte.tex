@@ -1,0 +1,227 @@
+% Kapitel 2, Abschnitt 2.1: Summen und Produkte
+% Mathematisch korrigierte Fassung; bestehende Struktur beibehalten.
+\section{Summen und Produkte}
+
+\begin{center}
+\fbox{\parbox{100mm}{
+Seien $m,n\in\mathbb{Z}$ mit $m\leq n$ und
+$a_m,a_{m+1},\ldots,a_n$ die Glieder einer Folge.
+Dann definieren wir:
+\[
+\sum_{k=m}^{n}a_k:=a_m+a_{m+1}+\cdots+a_n,
+\]
+\[
+\prod_{k=m}^{n}a_k:=a_m\cdot a_{m+1}\cdots a_n.
+\]
+}}
+\end{center}
+
+$k$ heißt \emph{Laufindex}. Das Summenzeichen $\sum$ ist das große
+griechische Sigma; das Produktzeichen $\prod$ ist das große
+griechische Pi.
+
+\begin{center}
+\fbox{\parbox{90mm}{
+Für $m>n$ definieren wir die \emph{leere Summe}
+und das \emph{leere Produkt} durch
+\[
+\sum_{k=m}^{n}a_k:=0,\qquad
+\prod_{k=m}^{n}a_k:=1.
+\]
+}}
+\end{center}
+
+\textbf{Beispiele:}
+\begin{align*}
+2+3+4+5&=14=\sum_{k=2}^{5}k,\\
+\sum_{k=1}^{0}k&=0 &&\text{(neutrales Element der Addition)},\\
+\prod_{k=7}^{-3}k&=1 &&\text{(neutrales Element der Multiplikation)}.
+\end{align*}
+
+\textbf{Definition (Fakultät):}
+\begin{center}
+\fbox{\parbox{95mm}{
+Für $n\in\mathbb{N}_0$ ist die Fakultät definiert durch
+\[
+n!:=\prod_{k=1}^{n}k.
+\]
+Für $n\geq 1$ gilt also
+$n!=1\cdot2\cdot\ldots\cdot n$; insbesondere ist $0!=1$.
+}}
+\end{center}
+
+\textbf{Beispiele:}
+\begin{align*}
+5!&=1\cdot2\cdot3\cdot4\cdot5=120,\\
+1!&=1,\qquad 2!=2,\qquad 3!=6,\\
+0!&=\prod_{k=1}^{0}k=1
+&&\text{(leeres Produkt)}.
+\end{align*}
+
+\subsection{Rechenregeln für Summen und Produkte}
+
+\begin{center}
+\fbox{\parbox{110mm}{
+Seien $m,n\in\mathbb{Z}$ mit $m\leq n$ und $j\in\mathbb{N}_0$.
+Dann gelten die Zerlegungsregeln
+\begin{align*}
+\sum_{k=m}^{n+j}a_k
+ &=\sum_{k=m}^{n}a_k+\sum_{k=n+1}^{n+j}a_k,\\
+\prod_{k=m}^{n+j}a_k
+ &=\left(\prod_{k=m}^{n}a_k\right)
+   \left(\prod_{k=n+1}^{n+j}a_k\right).
+\end{align*}
+}}
+\end{center}
+
+\textbf{Beispiel (Summe):}
+\[
+\underbrace{\sum_{k=2}^{5}k}_{2+3+4+5=14}
+=\underbrace{\sum_{k=2}^{3}k}_{2+3=5}
++\underbrace{\sum_{k=4}^{5}k}_{4+5=9}.
+\]
+
+\textbf{Beispiel (Produkt):}
+Seien $n\in\mathbb{N}_0$ und $m\in\mathbb{N}_0$ mit $m\leq n$.
+Aus der Zerlegung der Fakultät folgt
+\begin{align*}
+n!&=\prod_{k=1}^{n}k
+=\left(\prod_{k=1}^{m}k\right)
+ \left(\prod_{k=m+1}^{n}k\right)\\
+&=m!\prod_{k=m+1}^{n}k.
+\end{align*}
+Da $m!\neq0$, dürfen wir durch $m!$ teilen. Somit erhalten wir
+\[
+\boxed{\frac{n!}{m!}=\prod_{k=m+1}^{n}k
+=(m+1)(m+2)\cdots n.}
+\]
+Für $m=n$ gilt rechts das leere Produkt $1$.
+
+\subsection{Aufgabe zu Summen und Produkten}
+
+Berechne die folgenden Ausdrücke:
+\begin{align*}
+\text{(i)}\quad &\prod_{n=-3}^{3}4^n,\\
+\text{(ii)}\quad &\sum_{k=1}^{3}\left(\prod_{j=1}^{k}j\right).
+\end{align*}
+
+\textbf{Lösung zu (i):}
+Wegen $a^b\cdot a^c=a^{b+c}$ gilt
+\begin{align*}
+\prod_{n=-3}^{3}4^n
+&=4^{\sum_{n=-3}^{3}n}\\
+&=4^{-3-2-1+0+1+2+3}\\
+&=4^0=\boxed{1}.
+\end{align*}
+
+\textbf{Lösung zu (ii):}
+Da $\prod_{j=1}^{k}j=k!$, erhalten wir
+\begin{align*}
+\sum_{k=1}^{3}\left(\prod_{j=1}^{k}j\right)
+&=1!+2!+3!\\
+&=1+2+6=\boxed{9}.
+\end{align*}
+
+\subsection{Indexverschiebung von Summen und Produkten}
+
+\textbf{Beispiel:}
+\[
+\sum_{k=2}^{3}k=2+3=(5-3)+(6-3)
+=\sum_{j=5}^{6}(j-3).
+\]
+
+\begin{center}
+\fbox{\parbox{110mm}{
+Seien $m,n,r\in\mathbb{Z}$ mit $m\leq n$.
+Bei einer Indexverschiebung um $r$ gelten
+\begin{align*}
+\sum_{k=m}^{n}a_k
+ &=\sum_{j=m+r}^{n+r}a_{j-r},\\
+\prod_{k=m}^{n}a_k
+ &=\prod_{j=m+r}^{n+r}a_{j-r}.
+\end{align*}
+Die Grenzen und der Summand bzw. Produktfaktor
+müssen gemeinsam angepasst werden.
+}}
+\end{center}
+
+\textbf{Beispiel (Indexverschiebung um $+3$):}
+\[
+\sum_{k=2}^{3}k=\sum_{j=5}^{6}(j-3)=5.
+\]
+
+\textbf{Beispiel (Summe, Verschiebung um $+7$):}
+Für $n\geq2$ gilt
+\[
+\sum_{k=2}^{n}3^k
+=\sum_{j=9}^{n+7}3^{j-7}.
+\]
+
+\textbf{Beispiel (Produkt, Verschiebung um $+5$):}
+Für $n\geq5$ gilt
+\[
+\prod_{k=5}^{n}(k-1)^k
+=\prod_{j=10}^{n+5}(j-6)^{j-5}.
+\]
+Hier wurde $j=k+5$ eingesetzt, also $k=j-5$ und
+$k-1=j-6$.
+
+\subsection{Aufgabe I zur Indexverschiebung}
+
+\textbf{Aufgabe:}
+Berechne
+\[
+S=\sum_{k=1}^{25}(k+1)^2
+ -\sum_{s=4}^{28}(s^2-4s+3).
+\]
+
+\textbf{Lösung:}
+In der zweiten Summe setzen wir $s=k+3$,
+sodass sich die Grenzen $4,\ldots,28$ in $1,\ldots,25$
+verwandeln:
+\begin{align*}
+\sum_{s=4}^{28}(s^2-4s+3)
+ &=\sum_{k=1}^{25}\bigl((k+3)^2-4(k+3)+3\bigr).
+\end{align*}
+Dann folgt
+\begin{align*}
+S&=\sum_{k=1}^{25}
+\Bigl[(k+1)^2-\bigl((k+3)^2-4(k+3)+3\bigr)\Bigr]\\
+ &=\sum_{k=1}^{25}
+ \bigl(k^2+2k+1-k^2-6k-9+4k+12-3\bigr)\\
+ &=\sum_{k=1}^{25}1=\boxed{25}.
+\end{align*}
+
+\subsection{Aufgabe II zur Indexverschiebung}
+
+\textbf{Aufgabe:}
+Die Summe der ersten $n$ ungeraden Zahlen mit
+wechselnden Vorzeichen beginnt mit
+\[
+-1+3-5+7-9+\cdots.
+\]
+Schreibe sie (i) mit Index $k=1,\ldots,n$ und
+(ii) nach einer Indexverschiebung mit Index
+$j=6,\ldots,n+5$.
+Dabei sei $n\in\mathbb{N}$ ungerade, sodass auch
+der letzte Summand negativ ist.
+
+\textbf{Lösung zu (i):}
+Die $k$-te positive ungerade Zahl ist $2k-1$.
+Das alternierende Vorzeichen erhalten wir mit $(-1)^k$.
+Somit gilt
+\[
+\boxed{S_n=\sum_{k=1}^{n}(-1)^k(2k-1).}
+\]
+Für ungerades $n$ ist der letzte Summand
+$-(2n-1)$.
+
+\textbf{Lösung zu (ii):}
+Mit $j=k+5$ gilt $k=j-5$, und wir erhalten
+\begin{align*}
+S_n&=\sum_{j=6}^{n+5}(-1)^{j-5}\bigl(2(j-5)-1\bigr)\\
+&=\sum_{j=6}^{n+5}(-1)^{j-5}(2j-11)\\
+&\boxed{S_n=\sum_{j=6}^{n+5}(-1)^{j-1}(2j-11)}.
+\end{align*}
+Die letzte Gleichheit gilt, weil sich
+$j-5$ und $j-1$ um die gerade Zahl $4$ unterscheiden.

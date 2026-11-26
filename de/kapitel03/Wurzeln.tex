@@ -1,0 +1,317 @@
+
+\section{Wurzeln von komplexen Zahlen}
+
+Löse $ z^4=1 $:\\
+
+
+\begin{center}
+	Die Gleichung hat 4 Lösungen: $ z_1=1,z_2=\mathrm{i},z_3=-1,z_4=-\mathrm{i} $\vspace*{4mm}\\
+	\begin{tikzpicture}[scale=2.5]
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-2,-2) grid (2,2);
+		% x-Achse
+		\draw[->] (-2,0) -- (2,0) node[below,xshift=-1em] {$\mathrm{Re}$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-1,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,2) node[left,yshift=-1em] {$\mathrm{Im}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		\draw[color=black] (-4pt,-4pt) node[right] {\footnotesize $0$};
+		%\draw[thick,color=black] plot[samples=200, domain=2:4] 
+		%(\x,{2}) node[below, xshift=-5em] {$h(x)$};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=-1:2] 
+		%(\x,{\x-1}) node[below, xshift=1em]{$g(x)$};
+		
+		\draw [blue] (0,0) circle (1);
+		%\filldraw[fill=green!20,draw=green!50!black] (0,0) -- (5mm,0mm) arc (0:45:5mm) -- cycle; 
+		%\draw [blue,->] (0,0)-.(0.7,0.7)node[below,xshift= 0.5em,yshift=1em] {\footnotesize $z$};
+		%\draw [blue,dashed] (0,.7)-.(0.7,0.7);
+		%\draw [blue,dashed] (0.7,0)-.(0.7,0.7);
+		%\draw [blue] (0.7,0) node[below,xshift= 0em,yshift=-0.2em] {\footnotesize $x$};
+		%\draw [blue] (0.3,0.3) node[below,xshift= -0.5em,yshift=1.8em,rotate=45] {\footnotesize $|z|$};
+		\draw [blue] (1.3,0.2) node[below,xshift=0em,yshift=0em] {\footnotesize $z_0=\mathrm{e}^{\mathrm{i}\cdot 0}$};
+		\filldraw [blue] (1,0) circle (0.03);
+		\draw [blue] (0.3,1.2) node[below,xshift=0em,yshift=0em] {\footnotesize $z_1=\mathrm{e}^{\mathrm{i}\frac{\pi}{2}}$};
+		\filldraw [blue] (0,1) circle (0.03);
+		\draw [blue] (-1.32,0.2) node[below,xshift=0em,yshift=0em] {\footnotesize $z_2=\mathrm{e}^{\mathrm{i}\pi}$};
+		\filldraw [blue] (-1,0) circle (0.03);
+		\draw [blue] (0.3,-1.1) node[below,xshift=0em,yshift=0em] {\footnotesize $z_3=\mathrm{e}^{\mathrm{i}\frac{3\pi}{2}}$};
+		\filldraw [blue] (0,-1) circle (0.03);
+	\end{tikzpicture}\\
+\end{center}
+es gilt:\\
+\begin{align*}
+	z^4&=1=\mathrm{e}^{\mathrm{i}2\pi}\\
+	z&=\sqrt[4]{\mathrm{e}^{\mathrm{i}2\pi}}=\mathrm{e}^{\mathrm{i}\frac{2\pi}{4}}\\
+\end{align*}
+\begin{align*}
+	&z_0=\mathrm{e}^{\mathrm{i}\frac{2\pi}{4}\cdot 0}=\mathrm{e}^{\mathrm{i}\cdot 0}\\
+	&z_1=\mathrm{e}^{\mathrm{i}\frac{2\pi}{4}\cdot 1}=\mathrm{e}^{\mathrm{i}\frac{\pi}{2}}\\
+	&z_2=\mathrm{e}^{\mathrm{i}\frac{2\pi}{4}\cdot 2}=\mathrm{e}^{\mathrm{i}\pi}\\
+	&z_3=\mathrm{e}^{\mathrm{i}\frac{2\pi}{4}\cdot 3}=\mathrm{e}^{\mathrm{i}\frac{3\pi}{2}}\\
+\end{align*}
+Allgemein gilt dann:\\
+Die Lösungen für $ z^n=1 $ sind:\\
+\begin{center}
+	\boxed{z_k =\mathrm{e}^{\mathrm{i}\frac{2\pi\cdot k}{n}} \text{\;\;\;\;   für } k=0,1,2 \ldots n-1 }
+\end{center}
+\newpage
+\noindent
+
+Gegeben:\\$ z^n-a=0 $ für $ a\in  \mathbb{C} $\\
+Gesucht: \\Alle Lösungen aus $  \mathbb{C}$\\
+Es gilt:\\
+\begin{align*}
+	&z^n=a=|a|e^{\mathrm{i}\alpha}\\
+	&z=\sqrt[n]{|a|}\mathrm{e}^{\mathrm{i} \frac{\alpha}{n}}
+\end{align*}
+Dies ist für den Winkel $ \alpha $ eine Lösung.\\
+\begin{center}
+	Die Gleichung hat k Lösungen an den Stellen: $ \mathrm{i}\frac{\alpha}{n}+\mathrm{i}\frac{2k\pi}{n}$ für $ k=0,1,2\ldots n-1 $\vspace*{4mm}\\
+	\begin{tikzpicture}[scale=2.5]
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-2,-2) grid (2,2);
+		% x-Achse
+		\draw[->] (-2,0) -- (2,0) node[below,xshift=-1em] {$\mathrm{Re}$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-1,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,2) node[left,yshift=-1em] {$\mathrm{Im}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		\draw[color=black] (-4pt,-4pt) node[right] {\footnotesize $0$};
+		%\draw[thick,color=black] plot[samples=200, domain=2:4] 
+		%(\x,{2}) node[below, xshift=-5em] {$h(x)$};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=-1:2] 
+		%(\x,{\x-1}) node[below, xshift=1em]{$g(x)$};
+		
+		\draw [blue] (0,0) circle (2);
+		%\filldraw[fill=green!20,draw=green!50!black] (0,0) -- (5mm,0mm) arc (0:45:5mm) -- cycle; 
+		%\draw [blue,->] (0,0)-.(0.7,0.7)node[below,xshift= 0.5em,yshift=1em] {\footnotesize $z$};
+		%\draw [blue,dashed] (0,.7)-.(0.7,0.7);
+		%\draw [blue,dashed] (0.7,0)-.(0.7,0.7);
+		%\draw [blue] (0.7,0) node[below,xshift= 0em,yshift=-0.2em] {\footnotesize $x$};
+		%\draw [blue] (0.3,0.3) node[below,xshift= -0.5em,yshift=1.8em,rotate=45] {\footnotesize $|z|$};
+		\draw [blue] (1.41,1.41) node[below,xshift=2em,yshift=1em] {\footnotesize $\mathrm{i}\frac{\alpha}{n}$};
+		\draw [blue,->,thick] (0,0)--(1.41,1.41);
+		\draw [blue] (-1.41,1.41) node[below,xshift=3em,yshift=1em] {\footnotesize $\mathrm{i}\frac{\alpha}{n}+\mathrm{i}\frac{\alpha k 2\pi}{n}$};
+		\draw [blue,->,thick] (0,0)--(-1.41,1.41);
+		%\filldraw [blue] (1.41,1.41) circle (0.03);
+		
+	\end{tikzpicture}\\
+\end{center}
+\begin{align*}
+	\boxed{z_k=\sqrt[n]{|a|}\cdot \mathrm{e}^{\mathrm{i}\frac{\alpha}{n}+\mathrm{i}\frac{2k\pi}{n}}\;\;\;\;\text{für } k=0,1,2\ldots n-1}
+\end{align*}
+Beispiel:\\
+Gegeben: $ z^3=2\mathrm{i} $\\
+Gesucht: Alle Lösungen aus $  \mathbb{C} $\\
+Es gilt:\\
+\begin{align*}
+	z^3=2\mathrm{i}=0+2\mathrm{i}=|2|\mathrm{e}^{\mathrm{i}\alpha}
+\end{align*}
+\newpage
+\noindent
+Winkel $ \alpha $ bestimmen:\vspace*{2mm}\\
+\begin{center}
+	
+	\begin{tikzpicture}[scale=2.5]
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-2,-2) grid (2,2);
+		% x-Achse
+		\draw[->] (-2,0) -- (2,0) node[below,xshift=-1em] {$\mathrm{Re}$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-1,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,2) node[left,yshift=-1em] {$\mathrm{Im}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		\draw[color=black] (-4pt,-4pt) node[right] {\footnotesize $0$};
+		%\draw[thick,color=black] plot[samples=200, domain=2:4] 
+		%(\x,{2}) node[below, xshift=-5em] {$h(x)$};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=-1:2] 
+		%(\x,{\x-1}) node[below, xshift=1em]{$g(x)$};
+		
+		\draw [blue] (0,0) circle (2);
+		\filldraw[->,draw=black,fill=green!20] (0,0) -- (8mm,0mm) arc (0:90:8mm); 
+		%\filldraw[->,fill=green!20,draw=green!50!black] (0,0) -- (9mm,0mm) arc (0:90:9mm) -- cycle; 
+		\draw [blue] (0.2,0.2) node[xshift= 0.8em,yshift=0.6em,rotate=0] {\footnotesize $\alpha=\frac{\pi}{2}$};
+		%\draw [blue,->] (0,0)-.(0.7,0.7)node[below,xshift= 0.5em,yshift=1em] {\footnotesize $z$};
+		%\draw [blue,dashed] (0,.7)-.(0.7,0.7);
+		%\draw [blue,dashed] (0.7,0)-.(0.7,0.7);
+		%\draw [blue] (0.7,0) node[below,xshift= 0em,yshift=-0.2em] {\footnotesize $x$};
+		%\draw [blue] (0.3,0.3) node[below,xshift= -0.5em,yshift=1.8em,rotate=45] {\footnotesize $|z|$};
+		\draw [blue] (0,2) node[below,xshift=2em,yshift=-1em] {\footnotesize $0+2\mathrm{i}$};
+		\draw [blue,->,thick] (0,0)--(0,2);
+		%\draw [blue] (-1.41,1.41) node[below,xshift=3em,yshift=1em] {\footnotesize $i\frac{\alpha}{n}+i\frac{\alpha k 2\pi}{n}$};
+		%\draw [blue,->] (0,0)--(-1.41,1.41);
+		%\filldraw [blue] (1.41,1.41) circle (0.03);
+		
+	\end{tikzpicture}\\
+\end{center}
+Winkel $ \alpha=\frac{\pi}{2} $
+also gilt:
+\begin{align*}
+	z^3=|2|\mathrm{e}^{\mathrm{i}\frac{\pi}{2}}
+\end{align*}
+D.h.:\\
+\begin{align*}
+	z_k=\sqrt[3]{2}\cdot \mathrm{e}^{\mathrm{i} \frac{\pi}{2\cdot 3}+\mathrm{i}\frac{2k\pi}{3}}\;\;\;\;\text{für } k=0,1,2 \ldots n-1
+\end{align*}
+\subsection{Aufgabe zum Thema komplexe Lösungen von Gleichungen}
+
+Berechne alle Lösungen von:\\
+\begin{tabular}[t]{lll}% l=linksbündig r=rechtsbündig
+	(i) & $z^5=3\mathrm{i}+3  $  \\
+	(ii) & $z^7=16\mathrm{i}-16  $ \\
+	(iii)&$ \mathrm{i}z-\overline{z} =4$	
+\end{tabular} \vspace*{6mm}\\
+(i)\;\;$ z^5=3\mathrm{i}+3 $\\
+\begin{quote}
+	Es gilt:\\
+	\begin{align*}
+		z^5=3\mathrm{i}+3=3(1+\mathrm{i})=3\sqrt{1^2+1^2}\;\;\mathrm{e}^{\mathrm{i}\alpha}
+	\end{align*}
+	\begin{center}
+		Winkel $ \alpha $ bestimmen:\vspace*{2mm}\\
+		\begin{tikzpicture}[scale=2.5]
+			\filldraw[->,draw=black,fill=green!20] (0,0) -- (8mm,0mm) arc (0:45:8mm); 
+			% Gitternetzlinien
+			\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-2,-1) grid (2,2);
+			% x-Achse
+			\draw[->] (-2,0) -- (2,0) node[below,xshift=-1em] {$\mathrm{Re}$}; 
+			%Zahlen auf x-Achse
+			\foreach \x in {-1,...,-1}
+			\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+			\foreach \x in {1,...,1}
+			\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+			% y-Achse 
+			\draw[->] (0,-1) -- (0,2) node[left,yshift=-1em] {$\mathrm{Im}$};%node[above left]
+			%Zahlen auf y-Achse
+			\foreach \y in {-1,...,-1}
+			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+			\foreach \y in {1,...,1}
+			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+			%Ursprung
+			%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+			\draw[color=black] (-4pt,-4pt) node[right] {\footnotesize $0$};
+			%\draw[thick,color=black] plot[samples=200, domain=2:4] 
+			%(\x,{2}) node[below, xshift=-5em] {$h(x)$};
+			
+			%\draw[thick,color=black] plot[samples=200, domain=-1:2] 
+			%(\x,{\x-1}) node[below, xshift=1em]{$g(x)$};
+			
+			%\draw [blue] (0,0) circle (1);
+			%\filldraw[fill=green!20,draw=green!50!black] (0,0) -- (8mm,0mm) arc (0:45:8mm) -- cycle; 
+			\draw [blue,->] (0,0)-.(1,1)node[below,xshift= 0.5em,yshift=1em] {\footnotesize $1+\mathrm{i}$};
+			%\draw [blue,dashed] (0,.7)-.(0.7,0.7);
+			%\draw [blue,dashed] (0.7,0)-.(0.7,0.7);
+			%\draw [blue] (0.7,0) node[below,xshift= 0em,yshift=-0.2em] {\footnotesize $x$};
+			\draw [blue] (0.3,0.3) node[below,xshift= -0.5em,yshift=1.8em,rotate=45] {\footnotesize $|\sqrt{2}|$};
+			%\draw [blue] (0,0.7) node[below,xshift=- 0.51em,yshift=1em] {\footnotesize $y$};
+			
+			
+			%\draw [red,thick] (0,0)-.(0.7,0) node[midway,xshift= 0em,yshift=-0.5em] {\footnotesize $cos(\alpha)$};
+			%\draw [red,thick] (0,0)-.(0,0.7) node[midway,xshift= -0.50em,yshift=-0em,rotate=90] {\footnotesize $sin(\alpha)$};
+			\draw [red] (0.2,0.2) node[xshift= 0.8em,yshift=-0.6em,rotate=0] {\footnotesize $\alpha=\frac{\pi}{4}$};
+		\end{tikzpicture}\\
+	\end{center}
+	\begin{align*}
+		z^5=3\sqrt{2}\;\;\mathrm{e}^{\mathrm{i}\frac{\pi}{4}}
+	\end{align*}
+	Lösungen sind:\\
+	\begin{align*}
+		z_k=\sqrt[5]{\scriptscriptstyle 3\sqrt{2}}\;\;\mathrm{e}^{\mathrm{i}\frac{\pi}{5\cdot4}+\mathrm{i}\frac{2\pi k}{5}}=\sqrt[5]{\scriptscriptstyle 3\sqrt{2}}\;\;\mathrm{e}^{\mathrm{i}\frac{\pi}{20}+\mathrm{i}\frac{2\pi k}{5}}\;\;\;\text{für } k=0,1,2\ldots n-1
+	\end{align*}
+\end{quote}
+(ii)\;\;$ z^7=16\mathrm{i}-16 $\\
+\begin{quote}
+	
+	\begin{align*}
+		z^7=16\mathrm{i}-16=16(-1+\mathrm{i})=16\sqrt{2}\;\;\mathrm{e}^{\mathrm{i}\alpha}
+	\end{align*}
+	\begin{center}
+		Winkel $ \alpha $ bestimmen:\vspace*{2mm}\\
+		\begin{tikzpicture}[scale=2.5]
+			\filldraw[->,draw=black,fill=green!20] (0,0) -- (8mm,0mm) arc (0:135:8mm); 
+			% Gitternetzlinien
+			\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-2,-1) grid (2,2);
+			% x-Achse
+			\draw[->] (-2,0) -- (2,0) node[below,xshift=-1em] {$\mathrm{Re}$}; 
+			%Zahlen auf x-Achse
+			\foreach \x in {-1,...,-1}
+			\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+			\foreach \x in {1,...,1}
+			\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+			% y-Achse 
+			\draw[->] (0,-1) -- (0,2) node[left,yshift=-1em] {$\mathrm{Im}$};%node[above left]
+			%Zahlen auf y-Achse
+			\foreach \y in {-1,...,-1}
+			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+			\foreach \y in {1,...,1}
+			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+			%Ursprung
+			%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+			\draw[color=black] (-4pt,-4pt) node[right] {\footnotesize $0$};
+			
+			
+			\draw [blue,->] (0,0)-.(-1,1)node[below,xshift= -0.5em,yshift=1em] {\footnotesize $-1+\mathrm{i}$};
+			
+			\draw [blue] (-0.15,0.3) node[below,xshift= -0.5em,yshift=1.8em,rotate=-45] {\footnotesize $|\sqrt{2}|$};
+			
+			\draw [red] (0.2,0.2) node[xshift= 0.8em,yshift=-0.6em,rotate=0] {\footnotesize $\alpha=\frac{\pi}{2}+\frac{\pi}{4}$};
+		\end{tikzpicture}\\
+	\end{center}
+	\begin{align*}
+		z^7=16\sqrt{2}\;\;\mathrm{e}^{\mathrm{i}\frac{3}{4}\pi}
+	\end{align*}
+	Lösungen sind:\\
+	\begin{align*}
+		z_k=\sqrt[7]{\scriptscriptstyle 16\sqrt{2}}\;\;\mathrm{e}^{\mathrm{i}\frac{3\pi}{4\cdot7}+\frac{2\pi k}{7}}=\sqrt[7]{\scriptscriptstyle 16\sqrt{2}}\;\;\mathrm{e}^{\mathrm{i}\frac{3\pi}{28}+\frac{2\pi k}{7}}\;\;\;\;\text{für }k=0,1,2\ldots n-1
+	\end{align*}
+\end{quote}
+(iii)\;\; $\mathrm{i}z-\mathrm{i} \overline{z}=4$\\
+\begin{quote}
+	Es gilt mit: $ z=x+\mathrm{i}y $\\
+	\begin{center}
+		
+		\begin{tabular}[t]{r@{$=$}ll}% l=linksbündig r=rechtsbündig
+			$\mathrm{i}(x+\mathrm{i}y)-\mathrm{i}(x-\mathrm{i}y)$ & $4$\\
+			$\mathrm{i}x+\mathrm{i}^2y-\mathrm{i}x+\mathrm{i}^2y$ & $4 $ \\	
+			$ -2y $&$ 4 $\\
+			$ y $&$-2  $ und $ x $ beliebig\\
+		\end{tabular} \\
+	\end{center}
+	Lösung:$ \{ x+\mathrm{i}y\;|\;x\in \mathbb{R}\wedge y=-2\} $
+\end{quote}

@@ -1,0 +1,175 @@
+% Kapitel 2.3: Binomischer Lehrsatz und geometrische Reihe
+% Die folgenden Inhalte werden mit \input{...} eingebunden.
+\section{Binomischer Lehrsatz und geometrische Reihe}
+
+\subsection*{Binomialkoeffizient}
+
+Für $n,k\in\mathbb{N}_0$ ist der Binomialkoeffizient
+folgendermaßen definiert:
+\begin{center}
+\fbox{\begin{minipage}{0.72\linewidth}
+\[
+\binom{n}{k}:=
+\begin{cases}
+\dfrac{n!}{k!(n-k)!}, & 0\leq k\leq n,\\[1ex]
+0, & k>n.
+\end{cases}
+\]
+Insbesondere gilt für jedes $n\in\mathbb{N}_0$:
+\[
+\binom{n}{0}=\binom{n}{n}=1.
+\]
+\end{minipage}}
+\end{center}
+Dabei ist $0!=1$. Der Binomialkoeffizient ist stets
+eine nichtnegative ganze Zahl.
+
+\textbf{Beispiele:}
+\begin{align*}
+\binom{3}{2}
+  &=\frac{3!}{2!(3-2)!}
+   =\frac{1\cdot2\cdot3}{(1\cdot2)\cdot1}
+   =3,\\
+\binom{5}{3}
+  &=\frac{5!}{3!(5-3)!}
+   =\frac{1\cdot2\cdot3\cdot4\cdot5}
+          {(1\cdot2\cdot3)(1\cdot2)}
+   =10.
+\end{align*}
+
+\subsection*{Binomischer Satz}
+
+Für $a,b\in\mathbb{R}$ und $n\in\mathbb{N}_0$ gilt:
+\begin{center}
+
+\[
+\boxed{(a+b)^n
+ =\sum_{k=0}^{n}\binom{n}{k}a^{n-k}b^k.}
+\]
+
+\end{center}
+
+\textbf{Beispiel:}
+\begin{align*}
+(3-\sqrt{2})^2
+ &=\sum_{k=0}^{2}\binom{2}{k}
+     3^{2-k}(-\sqrt{2})^k\\
+ &=\binom{2}{0}3^2(-\sqrt{2})^0
+   +\binom{2}{1}3^1(-\sqrt{2})^1\\
+ &\quad+\binom{2}{2}3^0(-\sqrt{2})^2\\
+ &=1\cdot9+2\cdot3(-\sqrt{2})+1\cdot2\\
+ &=9-6\sqrt{2}+2\\
+ &=11-6\sqrt{2}.
+\end{align*}
+
+\subsection*{Geometrische Reihe}
+
+Für $x\in\mathbb{R}$ und $n\in\mathbb{N}_0$ gilt
+die Formel für die \emph{endliche geometrische Reihe}:
+\begin{center}
+
+\[
+\boxed{
+\sum_{k=0}^{n}x^k=
+\begin{cases}
+n+1, & x=1,\\[1ex]
+\dfrac{1-x^{n+1}}{1-x}, & x\neq1.
+\end{cases}}
+\]
+
+\end{center}
+
+\textbf{Beispiel:}
+\begin{align*}
+\sum_{k=0}^{3}2^k
+ &=1+2+4+8\\
+ &=\frac{1-2^{4}}{1-2}
+  =\frac{1-16}{-1}
+  =15.
+\end{align*}
+
+\subsection{Aufgabe zum binomischen Satz}
+
+\textbf{Aufgabe:}
+
+Zeige mit dem binomischen Satz, dass für alle
+$n\in\mathbb{N}_0$ gilt:
+\[
+(1+\sqrt{5})^n+(1-\sqrt{5})^n\in\mathbb{N}.
+\]
+Hier verwenden wir die Konvention $0\in\mathbb{N}$.
+
+\textbf{Lösung:}
+
+Nach dem binomischen Satz ist
+\begin{align*}
+(1+\sqrt{5})^n
+ &=\sum_{k=0}^{n}\binom{n}{k}
+     1^{n-k}(\sqrt{5})^k\\
+ &=\sum_{k=0}^{n}\binom{n}{k}(\sqrt{5})^k,\\[1ex]
+(1-\sqrt{5})^n
+ &=\sum_{k=0}^{n}\binom{n}{k}
+     1^{n-k}(-\sqrt{5})^k\\
+ &=\sum_{k=0}^{n}\binom{n}{k}(-\sqrt{5})^k.
+\end{align*}
+
+Wir addieren beide Summen. Da die Summationsgrenzen
+übereinstimmen, können wir sie zusammenfassen:
+\begin{align*}
+&(1+\sqrt{5})^n+(1-\sqrt{5})^n\\
+&=\sum_{k=0}^{n}\binom{n}{k}
+  \bigl((\sqrt{5})^k+(-\sqrt{5})^k\bigr).
+\end{align*}
+Mit $(-\sqrt{5})^k=(-1)^k(\sqrt{5})^k$ folgt:
+\begin{align*}
+&(1+\sqrt{5})^n+(1-\sqrt{5})^n\\
+&=\sum_{k=0}^{n}\binom{n}{k}
+  \bigl((\sqrt{5})^k+(-1)^k(\sqrt{5})^k\bigr)\\
+&=\sum_{k=0}^{n}\binom{n}{k}
+  (\sqrt{5})^k\bigl(1+(-1)^k\bigr).
+\end{align*}
+
+Wir zeigen nun, dass jeder Summand eine
+nichtnegative ganze Zahl ist. Denn
+$\binom{n}{k}\in\mathbb{N}_0$ und es genügt,
+den Faktor
+\[
+(\sqrt{5})^k\bigl(1+(-1)^k\bigr)
+\]
+zu untersuchen.
+
+\textbf{1. Fall: $k$ ist gerade.}
+
+Wir schreiben $k=2p$ mit $p\in\mathbb{N}_0$:
+\begin{align*}
+&(\sqrt{5})^k\bigl(1+(-1)^k\bigr)\\
+&=(\sqrt{5})^{2p}\bigl(1+(-1)^{2p}\bigr)\\
+&=\bigl((\sqrt{5})^2\bigr)^p
+  \bigl(1+\bigl((-1)^2\bigr)^p\bigr)\\
+&=5^p(1+1^p)\\
+&=2\cdot5^p\in\mathbb{N}.
+\end{align*}
+
+\textbf{2. Fall: $k$ ist ungerade.}
+
+Wir schreiben $k=2p+1$ mit $p\in\mathbb{N}_0$:
+\begin{align*}
+&(\sqrt{5})^k\bigl(1+(-1)^k\bigr)\\
+&=(\sqrt{5})^{2p+1}
+  \bigl(1+(-1)^{2p+1}\bigr)\\
+&=(\sqrt{5})^{2p}\sqrt{5}
+  \bigl(1+(-1)^{2p}(-1)\bigr)\\
+&=5^p\sqrt{5}\,(1-1)\\
+&=5^p\sqrt{5}\cdot0=0\in\mathbb{N}_0.
+\end{align*}
+
+Damit ist jeder Summand eine nichtnegative ganze
+Zahl. Außerdem ist der Summand für $k=0$ gleich
+$\binom{n}{0}\cdot2=2$. Die gesamte Summe ist
+also sogar eine positive ganze Zahl.
+
+Somit ist für jedes $n\in\mathbb{N}_0$ bewiesen:
+\[
+\boxed{(1+\sqrt{5})^n+(1-\sqrt{5})^n
+\in\mathbb{N}\setminus\{0\}.}
+\]

@@ -1,0 +1,187 @@
+% Kapitel 2.2: Vollständige Induktion
+% Diese Datei wird über \input{kapitel02/2.2} eingebunden.
+
+\section{Vollständige Induktion}
+
+Die vollständige Induktion ist ein Beweisverfahren für Aussagen,
+die für alle natürlichen Zahlen ab einem bestimmten Anfangswert
+gelten sollen. Man zeigt zunächst die Aussage für den Anfangswert
+(Induktionsanfang). Anschließend beweist man, dass aus ihrer
+Gültigkeit für ein beliebiges $n$ auch die Gültigkeit für $n+1$
+folgt (Induktionsschritt).
+
+\textbf{Beispiel: Gaußsche Summenformel}
+
+Zu beweisen ist für alle $n\in\mathbb{N}_0$:
+\[
+\sum_{k=1}^{n}k=\frac{n(n+1)}{2}.
+\]
+
+\textbf{(I.A.) Induktionsanfang}
+
+Für $n=0$ gilt:
+\[
+\sum_{k=1}^{0}k=0=\frac{0(0+1)}{2}.
+\]
+Die Summe ist leer, weil der untere Summationsindex größer
+als der obere ist. Nach der Konvention für leere Summen hat
+sie den Wert $0$.
+
+\textbf{(I.V.) Induktionsvoraussetzung}
+
+Für ein beliebiges, aber festes $n\in\mathbb{N}_0$
+nehmen wir an, dass
+\[
+\sum_{k=1}^{n}k=\frac{n(n+1)}{2}
+\]
+gilt.
+
+\textbf{(I.S.) Induktionsschritt}
+
+Zu zeigen ist die Aussage für $n+1$:
+\[
+\sum_{k=1}^{n+1}k=\frac{(n+1)(n+2)}{2}.
+\]
+Mit der Induktionsvoraussetzung erhalten wir:
+\begin{align*}
+\sum_{k=1}^{n+1}k
+ &=\sum_{k=1}^{n}k+(n+1)\\
+ &\overset{\text{(I.V.)}}{=}\frac{n(n+1)}{2}+(n+1)\\
+ &=\frac{n(n+1)+2(n+1)}{2}\\
+ &=\frac{(n+1)(n+2)}{2}.
+\end{align*}
+Damit ist die Aussage auch für $n+1$ bewiesen und gilt
+nach vollständiger Induktion für alle $n\in\mathbb{N}_0$.
+
+\subsection{Vollständige Induktion: Aufgabe 1}
+
+\textbf{Aufgabe:}
+Beweise für alle $n\in\mathbb{N}_0$:
+\[
+\sum_{i=1}^{n}(2i-1)=n^2.
+\]
+
+\textbf{(I.A.) Induktionsanfang}
+
+Für $n=0$ gilt aufgrund der leeren Summe:
+\[
+\sum_{i=1}^{0}(2i-1)=0=0^2.
+\]
+
+\textbf{(I.V.) Induktionsvoraussetzung}
+
+Für ein beliebiges, aber festes $n\in\mathbb{N}_0$ gelte:
+\[
+\sum_{i=1}^{n}(2i-1)=n^2.
+\]
+
+\textbf{(I.S.) Induktionsschritt}
+
+Zu zeigen ist:
+\[
+\sum_{i=1}^{n+1}(2i-1)=(n+1)^2.
+\]
+Es folgt:
+\begin{align*}
+\sum_{i=1}^{n+1}(2i-1)
+ &=\sum_{i=1}^{n}(2i-1)+\bigl(2(n+1)-1\bigr)\\
+ &\overset{\text{(I.V.)}}{=}n^2+2n+1\\
+ &=(n+1)^2.
+\end{align*}
+Damit ist die Behauptung für alle $n\in\mathbb{N}_0$ bewiesen.
+
+\subsection{Vollständige Induktion: Aufgabe 2}
+
+\textbf{Aufgabe:}
+Beweise für alle $n\in\mathbb{N}$ mit $n\geq2$:
+\[
+\prod_{k=2}^{n}\left(1-\frac{1}{k}\right)=\frac1n.
+\]
+Der Anfangswert $n=2$ ergibt sich aus der unteren Grenze
+des Produkts. Der Ausdruck ist für $k\geq2$ wohldefiniert.
+
+\textbf{(I.A.) Induktionsanfang}
+
+Für $n=2$ gilt:
+\[
+\prod_{k=2}^{2}\left(1-\frac1k\right)
+=1-\frac12=\frac12.
+\]
+
+\textbf{(I.V.) Induktionsvoraussetzung}
+
+Für ein beliebiges, aber festes $n\geq2$ gelte:
+\[
+\prod_{k=2}^{n}\left(1-\frac1k\right)=\frac1n.
+\]
+
+\textbf{(I.S.) Induktionsschritt}
+
+Zu zeigen ist:
+\[
+\prod_{k=2}^{n+1}\left(1-\frac1k\right)=\frac1{n+1}.
+\]
+Dazu trennen wir den letzten Faktor ab:
+\begin{align*}
+\prod_{k=2}^{n+1}\left(1-\frac1k\right)
+ &=\left(\prod_{k=2}^{n}\left(1-\frac1k\right)\right)
+   \left(1-\frac1{n+1}\right)\\
+ &\overset{\text{(I.V.)}}{=}\frac1n\left(1-\frac1{n+1}\right)\\
+ &=\frac1n\frac{n}{n+1}\\
+ &=\frac1{n+1}.
+\end{align*}
+Damit gilt die Produktformel für alle natürlichen Zahlen $n\geq2$.
+
+\subsection{Vollständige Induktion: Aufgabe 3}
+
+\textbf{Aufgabe:}
+Beweise für alle $n\in\mathbb{N}$ mit $n\geq1$:
+\[
+\sum_{k=1}^{n}(-1)^k k^2
+=(-1)^n\frac{n(n+1)}{2}.
+\]
+
+\textbf{(I.A.) Induktionsanfang}
+
+Für $n=1$ gilt:
+\[
+\sum_{k=1}^{1}(-1)^k k^2=-1
+=(-1)^1\frac{1(1+1)}2.
+\]
+
+\textbf{(I.V.) Induktionsvoraussetzung}
+
+Für ein beliebiges, aber festes $n\geq1$ gelte:
+\[
+\sum_{k=1}^{n}(-1)^k k^2
+=(-1)^n\frac{n(n+1)}2.
+\]
+
+\textbf{(I.S.) Induktionsschritt}
+
+Zu zeigen ist:
+\[
+\sum_{k=1}^{n+1}(-1)^k k^2
+=(-1)^{n+1}\frac{(n+1)(n+2)}{2}.
+\]
+Mit der Induktionsvoraussetzung folgt:
+\begin{align*}
+\sum_{k=1}^{n+1}(-1)^k k^2
+ &=\sum_{k=1}^{n}(-1)^k k^2+(-1)^{n+1}(n+1)^2\\
+ &\overset{\text{(I.V.)}}{=}
+   (-1)^n\frac{n(n+1)}2+(-1)^{n+1}(n+1)^2\\
+ &=\frac{(-1)^n n(n+1)+2(-1)^{n+1}(n+1)^2}{2}\\
+ &=\frac{-(-1)^{n+1}n(n+1)+2(-1)^{n+1}(n+1)^2}{2}\\
+ &=(-1)^{n+1}\frac{-n(n+1)+2(n+1)^2}{2}\\
+ &=(-1)^{n+1}\frac{-n^2-n+2(n^2+2n+1)}{2}\\
+ &=(-1)^{n+1}\frac{-n^2-n+2n^2+4n+2}{2}\\
+ &=(-1)^{n+1}\frac{n^2+3n+2}{2}\\
+ &=(-1)^{n+1}\frac{(n+1)(n+2)}{2}.
+\end{align*}
+
+Dabei verwenden wir $(-1)^n=-(-1)^{n+1}$.
+Anschließend wird der Zähler ausmultipliziert,
+zusammengefasst und zum Schluss faktorisiert.
+
+Damit ist auch diese Behauptung durch
+vollständige Induktion bewiesen.

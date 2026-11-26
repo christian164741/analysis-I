@@ -1,0 +1,273 @@
+%2.4
+\section{Absolutbetrag und reelle Lösungen von Gleichungen}
+
+Der Betrag einer reellen Zahl ist durch folgende Funktion definiert:
+\[
+|\cdot|:\mathbb{R}\longrightarrow[0,\infty[,
+\qquad
+|x|=\begin{cases}
+ x,&\text{für }x\geq0,\\
+ -x,&\text{für }x<0.
+\end{cases}
+\]
+Der Betrag ist also stets nichtnegativ. Für alle $x,y\in\mathbb R$ gelten
+insbesondere die Eigenschaften
+\begin{align*}
+|xy|&=|x|\,|y|,\\
+|x+y|&\leq|x|+|y|\qquad\text{(Dreiecksungleichung)}.
+\end{align*}
+
+\textbf{Beispiele:}
+\begin{align*}
+|-7|&=-(-7)=7,\\
+|7|&=7,\\
+|x+2|&=-(x+2)\quad\text{für }x<-2.
+\end{align*}
+Bei $x=-2$ sind beide Zweige gleich null; die letzte Gleichung
+gilt daher auch für $x\leq-2$.
+
+Funktion: $ f(x)=|x| $\vspace*{2mm}\\
+\begin{center}
+	
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-2);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,4) node[left,yshift=-1em] {$y$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		\draw[thick,color=black] plot[samples=200, domain=0:4] 
+		(\x,{\x}) node[below, xshift=-6em] {$f(x)=|x|$};
+		
+		\draw[thick,color=black] plot[samples=200, domain=-4:0] 
+		(\x,{-\x}) node[below, xshift=1em]{};
+		
+		
+		
+	\end{tikzpicture}\vspace*{4mm}\\
+\end{center}
+
+\textbf{Beispiel: Betragsgleichung}
+
+Gesucht sind alle reellen Lösungen von
+\[
+|x+2|-|x-2|=1.
+\]
+Die Vorzeichen der Ausdrücke innerhalb der Beträge wechseln
+bei $x=-2$ beziehungsweise $x=2$. Deshalb betrachten wir
+drei Fälle:
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[->] (0,0)--(8,0) node[right] {$x$};
+  \draw[red,very thick] (0.4,0)--(2.5,0);
+  \draw[blue,very thick] (2.5,0)--(5.5,0);
+  \draw[green!60!black,very thick] (5.5,0)--(7.5,0);
+  \foreach \pos/\lab in {2.5/-2,5.5/2}{
+    \draw (\pos,0.10)--(\pos,-0.10) node[below] {$\lab$};
+  }
+  \node[red,above] at (1.4,0) {1. Fall};
+  \node[blue,above] at (4,0) {2. Fall};
+  \node[green!50!black,above] at (6.7,0) {3. Fall};
+\end{tikzpicture}
+\end{center}
+
+\textbf{1. Fall: $x\leq-2$}
+
+Dann ist $x+2\leq0$ und $x-2<0$. Somit folgt
+\begin{align*}
+|x+2|-|x-2|
+ &=-(x+2)-\bigl(-(x-2)\bigr)\\
+ &=-x-2+x-2\\
+ &=-4\neq1.
+\end{align*}
+Dieser Fall liefert keine Lösung.
+
+\textbf{2. Fall: $-2<x<2$}
+
+Jetzt gilt $x+2>0$ und $x-2<0$. Damit erhalten wir
+\begin{align*}
+|x+2|-|x-2|
+ &=(x+2)-\bigl(-(x-2)\bigr)\\
+ &=x+2+x-2=2x.
+\end{align*}
+Aus $2x=1$ folgt $x=\frac12$. Dieser Wert liegt im
+betrachteten Intervall und ist somit eine Lösung.
+
+\textbf{3. Fall: $x\geq2$}
+
+In diesem Fall sind beide Ausdrücke in den Beträgen
+nichtnegativ. Daher gilt
+\begin{align*}
+|x+2|-|x-2|&=(x+2)-(x-2)\\
+&=4\neq1.
+\end{align*}
+Dieser Fall liefert keine Lösung.
+
+\textbf{Ergebnis:}
+\[
+\boxed{L=\left\{\frac12\right\}.}
+\]
+
+\subsection{Aufgabe 1 zum Thema reelle Lösungen von Gleichungen}
+
+Bestimme alle reellen Lösungen der Gleichung
+\[
+\bigl||3x|-|-5|\bigr|=2.
+\]
+Da $|-5|=5$ gilt, ist die Gleichung äquivalent zu
+\[
+\bigl||3x|-5\bigr|=2.
+\]
+Wir führen die Fallunterscheidung zunächst nach dem
+Vorzeichen von $x$ durch.
+
+\textbf{1. Fall: $x\geq0$}
+
+Hier gilt $|3x|=3x$. Es bleibt also $|3x-5|=2$.
+
+\textbf{1.1 Fall: $x\geq\frac53$}
+\begin{align*}
+|3x-5|&=3x-5=2\\
+3x&=7\\
+x&=\frac73.
+\end{align*}
+Der Wert $\frac73$ erfüllt die Fallbedingung.
+
+\textbf{1.2 Fall: $0\leq x<\frac53$}
+\begin{align*}
+|3x-5|&=-(3x-5)=-3x+5=2\\
+-3x&=-3\\
+x&=1.
+\end{align*}
+Auch $x=1$ liegt im betrachteten Intervall.
+
+\textbf{2. Fall: $x<0$}
+
+Da $|3x|=-3x$, folgt
+\[
+\bigl||3x|-5\bigr|=|-3x-5|=|3x+5|=2.
+\]
+
+\textbf{2.1 Fall: $x<-\frac53$}
+\begin{align*}
+|3x+5|&=-(3x+5)=-3x-5=2\\
+-3x&=7\\
+x&=-\frac73.
+\end{align*}
+Die Lösung liegt im betrachteten Intervall.
+
+\textbf{2.2 Fall: $-\frac53\leq x<0$}
+\begin{align*}
+|3x+5|&=3x+5=2\\
+3x&=-3\\
+x&=-1.
+\end{align*}
+Auch diese Lösung erfüllt die Fallbedingung.
+
+\textbf{Ergebnis:}
+\[
+\boxed{L=\left\{-\frac73,-1,1,\frac73\right\}.}
+\]
+
+\subsection{Aufgabe 2 zum Thema reelle Lösungen von Gleichungen}
+
+Bestimme alle reellen Lösungen der folgenden Ungleichung:\\
+\begin{align*}
+	x^3+11x<6x^2+6
+\end{align*}
+Wir bringen zunächst alle Terme auf die linke Seite:
+\begin{align*}
+	\Leftrightarrow \underbrace{x^3-6x^2+11x-6}_{=:p(x)}<0
+\end{align*}
+\textbf{Nebenrechnung:}
+Faktorisierung des Polynoms $p(x)$:\
+Durch Einsetzen erkennt man $p(1)=1-6+11-6=0$. Somit ist $x_1=1$ eine Nullstelle.\\
+D.h. $ (x-x_1)=(x_1-1) $ teilt $ p(x) $\\
+Mittels Polynomdivision ergibt sich:\\
+\begin{center}
+	\begin{tabular}[t]{lll}% l=linksbündig r=rechtsbündig
+		&\;\;\;$(x^3-6x^2+11x-6)\div (x-1)=x^2-5x+6 $ \\
+		&$-\underline{(x^3-\;\;x^2)} $  \\
+		&\hspace{1.1cm}$ -5x^2+11x $\\
+		&\hspace{0.6cm}$-\underline{(-5x^2+\;\;5x) }$\\
+		&\hspace{2.8cm}$6x-6 $\\
+		&\hspace{2.43cm}$\underline{-(6x-6)} $\\
+		&\hspace{3.8cm}$0$\\
+	\end{tabular} \\
+\end{center}
+
+
+$ p(x)=(x^2-5x+6)(x-1) $\\
+Lösung der quadratischen Gleichung $ x^2-5x+6=0$.\\
+\begin{align*}
+	x^2-5x+6&=0\\
+	x^2-5x+\frac{25}{4}-\frac{25}{4}+\frac{24}{4}&=0\\
+	\bigg(x-\frac{5}{2}\bigg)^2-\frac{1}{4}&=0\\
+	\bigg(x-\frac{5}{2}\bigg)^2&=\frac{1}{4}\\
+	x-\frac{5}{2}&=\pm \sqrt{\frac{1}{4}}\\
+	x_{2,3}&=\frac{5}{2}\pm \frac{1}{2}\\
+	x_2&=3\\
+	x_3&=2
+\end{align*}
+$ p(x)=(x-3)(x-2)(x-1) $\\
+Jetzt kann man die Ungleichung durch die Faktorisierung leicht lösen:\\
+\begin{align*}
+	(x-3)(x-2)(x-1)<0
+\end{align*}
+Die Nullstellen $1$, $2$ und $3$ zerlegen die reelle Zahlengerade in vier Intervalle:\\
+Die Vorzeichen der Faktoren werden auf diesen Intervallen getrennt untersucht.\vspace*{2mm}
+
+\begin{center}
+
+
+\begin{tikzpicture}
+	%\draw[->,>=stealth] (0,0)--++(-0.5,-0.5)--++(0.5,0)--++(-0.5,-0.5);
+	
+	\node at (2,0) [red,rotate=0] {$][$};
+	\node at (2,-0.6) [black,rotate=0] {$1$};
+	\draw [red](0,0) -- (2,0) ;
+	\draw [blue](2,0) -- (4,0) ;
+	\node at (4,0) [green,rotate=0] {$][$};
+	\draw [green](4,0) -- (6,0) ;
+	\node at (4,-0.6) [black,rotate=0] {$2$};
+	\draw [->,black](6,0) -- (8,0) ;
+	\node at (6,-0.6) [black,rotate=0] {$3$};
+	\node at (6,0) [black,rotate=0] {$][$};
+\end{tikzpicture}\\
+\end{center}
+
+Bei $x=1$, $x=2$ und $x=3$ wird das Polynom zu null. Also keine Lösung, da Polynom $ <0 $ werden soll.\\
+Für die 4 Fälle gilt dann:\\
+\begin{center}
+	\( \begin{array}{|l|c|c|c|c|}
+		\hline       &(x-1)&(x-2)&(x-3)&p(x)\\
+		\hline 1.Fall: x<1&-&-&-&-\\
+		\hline 2.Fall: 1<x<2&+&-&-&+\\
+		\hline 3.Fall: 2<x<3&+&+&-&-\\
+		\hline 4.Fall: x>3&+&+&+&+\\
+		\hline
+	\end{array} \)
+\end{center}
+\textbf{Ergebnis:}
+Für $x<1$ und $2<x<3$ wird das Produkt negativ. Also ist die Lösung:\\
+\begin{align*}
+	\boxed{L=]-\infty,1[\,\cup\,]2,3[}
+\end{align*}
+
+
+

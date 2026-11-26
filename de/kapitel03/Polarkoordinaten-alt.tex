@@ -1,0 +1,340 @@
+
+\section{Polarkoordinaten komplexer Zahlen}
+\subsection{Polarkoordinaten komplexer Zahlen - Herleitung}
+
+Für $ z=x+\mathrm{i}y $ und $ |z|=1 $ gilt:\\
+\begin{align*}
+	&z=\cos(\alpha)+i\cdot \sin(\alpha) \text{ für }|z|=1\\
+\end{align*}
+\begin{center}
+	
+	\begin{tikzpicture}[scale=2.5]
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-2,-2) grid (2,2);
+		% x-Achse
+		\draw[->] (-2,0) -- (2,0) node[below,xshift=-1em] {$\mathrm{Re}$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-1,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,2) node[left,yshift=-1em] {$\mathrm{Im}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		\draw[color=black] (-4pt,-4pt) node[right] {\footnotesize $0$};
+		%\draw[thick,color=black] plot[samples=200, domain=2:4] 
+		%(\x,{2}) node[below, xshift=-5em] {$h(x)$};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=-1:2] 
+		%(\x,{\x-1}) node[below, xshift=1em]{$g(x)$};
+		
+		\draw [blue] (0,0) circle (1);
+		\filldraw[fill=green!20,draw=green!50!black] (0,0) -- (5mm,0mm) arc (0:45:5mm) -- cycle; 
+		\draw [blue,->] (0,0)-.(0.7,0.7)node[below,xshift= 0.5em,yshift=1em] {\footnotesize $z$};
+		\draw [blue,dashed] (0,.7)-.(0.7,0.7);
+		\draw [blue,dashed] (0.7,0)-.(0.7,0.7);
+		\draw [blue] (0.7,0) node[below,xshift= 0em,yshift=-0.2em] {\footnotesize $x$};
+		\draw [blue] (0.3,0.3) node[below,xshift= -0.5em,yshift=1.8em,rotate=45] {\footnotesize $|z|$};
+		\draw [blue] (0,0.7) node[below,xshift=- 0.51em,yshift=1em] {\footnotesize $y$};
+		
+		
+		\draw [red,thick] (0,0)-.(0.7,0) node[midway,xshift= 0em,yshift=-0.5em] {\footnotesize $\cos(\alpha)$};
+		\draw [red,thick] (0,0)-.(0,0.7) node[midway,xshift= -0.50em,yshift=-0em,rotate=90] {\footnotesize $\sin(\alpha)$};
+		\draw [red] (0.2,0.2) node[xshift= 0em,yshift=-0.6em,rotate=0] {\footnotesize $\alpha$};
+	\end{tikzpicture}\\
+\end{center}
+\newpage
+\noindent
+Für $ z \in \mathbb{C} $ beliebig gilt:\\
+\begin{align*}
+	z=x+\mathrm{i}y&=|z|\cos(\alpha)+|z|\;i\;\sin(\alpha)\\
+	&=|z|(\cos(\alpha)+\mathrm{i} \; \sin(\alpha))
+\end{align*}
+\begin{center}
+	
+	\fbox{\parbox  {70mm} {
+			\begin{align*}
+				z=|z|(\cos(\alpha)+\mathrm{i}\; \sin(\alpha))
+				\text{  für } \alpha \in [0,2\pi[
+			\end{align*}
+	}}
+\end{center}
+\begin{center}
+	
+	\begin{tikzpicture}[scale=2.5]
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-2,-2) grid (2,2);
+		% x-Achse
+		\draw[->] (-2,0) -- (2,0) node[below,xshift=-2em] {$\mathrm{Re}$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-1,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,2) node[left,yshift=-0.6em] {$\mathrm{Im}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		\draw[color=black] (-4pt,-4pt) node[right] {\footnotesize $0$};
+		%\draw[thick,color=black] plot[samples=200, domain=2:4] 
+		%(\x,{2}) node[below, xshift=-5em] {$h(x)$};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=-1:2] 
+		%(\x,{\x-1}) node[below, xshift=1em]{$g(x)$};
+		
+		\draw [blue] (0,0) circle (1.8);
+		\filldraw[fill=green!20,draw=green!50!black] (0,0) -- (5mm,0mm) arc (0:45:5mm) -- cycle; 
+		\draw [blue,->] (0,0)-.(1.27,1.27)node[below,xshift= 0.5em,yshift=1em] {\footnotesize $z$};
+		\draw [blue,dashed] (0,1.27)-.(1.27,1.27);
+		\draw [blue,dashed] (1.27,0)-.(1.27,1.27);
+		\draw [blue] (1.27,0) node[below,xshift= 0em,yshift=-0.2em] {\footnotesize $x$};
+		\draw [blue] (0.5,0.5) node[below,xshift= -0.5em,yshift=1.8em,rotate=45] {\footnotesize $|z|$};
+		\draw [blue] (0,1.27) node[below,xshift=- 0.51em,yshift=1em] {\footnotesize $y$};
+		
+		
+		\draw [red,thick] (0,0)-.(1.27,0) node[midway,xshift= 0em,yshift=-0.5em] {\footnotesize $|z|\cos(\alpha)$};
+		\draw [red,thick] (0,0)-.(0,1.27) node[midway,xshift= -0.50em,yshift=0em,rotate=90] {\footnotesize $|z|\sin(\alpha)$};
+		\draw [red] (0.2,0.2) node[xshift= 0em,yshift=-0.6em,rotate=0] {\footnotesize $\alpha$};
+	\end{tikzpicture}\\
+\end{center}
+Beispiel:\\
+\textbullet \;\;$ z_1=1=1+0\mathrm{i}=|1|(1+0\mathrm{i}) =1(\cos(0) +\mathrm{i}\;\sin(0))$\\
+\textbullet \;\;$ z_2=\mathrm{i}=0+1\mathrm{i}\;=|1|(0+1\;\mathrm{i})=1(\cos(\frac{\pi}{2})+\mathrm{i}\;\sin(\frac{\pi}{2})) $\\
+\textbullet \;\;$ z_3=1,5+1,6\;\mathrm{i}=|\sqrt{1,5^2+1,6^2}|(\underbrace {\scriptstyle\frac{1,5}{2,19}}_{=\cos(\alpha)}+\mathrm{i}\underbrace {\scriptscriptstyle\frac{1,6}{2,19}}_{=\sin(\alpha)})=2,19(\cos(0,684)+\mathrm{i}\;\sin(0,730))$\\
+\begin{center}
+	
+	\begin{tikzpicture}[scale=2.5]
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-2,-2) grid (2,2);
+		% x-Achse
+		\draw[->] (-2,0) -- (2,0) node[below,xshift=-1em] {$\mathrm{Re}$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-1,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,2) node[left,yshift=-1em] {$\mathrm{Im}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		\draw[color=black] (-4pt,-4pt) node[right] {\footnotesize $0$};
+		%\draw[thick,color=black] plot[samples=200, domain=2:4] 
+		%(\x,{2}) node[below, xshift=-5em] {$h(x)$};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=-1:2] 
+		%(\x,{\x-1}) node[below, xshift=1em]{$g(x)$};
+		
+		
+		\draw [green,->,thick] (0,0)-.(0,1)node[below,xshift= 0.5em,yshift=1em] {\footnotesize $z_2$};
+		\draw [blue,->,thick] (0,0)-.(1,0)node[below,xshift= 0.5em,yshift=1em] {\footnotesize $z_1$};
+		
+		\draw [red,->,thick] (0,0)-.(1.5,1.6)node[below,xshift= 0.5em,yshift=1em] {\footnotesize $z_3$};
+		\draw [red,dashed] (1.5,0)- -(1.5,1.6);
+		\draw [red,dashed] (0,1.6)- -(1.5,1.6);
+		\draw  [red,dashed] (0,1.6)node[below,xshift= -1.5em,yshift=0.6em] {\footnotesize $1,6$};
+		\draw  [red,dashed] (1.5,0)node[below,xshift= 0em,yshift=-0.3em] {\footnotesize $1,5$};
+		\draw  [red,dashed] (0.9,0.9)node[rotate=47,xshift=-1em,yshift=+1em] {\footnotesize $|2,19|$};
+	\end{tikzpicture}\\
+\end{center}
+\subsection{Polarkoordinaten komplexe Exponentialfunktion}
+
+\textbf{Komplexe  Exponentialfunktion}\\
+Es gilt für $ x,y\in \mathbb{R}  $ und der Eulerischen Formel: $ \mathrm{e}^{\mathrm{i}y}=\cos(y)+i\cdot \sin(y) $: \\
+\begin{align*}
+	&\mathrm{e}^{x+\mathrm{i}y}=\mathrm{e}^x(\textcolor{red}{\mathrm{e}^{\mathrm{i}y})}=\mathrm{e}^x\textcolor{red}{(\cos(y)+\mathrm{i} \cdot \sin(y))}\\
+	&\Rightarrow \mathrm{e}^{\mathrm{i}y}=\cos(y)+\mathrm{i}\cdot \sin(y)\\
+	&\Rightarrow \mathrm{e}^x \in \mathbb{R} \text{ daher ein Faktor}\\
+\end{align*}
+Damit können wir $ z\in \mathbb{C} \backslash \{0\} $ darstellen als:\\
+\begin{align*}
+	z=|z|(\cos(\alpha)+\mathrm{i}\;\sin(\alpha))=|z|\mathrm{e}^{\mathrm{i}\alpha}=\mathrm{e}^x\mathrm{e}^{\mathrm{i}\alpha}\;\;\;\; \text{   für } \alpha \in [0,2\pi[
+\end{align*}
+\begin{center}
+	
+	
+	
+	\boxed{z=|z|\mathrm{e}^{\mathrm{i}\alpha}}
+	
+	
+\end{center}
+Bemerkung: $\mathrm{e}^x\mathrm{e}^{\mathrm{i}x}$ wird nicht Null, deshalb ist $ z\neq 0 $.
+
+
+
+
+
+\section{Multiplikation komplexer Zahlen in Polarkoordinaten}
+
+Seien $ z_1,z_2 \in  \mathbb{C} \text{ mit } z_1=|z_1|\mathrm{e}^{\mathrm{i}\alpha_1} \text{ und }z_2=|z_2|\mathrm{e}^{\mathrm{i}\alpha_2} $ dann gilt:\\
+\begin{center}
+	\begin{align*}
+		\boxed{z_1\cdot z_2=|z_1|\mathrm{e}^{\mathrm{i}\alpha_1}\cdot |z_2|\mathrm{e}^{\mathrm{i}\alpha_2}=|z_1|\cdot|z_2|\cdot \mathrm{e}^{\mathrm{i}(\alpha_1+\alpha_2)}}
+	\end{align*}
+\end{center}
+\newpage
+\noindent
+Beispiel:\\
+\begin{align*}
+	-1=\mathrm{i}^2=\bigg(\cos\bigg(\frac{\pi}{2}\bigg)+\mathrm{i}\;\sin\bigg(\frac{\pi}{2}\bigg)\bigg)^2=\big(\mathrm{e}^{\mathrm{i}\frac{\pi}{2}}\big)^2=\mathrm{e}^{\mathrm{i}\pi}
+\end{align*}
+\begin{center}
+	\begin{align*}
+		\boxed{-1=\mathrm{e}^{\mathrm{i}\pi}}
+	\end{align*}
+\end{center}
+\underline {Motivation der Polarkoordinaten:}\\
+Berechne: $ z^n $ mit $ z \in  \mathbb{C} $\\
+\begin{align*}
+	z^n=(x+y\mathrm{i})^n=\big(|z|\mathrm{e}^{\mathrm{i}\alpha}\big)^n=|z|^n\cdot \mathrm{e}^{\mathrm{i}\alpha n}
+\end{align*}
+Bemerkung: $ (x+y\mathrm{i})^n $ ist nicht leicht zu berechnen!!\vspace*{2mm}\\
+Beispiel:\\
+Berechne: $(2+2\mathrm{i})^8 $\\
+\begin{align*}
+	(2+2\mathrm{i})^8=(2(1+\mathrm{i}))^8=2^8(1+\mathrm{i})^8=2^8(|1+\mathrm{i}|\cdot \mathrm{e}^{\mathrm{i}\alpha})^8=2^8(\sqrt{1^2+1^2}\cdot \mathrm{e}^{\mathrm{i}\alpha})^8
+\end{align*}
+Jetzt benötigt man noch $ \alpha $ :\\
+$ \alpha=? $\\
+\begin{center}
+	
+	\begin{tikzpicture}[scale=2.5]
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-2,-1) grid (2,2);
+		% x-Achse
+		\draw[->] (-2,0) -- (2,0) node[below,xshift=-1em] {$\mathrm{Re}$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-1,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-1) -- (0,2) node[left,yshift=-1em] {$\mathrm{Im}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		\draw[color=black] (-4pt,-4pt) node[right] {\footnotesize $0$};
+		%\draw[thick,color=black] plot[samples=200, domain=2:4] 
+		%(\x,{2}) node[below, xshift=-5em] {$h(x)$};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=-1:2] 
+		%(\x,{\x-1}) node[below, xshift=1em]{$g(x)$};
+		
+		%\draw [blue] (0,0) circle (1);
+		\filldraw[fill=green!20,draw=green!50!black] (0,0) -- (8mm,0mm) arc (0:45:8mm) -- cycle; 
+		\draw [blue,->] (0,0)-.(1,1)node[below,xshift= 0.5em,yshift=1em] {\footnotesize $1+i$};
+		%\draw [blue,dashed] (0,.7)-.(0.7,0.7);
+		%\draw [blue,dashed] (0.7,0)-.(0.7,0.7);
+		%\draw [blue] (0.7,0) node[below,xshift= 0em,yshift=-0.2em] {\footnotesize $x$};
+		\draw [blue] (0.3,0.3) node[below,xshift= -0.5em,yshift=1.8em,rotate=45] {\footnotesize $|\sqrt{2}|$};
+		%\draw [blue] (0,0.7) node[below,xshift=- 0.51em,yshift=1em] {\footnotesize $y$};
+		
+		
+		%\draw [red,thick] (0,0)-.(0.7,0) node[midway,xshift= 0em,yshift=-0.5em] {\footnotesize $cos(\alpha)$};
+		%\draw [red,thick] (0,0)-.(0,0.7) node[midway,xshift= -0.50em,yshift=-0em,rotate=90] {\footnotesize $sin(\alpha)$};
+		\draw [red] (0.2,0.2) node[xshift= 0.8em,yshift=-0.6em,rotate=0] {\footnotesize $\alpha=\frac{\pi}{4}$};
+	\end{tikzpicture}\\
+\end{center}
+dann gilt:\\
+\begin{align*}
+	(2+2\mathrm{i})^8=2^8=2^8\big(\sqrt{2}\big)^8\cdot \mathrm{e}^{\mathrm{i} \frac{\pi}{4}\cdot 8}=2^8 2^4 \mathrm{e}^{\mathrm{i}2\pi}=2^{12} \big(\underbrace {\mathrm{e}^{\mathrm{i}\pi}}_{=-1}\big)^2=4096\cdot (-1)^2=4096
+\end{align*}
+\subsection{ Aufgabe zur Multiplikation komplexer Zahlen in Polarkoordinaten}
+
+Stelle die folgende komplexe Zahl in der Form von $ x+\mathrm{i}y $ dar:\\
+\begin{align*}
+	(2+2\mathrm{i})^n+(2-2\mathrm{i})^n \text{ für } n\in \mathbb{N}
+\end{align*}
+\newpage
+\noindent
+\textbullet \;\; Umformung der komplexen Zahl:\\
+\begin{quote}
+	\begin{align*}
+		(2+2\mathrm{i})^n+(2-2\mathrm{i})^n&=(2(1+\mathrm{i}))^n+(2(1-\mathrm{i}))^n\\
+		&=2^n(1+\mathrm{i})^n+2^n(1-\mathrm{i})^n\\
+		&=2^n \big((1+\mathrm{i})^n+(1-\mathrm{i})^n  \big)
+	\end{align*}
+\end{quote}
+\textbullet \;\; Darstellung von $ (1+\mathrm{i}) $ und $ (1-\mathrm{i}) $ in Polarkoordinaten.\\
+\begin{center}
+	
+	\begin{tikzpicture}[scale=2.5]
+		\filldraw [->,draw=black,fill=red!20] (0,0)--(9mm,0mm) arc (0:315:9mm);
+		\filldraw[->,draw=black,fill=green!20] (0,0) -- (7mm,0mm) arc (0:45:7mm); 
+		\filldraw[->,fill=orange!20,draw=black,rotate=-45] (0,0) -- (8mm,0mm) arc (0:45:8mm); 
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-2,-2) grid (2,2);
+		% x-Achse
+		\draw[->] (-2,0) -- (2,0) node[below,xshift=-1em] {$\mathrm{\mathrm{Re}}$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-1,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,2) node[left,yshift=-1em] {$\mathrm{\mathrm{Im}}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=black] (-4pt,-4pt) node[right] {\footnotesize $0$};
+		
+		
+		\draw [blue,->] (0,0)-.(1,1)node[below,xshift= 0.5em,yshift=1em] {\footnotesize $1+\mathrm{i}$};
+		
+		\draw [blue,->] (0,0)-.(1,-1)node[below,xshift= 0.5em,yshift=1em] {\footnotesize $1-\mathrm{i}$};
+		
+		\draw [blue] (0.2,0.2) node[xshift= 0.8em,yshift=-0.6em,rotate=0] {\footnotesize $\alpha=\frac{\pi}{4}$};
+		\draw [blue] (-0.2,-0.2) node[xshift= 3.8em,yshift=0.1em,rotate=0] {\footnotesize $\overset{\AC}{\alpha}=\frac{\pi}{4}$};
+		\draw [blue] (-0.6,0.6) node[xshift= 1.3em,yshift=-0.9em,rotate=0] {\footnotesize $\beta=2\pi-\overset{\AC}{\alpha}$};
+		
+	\end{tikzpicture}\\
+\end{center}
+\textbullet \;\; $ 1+\mathrm{i}=|1+\mathrm{i}|e^{\mathrm{i}\alpha}=\sqrt{2}\mathrm{e}^{\mathrm{i}\frac{\pi}{4}}$\\
+\textbullet \;\; $ 1-\mathrm{i}=|1-\mathrm{i}|\mathrm{e}^{\mathrm{i}\beta} $\\
+\begin{quote}
+	$\beta=2\pi-\overset{\AC}{\alpha}=2\pi-\frac{\pi}{4}=\frac{7\pi}{4}  $\\
+	$ 1-\mathrm{i}=\sqrt{2}\mathrm{e}^{\mathrm{i}\frac{7\pi}{4}} $
+\end{quote}
+Dann ist:\\
+\begin{align*}
+	2^n \big((1+\mathrm{i})^n+(1-\mathrm{i})^n  \big)&=2^n \bigg(\big(\sqrt{2}\mathrm{e}^{\mathrm{i}\frac{\pi}{4}}\big)+\big(\sqrt{2} \mathrm{e}^{\mathrm{i}\frac{7\pi}{4}} \big)  \bigg)^n\\
+	&=2^n\big(2^{\frac{n}{2}}\mathrm{e}^{\mathrm{i}\cdot n\frac{\pi}{4}}+2^{\frac{n}{2}}\mathrm{e}^{\mathrm{i}\cdot n\frac{7\pi}{4}}\big)\\
+	&=2^{n+\frac{n}{2}}\big(\mathrm{e}^{\mathrm{i}\cdot n\frac{\pi}{4}}+\mathrm{e}^{\mathrm{i}\cdot n\frac{7\pi}{4}}\big)
+\end{align*}
+Es gilt: $\mathrm{e}^{\mathrm{i}\alpha}=\cos(\alpha)+\mathrm{i}\cdot \sin(\alpha)$\\
+Dies eingesetzt ergibt:\\ 
+\begin{align*}
+	2^n \big((1+\mathrm{i})^n+(1-\mathrm{i})^n  \big)&=2^{n+\frac{n}{2}}\big(\cos(\genfrac{}{}{}{2}{ n\pi}{ 4}) +\mathrm{i}\cdot \sin(\genfrac{}{}{}{2}{n\pi}{4})+ \cos(\genfrac{}{}{}{2}{  7 n \pi }{ 4}) +\mathrm{i}\cdot \sin(\genfrac{}{}{}{2}{ 7 n\pi  }{4})  \big)\\
+	&
+\end{align*}
+\begin{align*}
+	(2+2\mathrm{i})^n+(2-2\mathrm{i})^n=\underbrace {2^{n+\frac{n}{2}}\big(\cos(\genfrac{}{}{}{2}{n\pi }{4})+\cos(\genfrac{}{}{}{2}{ 7 n\pi  }{4}) \big)}_{x}+\underbrace {\mathrm{i} }_{\mathrm{i}}
+	\underbrace {2^{n+\frac{n}{2}}(sin(\genfrac{}{}{}{2}{n\pi}{4})+\sin(\genfrac{}{}{}{2}{ 7 n\pi }{4 }   )}_{y}
+\end{align*}
