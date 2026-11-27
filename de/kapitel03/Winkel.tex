@@ -1,165 +1,217 @@
 \section{Bestimmung des Winkels bei Polarkoordinaten}
 
-Sei $z \in \mathbb{C}\setminus\{0\} $ und $ z=x+\mathrm{i}y=|z|\;\mathrm{e}^{\mathrm{i}\alpha} $\vspace*{2mm}\\
-Wie bestimmt man den Winkel $ \alpha $ ?\\
-\begin{center}
-	\begin{align*}
-		z=|z|(\cos(\alpha)+\mathrm{i}\;\sin(\alpha))
-	\end{align*}
-	\begin{tikzpicture}[scale=2.5]
-		
-		% Gitternetzlinien
-		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-2,-2) grid (2,2);
-		% x-Achse
-		\draw[->] (-2,0) -- (2,0) node[below,xshift=-2em] {$\mathrm{Re}$}; 
-		%Zahlen auf x-Achse
-		\foreach \x in {-1,...,-1}
-		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
-		\foreach \x in {1,...,1}
-		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
-		% y-Achse 
-		\draw[->] (0,-2) -- (0,2) node[left,yshift=-0.6em] {$\mathrm{Im}$};%node[above left]
-		%Zahlen auf y-Achse
-		\foreach \y in {-1,...,-1}
-		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
-		\foreach \y in {1,...,1}
-		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
-		%Ursprung
-		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
-		\draw[color=black] (-4pt,-4pt) node[right] {\footnotesize $0$};
-		%\draw[thick,color=black] plot[samples=200, domain=2:4] 
-		%(\x,{2}) node[below, xshift=-5em] {$h(x)$};
-		
-		%\draw[thick,color=black] plot[samples=200, domain=-1:2] 
-		%(\x,{\x-1}) node[below, xshift=1em]{$g(x)$};
-		
-		\draw [blue] (0,0) circle (1.8);
-		\filldraw[fill=green!20,draw=green!50!black] (0,0) -- (5mm,0mm) arc (0:45:5mm) -- cycle; 
-		\draw [blue,->] (0,0)-.(1.27,1.27)node[below,xshift= 2em,yshift=1em] {\footnotesize $z=x+\mathrm{i}y$};
-		\draw [blue,dashed] (0,1.27)-.(1.27,1.27);
-		\draw [blue,dashed] (1.27,0)-.(1.27,1.27);
-		\draw [blue] (1.27,0) node[below,xshift= 0em,yshift=-0.2em] {\footnotesize $x$};
-		\draw [blue] (0.5,0.5) node[below,xshift= -0.5em,yshift=1.8em,rotate=45] {\footnotesize $|z|$};
-		\draw [blue] (0,1.27) node[below,xshift=- 0.51em,yshift=1em] {\footnotesize $y$};
-		
-		
-		\draw [red,thick] (0,0)-.(1.27,0) node[midway,xshift= 0em,yshift=-0.5em] {\footnotesize $|z|\cos(\alpha)$};
-		\draw [red,thick] (0,0)-.(0,1.27) node[midway,xshift= -0.50em,yshift=0em,rotate=90] {\footnotesize $|z|\sin(\alpha)$};
-		\draw [red] (0.2,0.2) node[xshift= 0em,yshift=-0.6em,rotate=0] {\footnotesize $\alpha$};
-	\end{tikzpicture}\\
-\end{center}
-Die Umkehrfunktion von $ \cos(\alpha) $ bzw. $ \sin(\alpha) $ sind:\\
+Sei $z\in\mathbb{C}\setminus\{0\}$ mit
+\[
+z=x+\mathrm{i}y=|z|\,\mathrm{e}^{\mathrm{i}\alpha},
+\qquad
+|z|=\sqrt{x^2+y^2}>0.
+\]
+Wie bestimmt man den Winkel $\alpha$?
+Wir wählen im Folgenden den Winkel eindeutig im Intervall
+$\alpha\in[0,2\pi[$.
+
+\subsection*{Zusammenhang zwischen kartesischen Koordinaten und Polarform}
+
+Mit der Eulerformel gilt:
+\[
+z=|z|(\cos\alpha+\mathrm{i}\sin\alpha).
+\]
+Durch Vergleich von Real- und Imaginärteil erhält man
 \begin{align*}
-	&\arccos: [-1,1]\longmapsto [0,\pi]\\
-	&\arcsin: [-1,1]\longmapsto [\scriptscriptstyle -\genfrac{}{}{}{\pi}{\pi}{2 },\genfrac{}{}{}{2}{\pi}{2 }\displaystyle ]
+x&=|z|\cos\alpha,
+&
+y&=|z|\sin\alpha.
 \end{align*}
-Dann gilt:\\
-\begin{align*}
-	&x=|z|\cos(\alpha)\Leftrightarrow \cos(\alpha)=\frac{x}{|z|}&y=|z|sin(\alpha)\Leftrightarrow \cos(\alpha)=\frac{y}{|z|}\\
-	&\alpha=\arccos \bigg(\frac{x}{|z| }\bigg)
-	&\alpha=\arcsin \bigg(\frac{y }{|z| }\bigg)\\
-\end{align*}
-Bemerkung:\\
-Falsch ist:\\
-\begin{align*}
-	\alpha=\arccos(\genfrac{}{}{}{2}{x}{|z| })=\arcsin(\genfrac{}{}{}{2}{y}{|z| })
-\end{align*}
-Weil die Abbildung vom arccos $[0,\pi]  $ ist und vom arcsin $ [\scriptscriptstyle -\genfrac{}{}{}{\pi}{\pi}{2 },\genfrac{}{}{}{2}{\pi}{2 }\displaystyle ] $ ist. \vspace*{4mm}\\
-\textbullet \;\; für $ \alpha [0,\pi]$ gilt:\\
 
 \begin{center}
-	$ \alpha=\arccos(\genfrac{}{}{}{2}{x }{|z| }) $ für $[0,\pi]$\\
-	\begin{tikzpicture}[scale=2.5]
-		\filldraw [->,draw=black,fill=red!20] (0,0)--(18mm,0mm) arc (0:180:18mm);
-		% Gitternetzlinien
-		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-2,-2) grid (2,2);
-		% x-Achse
-		\draw[->] (-2,0) -- (2,0) node[below,xshift=-2em] {$\mathrm{Re}$}; 
-		%Zahlen auf x-Achse
-		\foreach \x in {-1,...,-1}
-		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
-		\foreach \x in {1,...,1}
-		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
-		% y-Achse 
-		\draw[->] (0,-2) -- (0,2) node[left,yshift=-0.6em] {$\mathrm{Im}$};%node[above left]
-		%Zahlen auf y-Achse
-		\foreach \y in {-1,...,-1}
-		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
-		\foreach \y in {1,...,1}
-		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
-		%Ursprung
-		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
-		\draw[color=black] (-4pt,-4pt) node[right] {\footnotesize $0$};
-		%\draw[thick,color=black] plot[samples=200, domain=2:4] 
-		%(\x,{2}) node[below, xshift=-5em] {$h(x)$};
-		
-		%\draw[thick,color=black] plot[samples=200, domain=-1:2] 
-		%(\x,{\x-1}) node[below, xshift=1em]{$g(x)$};
-		
-		%\draw [blue] (0,0) circle (1.8);
-		\filldraw[fill=green!20,draw=green!50!black] (0,0) -- (5mm,0mm) arc (0:45:5mm) -- cycle; 
-		\draw [blue,->] (0,0)-.(1.27,1.27)node[below,xshift= 2em,yshift=1em] {\footnotesize $z=x+\mathrm{i}y$};
-		\draw [blue,dashed] (0,1.27)-.(1.27,1.27);
-		\draw [blue,dashed] (1.27,0)-.(1.27,1.27);
-		\draw [blue] (1.27,0) node[below,xshift= 0em,yshift=-0.2em] {\footnotesize $x$};
-		\draw [blue] (0.5,0.5) node[below,xshift= -0.5em,yshift=1.8em,rotate=45] {\footnotesize $|z|$};
-		\draw [blue] (0,1.27) node[below,xshift=- 0.51em,yshift=1em] {\footnotesize $y$};
-		
-		
-		
-		\draw [red] (0.2,0.2) node[xshift= 0em,yshift=-0.6em,rotate=0] {\footnotesize $\alpha$};
-		%\draw[->,draw=green] (0,0) -- (18mm,0mm) arc (0:180:18mm) -- cycle; 
-		\draw [blue] (-1.5,.2) node[below,xshift=- 0em,yshift=0em] { $\alpha=\pi$};
-		\draw [blue] (1.5,.2) node[below,xshift=- 0em,yshift=0em] { $\alpha=0$};
-	\end{tikzpicture}\\
+\begin{tikzpicture}[scale=2.5]
+    % Gitternetz wie in der ursprünglichen Zeichnung
+    \draw[xstep=1cm,ystep=1cm,very thin,color=lightgray]
+        (-2,-2) grid (2,2);
+    % Koordinatenachsen
+    \draw[->] (-2,0)--(2,0) node[below,xshift=-2em] {$\mathrm{Re}$};
+    \draw[->] (0,-2)--(0,2) node[left,yshift=-0.6em] {$\mathrm{Im}$};
+    \foreach \x in {-1,1}
+      \draw (\x,2pt)--(\x,-2pt) node[below] {\footnotesize $\x$};
+    \foreach \y in {-1,1}
+      \draw (2pt,\y)--(-2pt,\y) node[left] {\footnotesize $\y$};
+    \node[below left] at (0,0) {\footnotesize $0$};
+
+    \draw[blue] (0,0) circle (1.8);
+    \filldraw[fill=green!20,draw=green!50!black]
+       (0,0)--(0.5,0) arc (0:45:0.5)--cycle;
+    \draw[blue,->,thick] (0,0)--(1.27,1.27)
+       node[right] {\footnotesize $z=x+\mathrm{i}y$};
+    \draw[blue,dashed] (0,1.27)--(1.27,1.27)--(1.27,0);
+    \node[blue,below] at (1.27,0) {\footnotesize $x$};
+    \node[blue,left] at (0,1.27) {\footnotesize $y$};
+    \node[blue,above,rotate=45] at (0.7,0.7) {\footnotesize $|z|$};
+    \draw[red,thick] (0,0)--(1.27,0)
+       node[midway,below] {\footnotesize $|z|\cos\alpha$};
+    \draw[red,thick] (0,0)--(0,1.27)
+       node[midway,left,rotate=90, yshift=0.9 em] {\footnotesize $|z|\sin\alpha$};
+    \node[red!70!black] at (0.37,0.18) {\footnotesize $\alpha$};
+\end{tikzpicture}
 \end{center}
-\newpage
+
+Wir lösen die beiden Gleichungen nach den trigonometrischen
+Funktionswerten auf:
+\begin{align*}
+x=|z|\cos\alpha
+&\quad\Longleftrightarrow\quad
+\cos\alpha=\frac{x}{|z|},\\
+y=|z|\sin\alpha
+&\quad\Longleftrightarrow\quad
+\sin\alpha=\frac{y}{|z|}.
+\end{align*}
+
+Die Umkehrfunktionen besitzen unterschiedliche Wertebereiche:
+\[
+\arccos:[-1,1]\longrightarrow[0,\pi],
+\qquad
+\arcsin:[-1,1]\longrightarrow
+\left[-\frac{\pi}{2},\frac{\pi}{2}\right].
+\]
+Daher kann man im Allgemeinen \emph{nicht} schreiben:
+\[
+\alpha
+=\arccos\left(\frac{x}{|z|}\right)
+=\arcsin\left(\frac{y}{|z|}\right).
+\]
+Aus den einzelnen Funktionswerten lässt sich der Winkel ohne
+zusätzliche Prüfung des Quadranten nicht eindeutig bestimmen.
+
+\subsection*{Bestimmung des Winkels über den Kosinus}
+
+Wir wählen $\alpha\in[0,2\pi[$.
+Da $\arccos$ Werte zwischen $0$ und $\pi$ liefert,
+müssen wir nach dem Vorzeichen von $y$ unterscheiden.
+
+\textbf{1. Fall: $y\geq0$ (obere Halbebene einschließlich der reellen Achse).}
+
+Für $y\geq0$ gilt:
+\[
+\boxed{\alpha=\arccos\left(\frac{x}{|z|}\right).}
+\]
+Damit sind die Winkel von $0$ bis $\pi$ erfasst.
+Bei $y=0$ und $x>0$ ist $\alpha=0$;
+bei $y=0$ und $x<0$ ist $\alpha=\pi$.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.5]
+    % Oberer Halbkreis
+    \fill[red!20] (0,0)--(1.8,0)
+        arc[start angle=0,end angle=180,radius=1.8]--cycle;
+    % Gitternetz erhalten
+    \draw[xstep=1cm,ystep=1cm,very thin,color=lightgray]
+        (-2,-2) grid (2,2);
+    \draw[->] (-2,0)--(2,0)
+        node[below,xshift=-2em] {$\mathrm{Re}$};
+    \draw[->] (0,-2)--(0,2)
+        node[left,yshift=-0.6em] {$\mathrm{Im}$};
+    \foreach \x in {-1,1}
+      \draw (\x,2pt)--(\x,-2pt) node[below] {\footnotesize $\x$};
+    \foreach \y in {-1,1}
+      \draw (2pt,\y)--(-2pt,\y) node[left] {\footnotesize $\y$};
+    \node[below left] at (0,0) {\footnotesize $0$};
+
+    \draw[red!70!black,thick,->] (1.8,0)
+        arc[start angle=0,end angle=175,radius=1.8];
+    \filldraw[fill=green!20,draw=green!50!black]
+        (0,0)--(0.5,0) arc (0:45:0.5)--cycle;
+    \draw[blue,->,thick] (0,0)--(1.27,1.27)
+        node[right] {\footnotesize $z=x+\mathrm{i}y$};
+    \draw[blue,dashed] (0,1.27)--(1.27,1.27)--(1.27,0);
+    \node[blue,below] at (1.27,0) {\footnotesize $x$};
+    \node[blue,left] at (0,1.27) {\footnotesize $y$};
+    \node[red!70!black] at (0.37,0.18) {\footnotesize $\alpha$};
+    \node[blue,above] at (-1.46,0.08) {\footnotesize $\alpha=\pi$};
+    \node[blue,above] at (1.43,0.08) {\footnotesize $\alpha=0$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{2. Fall: $y<0$ (untere Halbebene).}
+
+Der Kosinus ist für $\alpha$ und $2\pi-\alpha$ gleich.
+Die Funktion $\arccos$ liefert jedoch nur den Winkel
+im Intervall $[0,\pi]$. Deshalb müssen wir für
+die untere Halbebene von $2\pi$ subtrahieren:
+\[
+\boxed{
+\alpha=2\pi-\arccos\left(\frac{x}{|z|}\right).
+}
+\qquad (\pi<\alpha<2\pi)
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=2.5]
+    % Fast vollständiger Umlauf bis zum Beispielwinkel 315 Grad
+    \fill[red!20] (0,0)--(1.8,0)
+        arc[start angle=0,end angle=315,radius=1.8]--cycle;
+    % Gitternetz erhalten
+    \draw[xstep=1cm,ystep=1cm,very thin,color=lightgray]
+        (-2,-2) grid (2,2);
+    \draw[->] (-2,0)--(2,0)
+        node[below,xshift=-2em] {$\mathrm{Re}$};
+    \draw[->] (0,-2)--(0,2)
+        node[left,yshift=-0.6em] {$\mathrm{Im}$};
+    \foreach \x in {-1,1}
+      \draw (\x,2pt)--(\x,-2pt) node[below] {\footnotesize $\x$};
+    \foreach \y in {-1,1}
+      \draw (2pt,\y)--(-2pt,\y) node[left] {\footnotesize $\y$};
+    \node[below left] at (0,0) {\footnotesize $0$};
+
+    \draw[red!70!black,thick,->] (1.8,0)
+       arc[start angle=0,end angle=313,radius=1.8];
+    \filldraw[fill=green!20,draw=green!50!black]
+       (0,0)--(0.5,0) arc (0:-45:0.5)--cycle;
+    \draw[blue,->,thick] (0,0)--(1.27,-1.27)
+        node[right] {\footnotesize $z=x+\mathrm{i}y$};
+    \draw[blue,dashed] (0,-1.27)--(1.27,-1.27)--(1.27,0);
+    \node[blue,below] at (1.27,0) {\footnotesize $x$};
+    \node[blue,left] at (0,-1.27) {\footnotesize $y$};
+    \node[red!70!black] at (0.38,-0.18) {\footnotesize $\beta$};
+    \node[blue] at (-1.12,1.08)
+        {\footnotesize $\alpha=2\pi-\beta$};
+\end{tikzpicture}
+\end{center}
+
+In der unteren Halbebene ist der eingezeichnete kleine
+Winkel $\beta$ gleich
+$\arccos\left(\frac{x}{|z|}\right)$.
+Der gesuchte Winkel $\alpha$ wird gegen den
+Uhrzeigersinn von der positiven reellen Achse aus gemessen.
+
+\medskip
 \noindent
-\textbullet \;\; für $ \alpha ]\pi,2\pi[ $ gilt:\\
+\textbf{Zusammenfassung:}
+\[
+\boxed{
+\alpha=
+\begin{cases}
+\displaystyle\arccos\left(\frac{x}{|z|}\right),
+    & y\geq0,\\[8pt]
+\displaystyle2\pi-\arccos\left(\frac{x}{|z|}\right),
+    & y<0.
+\end{cases}
+\quad(z\neq0)
+}
+\]
 
-\begin{center}
-	$ \alpha=2\pi-\arccos(\genfrac{}{}{}{2}{x }{|z| }) $ für $]\pi,2\pi[  $\\
-	\begin{tikzpicture}[scale=2.5]
-		\filldraw [->,draw=black,fill=red!20] (0,0)--(18mm,0mm) arc (0:315:18mm);
-		% Gitternetzlinien
-		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-2,-2) grid (2,2);
-		% x-Achse
-		\draw[->] (-2,0) -- (2,0) node[below,xshift=-2em] {$\mathrm{Re}$}; 
-		%Zahlen auf x-Achse
-		\foreach \x in {-1,...,-1}
-		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
-		\foreach \x in {1,...,1}
-		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
-		% y-Achse 
-		\draw[->] (0,-2) -- (0,2) node[left,yshift=-0.6em] {$\mathrm{Im}$};%node[above left]
-		%Zahlen auf y-Achse
-		\foreach \y in {-1,...,-1}
-		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
-		\foreach \y in {1,...,1}
-		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
-		%Ursprung
-		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
-		\draw[color=black] (-4pt,-4pt) node[right] {\footnotesize $0$};
-		%\draw[thick,color=black] plot[samples=200, domain=2:4] 
-		%(\x,{2}) node[below, xshift=-5em] {$h(x)$};
-		
-		%\draw[thick,color=black] plot[samples=200, domain=-1:2] 
-		%(\x,{\x-1}) node[below, xshift=1em]{$g(x)$};
-		
-		%\draw [blue] (0,0) circle (1.8);
-		\filldraw[fill=green!20,draw=green!50!black] (0,0) -- (5mm,0mm) arc (0:-45:5mm) -- cycle; 
-		\draw [blue,->] (0,0)-.(1.27,-1.27)node[below,xshift= 2em,yshift=0.8em] {\footnotesize $z=x+\mathrm{i}y$};
-		\draw [blue,dashed] (0,-1.27)-.(1.27,-1.27);
-		\draw [blue,dashed] (1.27,0)-.(1.27,-1.27);
-		%\draw [blue] (1.27,0) node[below,xshift= 0em,yshift=-0.2em] {\footnotesize $x$};
-		%\draw [blue] (-0.5,0.9) node[below,xshift= -0.5em,yshift=1.8em,rotate=45] {\footnotesize $|z|$};
-		%\draw [blue] (0,1.27) node[below,xshift=- 0.51em,yshift=1em] {\footnotesize $y$};
-		
-		
-		
-		\draw [red] (0.2,-0) node[xshift= 0em,yshift=-0.6em,rotate=0] {\footnotesize $\beta$};
-		%\draw[->,draw=green] (0,0) -- (18mm,0mm) arc (0:180:18mm) -- cycle; 
-		\draw [blue] (-1,0.9) node[below,xshift=- 0em,yshift=0em] { $\alpha=2\pi-\beta$};
-		%\draw [blue] (1.5,.2) node[below,xshift=- 0em,yshift=0em] { $\alpha=0$};
-	\end{tikzpicture}\\
-\end{center}
+\textbf{Beispiel:} Für $z=1-\mathrm{i}$ sind
+$x=1$, $y=-1$ und $|z|=\sqrt{2}$.
+Da $y<0$ gilt, erhalten wir:
+\begin{align*}
+\alpha
+ &=2\pi-\arccos\left(\frac1{\sqrt2}\right)\\
+ &=2\pi-\frac{\pi}{4}
+  =\frac{7\pi}{4}.
+\end{align*}
+
+\textbf{Bemerkung:}
+Für $z=0$ ist der Winkel nicht definiert.
+Mit einer zweistelligen Arkustangensfunktion
+$\operatorname{atan2}(y,x)$ lässt sich der Quadrant
+in der Praxis direkt berücksichtigen; negative
+Winkel werden für die Darstellung in $[0,2\pi[$
+um $2\pi$ erhöht.

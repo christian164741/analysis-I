@@ -1,0 +1,165 @@
+\section{Bestimmung des Winkels bei Polarkoordinaten}
+
+Sei $z \in \mathbb{C}\setminus\{0\} $ und $ z=x+\mathrm{i}y=|z|\;\mathrm{e}^{\mathrm{i}\alpha} $\vspace*{2mm}\\
+Wie bestimmt man den Winkel $ \alpha $ ?\\
+\begin{center}
+	\begin{align*}
+		z=|z|(\cos(\alpha)+\mathrm{i}\;\sin(\alpha))
+	\end{align*}
+	\begin{tikzpicture}[scale=2.5]
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-2,-2) grid (2,2);
+		% x-Achse
+		\draw[->] (-2,0) -- (2,0) node[below,xshift=-2em] {$\mathrm{Re}$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-1,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,2) node[left,yshift=-0.6em] {$\mathrm{Im}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		\draw[color=black] (-4pt,-4pt) node[right] {\footnotesize $0$};
+		%\draw[thick,color=black] plot[samples=200, domain=2:4] 
+		%(\x,{2}) node[below, xshift=-5em] {$h(x)$};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=-1:2] 
+		%(\x,{\x-1}) node[below, xshift=1em]{$g(x)$};
+		
+		\draw [blue] (0,0) circle (1.8);
+		\filldraw[fill=green!20,draw=green!50!black] (0,0) -- (5mm,0mm) arc (0:45:5mm) -- cycle; 
+		\draw [blue,->] (0,0)-.(1.27,1.27)node[below,xshift= 2em,yshift=1em] {\footnotesize $z=x+\mathrm{i}y$};
+		\draw [blue,dashed] (0,1.27)-.(1.27,1.27);
+		\draw [blue,dashed] (1.27,0)-.(1.27,1.27);
+		\draw [blue] (1.27,0) node[below,xshift= 0em,yshift=-0.2em] {\footnotesize $x$};
+		\draw [blue] (0.5,0.5) node[below,xshift= -0.5em,yshift=1.8em,rotate=45] {\footnotesize $|z|$};
+		\draw [blue] (0,1.27) node[below,xshift=- 0.51em,yshift=1em] {\footnotesize $y$};
+		
+		
+		\draw [red,thick] (0,0)-.(1.27,0) node[midway,xshift= 0em,yshift=-0.5em] {\footnotesize $|z|\cos(\alpha)$};
+		\draw [red,thick] (0,0)-.(0,1.27) node[midway,xshift= -0.50em,yshift=0em,rotate=90] {\footnotesize $|z|\sin(\alpha)$};
+		\draw [red] (0.2,0.2) node[xshift= 0em,yshift=-0.6em,rotate=0] {\footnotesize $\alpha$};
+	\end{tikzpicture}\\
+\end{center}
+Die Umkehrfunktion von $ \cos(\alpha) $ bzw. $ \sin(\alpha) $ sind:\\
+\begin{align*}
+	&\arccos: [-1,1]\longmapsto [0,\pi]\\
+	&\arcsin: [-1,1]\longmapsto [\scriptscriptstyle -\genfrac{}{}{}{\pi}{\pi}{2 },\genfrac{}{}{}{2}{\pi}{2 }\displaystyle ]
+\end{align*}
+Dann gilt:\\
+\begin{align*}
+	&x=|z|\cos(\alpha)\Leftrightarrow \cos(\alpha)=\frac{x}{|z|}&y=|z|sin(\alpha)\Leftrightarrow \cos(\alpha)=\frac{y}{|z|}\\
+	&\alpha=\arccos \bigg(\frac{x}{|z| }\bigg)
+	&\alpha=\arcsin \bigg(\frac{y }{|z| }\bigg)\\
+\end{align*}
+Bemerkung:\\
+Falsch ist:\\
+\begin{align*}
+	\alpha=\arccos(\genfrac{}{}{}{2}{x}{|z| })=\arcsin(\genfrac{}{}{}{2}{y}{|z| })
+\end{align*}
+Weil die Abbildung vom arccos $[0,\pi]  $ ist und vom arcsin $ [\scriptscriptstyle -\genfrac{}{}{}{\pi}{\pi}{2 },\genfrac{}{}{}{2}{\pi}{2 }\displaystyle ] $ ist. \vspace*{4mm}\\
+\textbullet \;\; für $ \alpha [0,\pi]$ gilt:\\
+
+\begin{center}
+	$ \alpha=\arccos(\genfrac{}{}{}{2}{x }{|z| }) $ für $[0,\pi]$\\
+	\begin{tikzpicture}[scale=2.5]
+		\filldraw [->,draw=black,fill=red!20] (0,0)--(18mm,0mm) arc (0:180:18mm);
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-2,-2) grid (2,2);
+		% x-Achse
+		\draw[->] (-2,0) -- (2,0) node[below,xshift=-2em] {$\mathrm{Re}$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-1,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,2) node[left,yshift=-0.6em] {$\mathrm{Im}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		\draw[color=black] (-4pt,-4pt) node[right] {\footnotesize $0$};
+		%\draw[thick,color=black] plot[samples=200, domain=2:4] 
+		%(\x,{2}) node[below, xshift=-5em] {$h(x)$};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=-1:2] 
+		%(\x,{\x-1}) node[below, xshift=1em]{$g(x)$};
+		
+		%\draw [blue] (0,0) circle (1.8);
+		\filldraw[fill=green!20,draw=green!50!black] (0,0) -- (5mm,0mm) arc (0:45:5mm) -- cycle; 
+		\draw [blue,->] (0,0)-.(1.27,1.27)node[below,xshift= 2em,yshift=1em] {\footnotesize $z=x+\mathrm{i}y$};
+		\draw [blue,dashed] (0,1.27)-.(1.27,1.27);
+		\draw [blue,dashed] (1.27,0)-.(1.27,1.27);
+		\draw [blue] (1.27,0) node[below,xshift= 0em,yshift=-0.2em] {\footnotesize $x$};
+		\draw [blue] (0.5,0.5) node[below,xshift= -0.5em,yshift=1.8em,rotate=45] {\footnotesize $|z|$};
+		\draw [blue] (0,1.27) node[below,xshift=- 0.51em,yshift=1em] {\footnotesize $y$};
+		
+		
+		
+		\draw [red] (0.2,0.2) node[xshift= 0em,yshift=-0.6em,rotate=0] {\footnotesize $\alpha$};
+		%\draw[->,draw=green] (0,0) -- (18mm,0mm) arc (0:180:18mm) -- cycle; 
+		\draw [blue] (-1.5,.2) node[below,xshift=- 0em,yshift=0em] { $\alpha=\pi$};
+		\draw [blue] (1.5,.2) node[below,xshift=- 0em,yshift=0em] { $\alpha=0$};
+	\end{tikzpicture}\\
+\end{center}
+\newpage
+\noindent
+\textbullet \;\; für $ \alpha ]\pi,2\pi[ $ gilt:\\
+
+\begin{center}
+	$ \alpha=2\pi-\arccos(\genfrac{}{}{}{2}{x }{|z| }) $ für $]\pi,2\pi[  $\\
+	\begin{tikzpicture}[scale=2.5]
+		\filldraw [->,draw=black,fill=red!20] (0,0)--(18mm,0mm) arc (0:315:18mm);
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-2,-2) grid (2,2);
+		% x-Achse
+		\draw[->] (-2,0) -- (2,0) node[below,xshift=-2em] {$\mathrm{Re}$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-1,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,2) node[left,yshift=-0.6em] {$\mathrm{Im}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		\draw[color=black] (-4pt,-4pt) node[right] {\footnotesize $0$};
+		%\draw[thick,color=black] plot[samples=200, domain=2:4] 
+		%(\x,{2}) node[below, xshift=-5em] {$h(x)$};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=-1:2] 
+		%(\x,{\x-1}) node[below, xshift=1em]{$g(x)$};
+		
+		%\draw [blue] (0,0) circle (1.8);
+		\filldraw[fill=green!20,draw=green!50!black] (0,0) -- (5mm,0mm) arc (0:-45:5mm) -- cycle; 
+		\draw [blue,->] (0,0)-.(1.27,-1.27)node[below,xshift= 2em,yshift=0.8em] {\footnotesize $z=x+\mathrm{i}y$};
+		\draw [blue,dashed] (0,-1.27)-.(1.27,-1.27);
+		\draw [blue,dashed] (1.27,0)-.(1.27,-1.27);
+		%\draw [blue] (1.27,0) node[below,xshift= 0em,yshift=-0.2em] {\footnotesize $x$};
+		%\draw [blue] (-0.5,0.9) node[below,xshift= -0.5em,yshift=1.8em,rotate=45] {\footnotesize $|z|$};
+		%\draw [blue] (0,1.27) node[below,xshift=- 0.51em,yshift=1em] {\footnotesize $y$};
+		
+		
+		
+		\draw [red] (0.2,-0) node[xshift= 0em,yshift=-0.6em,rotate=0] {\footnotesize $\beta$};
+		%\draw[->,draw=green] (0,0) -- (18mm,0mm) arc (0:180:18mm) -- cycle; 
+		\draw [blue] (-1,0.9) node[below,xshift=- 0em,yshift=0em] { $\alpha=2\pi-\beta$};
+		%\draw [blue] (1.5,.2) node[below,xshift=- 0em,yshift=0em] { $\alpha=0$};
+	\end{tikzpicture}\\
+\end{center}
