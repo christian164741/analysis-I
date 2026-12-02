@@ -1,0 +1,291 @@
+\section{Konvergenzkriterien}
+
+\textbf{Konvergenzkriterium für monotone Folgen:}
+\begin{center}
+\fbox{\parbox{120mm}{%
+Jede monotone und beschränkte Folge reeller Zahlen ist konvergent.
+}}
+\end{center}
+
+\textbf{Beispiel 1:} Die Folge
+$\left(\frac{1}{n}\right)_{n\in\mathbb{N},\,n\geq 1}$.
+\begin{quote}
+\textbf{(i) Monotonie:}
+
+Die Folge ist streng monoton fallend, denn für alle $n\geq 1$ gilt:
+\begin{align*}
+ x_n=\frac{1}{n}>\frac{1}{n+1}=x_{n+1}.
+\end{align*}
+
+\textbf{(ii) Beschränktheit:}
+
+Die Folge ist beschränkt, da für alle $n\geq 1$ gilt:
+\begin{align*}
+ 0<\frac{1}{n}\leq 1.
+\end{align*}
+
+Weil die Folge monoton und beschränkt ist, ist sie konvergent.
+
+\textbf{Bemerkung:} Obwohl jedes Folgenglied positiv ist, gilt:
+\begin{align*}
+ \lim_{n\to\infty}\frac{1}{n}=0.
+\end{align*}
+Der Grenzwert muss also nicht selbst als Folgenglied auftreten.
+\end{quote}
+
+\textbf{Beispiel 2:} Die Folge
+$\left(\frac{(-1)^n}{n}\right)_{n\in\mathbb{N},\,n\geq 1}$.
+\begin{quote}
+\textbf{(i) Monotonie:}
+
+Die Folge ist nicht monoton, denn ihre ersten Glieder lauten:
+\begin{align*}
+ -1,\quad \frac12,\quad -\frac13,\quad \frac14,\ldots
+\end{align*}
+Es gilt:
+\begin{align*}
+ -1<\frac12\qquad\text{und}\qquad \frac12>-\frac13.
+\end{align*}
+Sie ist somit weder monoton wachsend noch monoton fallend.
+
+\textbf{(ii) Beschränktheit:}
+
+Für alle $n\geq1$ gilt:
+\begin{align*}
+ -1\leq \frac{(-1)^n}{n}\leq 1,
+\end{align*}
+weil $|(-1)^n|=1$ und $n\geq 1$ ist.
+
+\textbf{(iii) Konvergenz:}
+
+Aus
+\begin{align*}
+ -\frac1n\leq \frac{(-1)^n}{n}\leq \frac1n
+\end{align*}
+und
+\begin{align*}
+ \lim_{n\to\infty}\left(-\frac1n\right)
+ =\lim_{n\to\infty}\frac1n=0
+\end{align*}
+folgt mit dem Quetschlemma:
+\begin{align*}
+ \boxed{\lim_{n\to\infty}\frac{(-1)^n}{n}=0.}
+\end{align*}
+Die Folge konvergiert also, obwohl sie nicht monoton ist.
+\end{quote}
+
+\textbf{Fazit:}
+\begin{align*}
+ \text{Monotonie + Beschränktheit}
+ &\ \Longrightarrow\ \text{Konvergenz},\\
+ \text{Konvergenz}
+ &\ \Longrightarrow\ \text{Beschränktheit}.
+\end{align*}
+Aus der Konvergenz folgt jedoch \emph{nicht} notwendigerweise
+Monotonie. Das Monotoniekriterium ist somit hinreichend,
+aber nicht notwendig für Konvergenz.
+
+\subsection{Aufgabe zum Konvergenzkriterium -- Teil I}
+
+\textbf{Aufgabe:} Zeige, dass die rekursiv definierte Folge
+\begin{align*}
+ x_0=\sqrt3,\qquad x_{n+1}=\sqrt{3+x_n}
+ \qquad(n\in\mathbb{N}_0)
+\end{align*}
+konvergiert, und berechne ihren Grenzwert.
+
+\textbf{Vorgehensweise:}
+\begin{enumerate}
+ \item Nachweis der Monotonie,
+ \item Nachweis der Beschränktheit,
+ \item Berechnung des Grenzwertes.
+\end{enumerate}
+
+\textbf{(i) Nachweis der Monotonie}
+
+Zunächst berechnen wir einige Folgenglieder, um eine Vermutung
+über das Verhalten der Folge zu erhalten:
+\begin{align*}
+ x_0&=\sqrt3,\\
+ x_1&=\sqrt{3+\sqrt3},\\
+ x_2&=\sqrt{3+\sqrt{3+\sqrt3}}.
+\end{align*}
+Diese Werte legen nahe, dass die Folge streng monoton wächst.
+\emph{Die Positivität der Wurzel allein genügt dafür noch nicht.}
+Wir beweisen die Vermutung daher durch vollständige Induktion.
+
+\textbf{Zu zeigen:}
+\begin{align*}
+ x_n<x_{n+1}\qquad\text{für alle }n\in\mathbb{N}_0.
+\end{align*}
+
+\textbf{Induktionsanfang (I.A.):}
+
+Für $n=0$ gilt:
+\begin{align*}
+ x_0=\sqrt3
+ &<\sqrt{3+\sqrt3}=x_1,
+\end{align*}
+weil $\sqrt3>0$ und die Quadratwurzelfunktion streng
+monoton wachsend ist.
+
+\textbf{Induktionsvoraussetzung (I.V.):}
+
+Für ein festes $n\in\mathbb{N}_0$ gelte:
+\begin{align*}
+ x_n<x_{n+1}.
+\end{align*}
+
+\textbf{Induktionsschritt (I.S.):}
+
+Zu zeigen ist $x_{n+1}<x_{n+2}$. Wir betrachten:
+\begin{align*}
+ x_{n+2}
+ &=\sqrt{3+x_{n+1}}\\
+ &\overset{\text{(I.V.)}}{>}
+   \sqrt{3+x_n}\\
+ &=x_{n+1}.
+\end{align*}
+Das strenge Ungleichheitszeichen gilt, weil die
+Quadratwurzelfunktion für nichtnegative Argumente streng
+monoton wachsend ist.
+
+Damit ist durch vollständige Induktion bewiesen, dass die
+Folge streng monoton wächst.
+
+\subsection{Aufgabe zum Konvergenzkriterium -- Teil II}
+
+\textbf{(ii) Nachweis der Beschränktheit}
+
+\textbf{Zu zeigen:} Es gibt $a,b\in\mathbb{R}$, sodass
+\begin{align*}
+ a\leq x_n\leq b
+ \qquad\text{für alle }n\in\mathbb{N}_0
+\end{align*}
+gilt.
+
+\textbf{Untere Schranke:}
+
+Da die Folge streng monoton wächst, gilt:
+\begin{align*}
+ x_0<x_1<x_2<\cdots.
+\end{align*}
+Mit $x_0=\sqrt3$ folgt:
+\begin{align*}
+ \sqrt3\leq x_n
+ \qquad\text{für alle }n\in\mathbb{N}_0.
+\end{align*}
+Somit ist $a=\sqrt3$ eine untere Schranke.
+
+\textbf{Obere Schranke:}
+
+Eine obere Schranke kann man zunächst abschätzen und ihre
+Gültigkeit anschließend beweisen. Wir wählen $b=10$ und
+zeigen durch vollständige Induktion:
+\begin{align*}
+ x_n<10\qquad\text{für alle }n\in\mathbb{N}_0.
+\end{align*}
+
+\textbf{Induktionsanfang (I.A.):}
+
+Für $n=0$ gilt:
+\begin{align*}
+ x_0=\sqrt3<10.
+\end{align*}
+
+\textbf{Induktionsvoraussetzung (I.V.):}
+
+Für ein festes $n\in\mathbb{N}_0$ gelte:
+\begin{align*}
+ x_n<10.
+\end{align*}
+
+\textbf{Induktionsschritt (I.S.):}
+
+Zu zeigen ist $x_{n+1}<10$. Aus der Rekursion und der
+Induktionsvoraussetzung folgt:
+\begin{align*}
+ x_{n+1}
+ &=\sqrt{3+x_n}\\
+ &\overset{\text{(I.V.)}}{<}\sqrt{3+10}\\
+ &=\sqrt{13}<10.
+\end{align*}
+
+Somit ist $b=10$ eine obere Schranke. Insgesamt gilt:
+\begin{align*}
+ \boxed{\sqrt3\leq x_n<10
+ \qquad\text{für alle }n\in\mathbb{N}_0.}
+\end{align*}
+
+\textbf{Fazit:} Die Folge ist beschränkt und nach Teil I
+streng monoton wachsend. Nach dem Konvergenzkriterium für
+monotone Folgen ist sie daher konvergent.
+
+\subsection{Aufgabe zum Konvergenzkriterium -- Teil III}
+
+\textbf{(iii) Berechnung des Grenzwertes}
+
+Die Folge mit
+\begin{align*}
+ x_0=\sqrt3,\qquad x_{n+1}=\sqrt{3+x_n}
+ \quad(n\in\mathbb{N}_0)
+\end{align*}
+ist nach Teil I und Teil II konvergent.
+
+\textbf{Bemerkung:}
+
+Wenn eine Folge $(a_n)$ gegen $a\in\mathbb{R}$ konvergiert,
+konvergiert auch die um einen Index verschobene Folge
+$(a_{n+1})$ gegen denselben Grenzwert:
+\begin{align*}
+ \lim_{n\to\infty}a_n=a
+ &=\lim_{n\to\infty}a_{n+1}.
+\end{align*}
+
+\textbf{Beispiel:}
+\begin{align*}
+ \lim_{n\to\infty}\frac1n
+ &=\lim_{n\to\infty}\frac1{n+1}=0.
+\end{align*}
+
+Für unsere rekursive Folge gilt also mit dem Grenzwert $a$:
+\begin{align*}
+ a
+ &=\lim_{n\to\infty}x_{n+1}\\
+ &=\lim_{n\to\infty}\sqrt{3+x_n}\\
+ &=\sqrt{3+\lim_{n\to\infty}x_n}\\
+ &=\sqrt{3+a}.
+\end{align*}
+Beim Übergang zum Grenzwert verwenden wir die Stetigkeit
+der Quadratwurzelfunktion.
+
+Wir lösen nun die Gleichung durch quadratische Ergänzung.
+Da $a=\sqrt{3+a}$ gilt, ist insbesondere $a\geq0$.
+\begin{align*}
+ \sqrt{3+a}=a
+ &\ \Longrightarrow\ 3+a=a^2\\
+ &\ \Longleftrightarrow\ 0=a^2-a-3\\
+ &\ \Longleftrightarrow\
+ 0=a^2-a+\frac14-\frac14-3\\
+ &\ \Longleftrightarrow\
+ 0=\left(a-\frac12\right)^2-\frac{13}{4}\\
+ &\ \Longleftrightarrow\
+ \left(a-\frac12\right)^2=\frac{13}{4}\\
+ &\ \Longleftrightarrow\
+ a-\frac12=\pm\sqrt{\frac{13}{4}}\\
+ &\ \Longleftrightarrow\
+ a=\frac12\pm\frac{\sqrt{13}}2\\
+ &\ \Longleftrightarrow\
+ a_{1,2}=\frac{1\pm\sqrt{13}}2.
+\end{align*}
+
+Die negative Lösung
+$\frac{1-\sqrt{13}}2<0$ ist ausgeschlossen, da
+$a=\sqrt{3+a}\geq0$ sein muss (und bereits
+$x_n\geq\sqrt3>0$ nachgewiesen wurde).
+Die positive Lösung erfüllt die ursprüngliche Gleichung.
+Damit lautet der Grenzwert:
+\begin{align*}
+ \boxed{\lim_{n\to\infty}x_n
+   =\frac{1+\sqrt{13}}2.}
+\end{align*}

@@ -1,0 +1,207 @@
+\section{Konvergenzkriterien }
+
+Konvergenzkriterium:\\
+\begin{center}
+	
+	
+	\fbox{\parbox  {120mm} {
+			Jede monotone und beschränkte Folge reeller Zahlen ist konvergent.}}
+\end{center}
+Beispiel:\\
+\textbullet \;\; Die Folge $ (\frac{1}{n})_{n\in\mathbb{N}\backslash\{0\}} $:\\
+\begin{quote}
+	(i) Monotonie:\\
+	\begin{quote}
+		Die Folge ist streng monoton fallend, da:\\
+		\begin{align*}
+			x_n=\frac{1}{n}>\frac{1}{n+1}=x_{n+1} \;\;\text{für alle}\;\;n\in\mathbb{N}{\backslash\{0\}}
+		\end{align*}
+	\end{quote}
+	(ii) Beschränktheit:\\
+	\begin{quote}
+		Die Folge ist beschränkt, da:\\
+		\begin{align*}
+			0<\frac{1}{n}\leq 1 \;\;\text{für alle }n\in\mathbb{N}{\backslash\{0\}}
+		\end{align*}
+	\end{quote}
+	Weil die Folge monoton und beschränkt ist, ist die Folge konvergent.\\
+	Bemerkung:\\
+	Die Folge ist immer größer als Null, aber der Grenzwert $ \lim\limits_ {n\to\infty} \frac{1}{n}=0 $.
+	
+\end{quote}
+\textbullet \;\; Die Folge $ \bigg(\frac{(-1)^n}{n}\bigg)_{n\in\mathbb{N}\backslash\{0\}} $\\
+\begin{quote}
+	(i) Monotonie\\
+	\begin{quote}
+		Die Folge ist nicht monoton, da:\\
+		\begin{align*}
+			&\bigg(\frac{(-1)^n}{n}\bigg)_{n\in\mathbb{N}\backslash\{0\}}=-1,\frac{1}{2},-\frac{1}{3}\ldots\\
+			&-1<\frac{1}{2}>-\frac{1}{3}\\&\Rightarrow \;\;\text{Die Folge ist schon nach drei Glieder nicht monoton. }
+		\end{align*}
+	\end{quote}
+	(ii) Beschränktheit:\\
+	\begin{quote}
+		Die Folge ist beschränkt, da:\\
+		\begin{align*}
+			-1\leq \frac{(-1)^n}{n}<1\;\;\text{für alle }\;\;n\in\mathbb{N}\backslash\{0\}
+		\end{align*}
+		Aber: Der Grenzwert der Folge ist:\\
+		\begin{align*}
+			\lim\limits_ {n\to\infty} \frac{(-1)^n}{n}=0
+		\end{align*}
+		Deshalb ist diese Folge konvergent.\\
+	\end{quote}
+\end{quote}
+Fazit:\\
+Monotonie $ + $ Beschränktheit $ \Rightarrow $ Konvergenz\\
+Aber nicht:\\
+Konvergenz $ \nRightarrow $ Monotonie $ + $ Beschränktheit\\
+\subsection{Aufgabe zum Konvergenzkriterien-Teil I}
+
+Beweise, dass die rekrusive Folge gegeben durch $ x_0=\sqrt{3} $ und $ x_{n+1}=\sqrt{3+x_n} $ \;für alle $ n\in \mathbb{N} $ konvergiert und berechne, wenn vorhanden, den Grenzwert.\\
+Vorgehensweise bei der Lösung:\\
+\begin{tabular}[t]{ll}% l=linksbündig r=rechtsbündig
+	(i) & Nachweis der Monotonie  \\
+	(ii) & Nachweis der Beschränktheit\\
+	(iii) & Grenzwert berechnen \\	
+\end{tabular} \\
+\\
+(i)\;\;Nachweis der Monotonie\\
+\begin{quote}
+	Zuerst einfach Zahlen in die Folge $ x_{n+1}=\sqrt{3+x_n} $ einsetzen.\\
+	Dies ergibt:\\
+	$x_0=\sqrt{3}$\\
+	$x_1=\sqrt{3+\sqrt{3}}$\\
+	$x_2=\sqrt{3+\sqrt{3+\sqrt{3}}}$\\
+	Da die Wurzel immer positiv ist, wird die Folge streng monoton steigend sein.\\
+	Zu zeigen:
+	\begin{align*}
+		x_n<x_{n+1}\;\;\text{für alle }\;\;n\in\mathbb{N}
+	\end{align*}
+	Beweis mt vollständiger Induktion:\\
+	\textbullet \;\;\textbf{(I.A.):}\\
+	\begin{quote}
+		für $ n=0$ gilt:\\
+		\begin{align*}
+			x_0=\sqrt{3}<x_{n+1}=x_1=\sqrt{3+\sqrt{3}}_{\;\;_{\Square}}
+		\end{align*}
+	\end{quote}
+	\textbullet \;\;\textbf{(I.V.):}\\
+	\begin{quote}
+		für ein $ n\in\mathbb{N} $ gilt:\\
+		\begin{align*}
+			x_{n+1}>x_{n}
+		\end{align*}
+	\end{quote}
+	\textbullet \;\;\textbf{(I.S.):}\\
+	\begin{align*}
+		x_{n+2}>x_{n+1}
+	\end{align*}
+	Betrachte:
+	\begin{align*}
+		x_{n+2}=\sqrt{3+\sqrt{x_{n+1}}}\overset{(I.V.)}{\geq}\sqrt{3+x_n}=x_{n+1_{\;\;\Square}}
+	\end{align*}
+	Die Folge ist streng monoton steigend.
+\end{quote}
+
+
+
+
+
+\subsection{Aufgabe zum Konvergenzkriterien-Teil II}
+
+(ii)\;\;Nachweis der Beschränktheit\\
+\begin{quote}
+	Zu zeigen:\\
+	Es gibt $ a,b\in\mathbb{R} $ mit $ a\leq x_n\leq b $ für alle $ n\in\mathbb{N} $\vspace*{2mm}\\
+	Es gilt:\\
+	$ x_n $ ist streng monoton wachsen, d.h. $ x_n<x_{n+1} $ oder $ x_0<x_1<x_2\ldots $\\
+	Es gilt also für $ x_0=\sqrt{3} $:\\
+	\begin{align*}
+		\sqrt{3}\leq x_n\;\;\text{für alle }\;\;n\in\mathbb{N}\\
+		\Rightarrow a=\sqrt{3} \;\;\text{ist untere Schranke }
+	\end{align*}
+	Die obere Schranke muss man durch Ausprobieren einfach abschätzen.\\
+	Es soll gelten: $ x_n<10 $\\
+	Beweis mit vollständiger Induktion:\\
+	\textbullet \;\;(I.A.):\\
+	\begin{quote}
+		für $ n=0 $ gilt:\\
+		\begin{align*}
+			x_0=\sqrt{3}<10_{\;\;_{\Square}}
+		\end{align*}
+	\end{quote}
+	
+	\textbullet \;\;(I.V.):\\
+	\begin{quote}
+		für ein $ n\in\mathbb{N} $ gilt:\\
+		\begin{align*}
+			x_{n+1}=\sqrt{3+x_n}<10
+		\end{align*}
+	\end{quote}
+	\textbullet \;\;(I.S.):\\
+	\begin{quote}
+		\begin{align*}
+			x_{n+2}=\sqrt{3+x_{n+1}}<10
+		\end{align*}
+		Betrachte:\\
+		\begin{align*}
+			x_{n+2}=\sqrt{3+x_{n+1}}\overset{(I.V.)}{<} \sqrt{3+10}=\sqrt{13}<10_{\;\;_{\Square}}
+		\end{align*}
+		\begin{align*}
+			&\Rightarrow b=10\;\;\text{ ist eine obere Schranke}\\
+			&\Rightarrow a=\sqrt{3}\;\;\text{ ist eine untere Schranke}\\
+			&\text{Es gilt für}\;\;a,b \in \mathbb{R} \;\;a\leq x_n< b\;\;\text{für alle }\;\;n\in\mathbb{N}
+		\end{align*}
+	\end{quote}
+	Fazit:\\
+	Die Folge ist beschränkt, außerdem ist sie streng monoton wachsend, daraus folgt mit dem Konverkenzkriterium, dass die Folge konvergent ist.
+\end{quote}
+
+
+\subsection{Aufgabe zum Konvergenzkriterien-Teil III}
+
+(iii)\;\;Grenzwert berechnen\\
+\begin{quote}
+	Die Folge mit $ x_0=\sqrt{3} $ und $ x_{n+1}=\sqrt{3+x_n} $ für alle $ n\in\mathbb{N} $ ist konvergent.\vspace*{4mm}\\
+	Bemerkung:\\
+	\begin{quote}
+		Es gilt:\\
+		\begin{align*}
+			(a_n)_{n\in\mathbb{N}}\;\;\text{konvergiert gegen } \;\;a\\
+		\end{align*}
+		Dann gilt auch:\\
+		\begin{align*}
+			\lim\limits_ {n\to\infty}a=\lim\limits_ {n\to\infty}a_{n+1}
+		\end{align*}
+		Beispiel:\\
+		\begin{align*}
+			\lim\limits_ {n\to\infty}\frac{1}{n}=\lim\limits_ {n\to\infty}\frac{1}{n+1}=0
+		\end{align*}
+		Das heißt:\\
+		\begin{align*}
+			\lim\limits_ {n\to\infty}x_n=a=	\lim\limits_ {n\to\infty}x_{n+1}\;\;\text{für } \;\;a=\in\mathbb{R}\\
+		\end{align*}
+	\end{quote} 
+	Für die Folge gilt dann:\\
+	\begin{align*}
+		\lim\limits_ {n\to\infty}\sqrt{3+x_n}=a\\
+		\Leftrightarrow a=\sqrt{3+a}
+	\end{align*}
+	Berachte also:\\
+	\begin{align*}
+		\sqrt{3+a}=a\Leftrightarrow 0&=a^2-a-3\\
+		&=a^2-a+\frac{1}{4}-\frac{1}{4}-3\\
+		&=\bigg(a-\frac{1}{2}\bigg)^2-\frac{13}{4}\\
+		\Leftrightarrow \bigg(a-\frac{1}{2}\bigg)^2&=\frac{13}{4}\\
+		\Leftrightarrow a_{1,2}&=\frac{1}{2}\pm \sqrt{\frac{13}{4}}=\frac{1}{2}\pm \frac{\sqrt{13}}{2}=\frac{1\pm\sqrt{13}}{2}
+	\end{align*}
+	Die Folge ist streng monoton wachsend $ (\sqrt{3}\leq x_n\;\;\text{für alle }\;\;n\in\mathbb{N}) $ , also kann die Lösung nur positiv sein.\\
+	Deshalb gilt für den Grenzwert:\\
+	\begin{align*}
+		a=\frac{1+\sqrt{13}}{2}
+	\end{align*}
+	
+\end{quote}
+
+

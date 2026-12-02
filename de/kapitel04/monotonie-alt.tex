@@ -1,0 +1,296 @@
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Monotonie von Folgen}
+
+Definition:\\
+Eine reelle Folge $ (x)_{n\in\mathbb{N}} $ heißt streng monoton wachsend wenn gilt:\\
+\begin{align*}
+	x_n< x_n+1\;\;\text{für alle }\;\; n\in \mathbb{N}\\  
+\end{align*}
+Eine reelle Folge $ (x)_{n\in\mathbb{N}} $ heißt streng monoton fallend wenn gilt:\\
+\begin{align*}
+	x_n>x_n+1\;\;\text{für alle }\;\; n\in \mathbb{N}\\  
+\end{align*}
+Eine reelle Folge $ (x)_{n\in\mathbb{N}} $ heißt monoton wachsend wenn gilt:\\
+\begin{align*}
+	x_n\leq x_n+1\;\;\text{für alle }\;\; n\in \mathbb{N}\\  
+\end{align*}
+Eine reelle Folge $ (x)_{n\in\mathbb{N}} $ heißt  monoton fallend wenn gilt:\\
+\begin{align*}
+	x_n\geq x_n+1\;\;\text{für alle }\;\; n\in \mathbb{N}\\  
+\end{align*}
+\newpage
+\noindent
+\begin{center}
+	Streng monoton wachsende Folge $ (x)_{n\in\mathbb{N}}$\\
+	\begin{tikzpicture}
+		%\filldraw [red,opacity=0.5] (0,0)--(-1,2)--(-2,4)--(-4,4)--(-4,0)--(0,0);
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (0,-3) grid (10,4);
+		% x-Achse
+		\draw[->] (0,0) -- (10,0) node[below,xshift=-1em] {$\mathbb{N}$}; 
+		%Zahlen auf x-Achse
+		%\foreach \x in {-3,...,-1}
+		%\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,9}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-3) -- (0,4) node[left,yshift=-1em] {$\mathbb{R}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-3,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (-1.5pt,-2pt) node[below] {\footnotesize $0$};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=-2:0] 
+		%(\x,{-2*\x}) node[below, xshift=-6.5em, yshift=9em] {$y=-2x$};
+		
+		
+		
+		\fill [blue] (0,-2.5) circle (.051cm) ;	
+		
+		\fill [blue] (1,-2.1) circle (.051cm) ;
+		\fill [blue] (2,-2) circle (.051cm) ;
+		\fill [blue] (3,-1) circle (.051cm) ;
+		\fill [blue] (4,-0.2) circle (.051cm) ;
+		\fill [blue] (5,0.5) circle (.051cm) ;
+		\fill [blue] (6,1.7) circle (.051cm) ;
+		\fill [blue] (7,2) circle (.051cm) ;
+		\fill [blue] (8,3) circle (.051cm) ;
+		\fill [blue] (9,3.2) circle (.051cm) ;	
+		%\fill [blue] (8,3) node{\footnotesize streng monoton wachsend} ;	
+	\end{tikzpicture}\\
+\end{center}
+\begin{center}
+	Streng monoton fallende Folge $ (x)_{n\in\mathbb{N}}$\\
+	\begin{tikzpicture}
+		%\filldraw [red,opacity=0.5] (0,0)--(-1,2)--(-2,4)--(-4,4)--(-4,0)--(0,0);
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (0,-3) grid (10,4);
+		% x-Achse
+		\draw[->] (0,0) -- (10,0) node[below,xshift=-1em] {$\mathbb{N}$}; 
+		%Zahlen auf x-Achse
+		%\foreach \x in {-3,...,-1}
+		%\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,9}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-3) -- (0,4) node[left,yshift=-1em] {$\mathbb{R}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-3,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (-1.5pt,-2pt) node[below] {\footnotesize $0$};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=-2:0] 
+		%(\x,{-2*\x}) node[below, xshift=-6.5em, yshift=9em] {$y=-2x$};
+		
+		
+		
+		\fill [blue] (0,3.5) circle (.051cm) ;	
+		
+		\fill [blue] (1,3) circle (.051cm) ;
+		\fill [blue] (2,2) circle (.051cm) ;
+		\fill [blue] (3,1.5) circle (.051cm) ;
+		\fill [blue] (4,-0.2) circle (.051cm) ;
+		\fill [blue] (5,-0.5) circle (.051cm) ;
+		\fill [blue] (6,-1.7) circle (.051cm) ;
+		\fill [blue] (7,-2) circle (.051cm) ;
+		\fill [blue] (8,-2.6) circle (.051cm) ;
+		\fill [blue] (9,-2.8) circle (.051cm) ;	
+		%\fill [blue] (8,3) node{\footnotesize streng monoton wachsend} ;	
+	\end{tikzpicture}\\
+\end{center}
+\begin{center}
+	Monoton fallende Folge $ (x)_{n\in\mathbb{N}}$\\
+	\begin{tikzpicture}
+		%\filldraw [red,opacity=0.5] (0,0)--(-1,2)--(-2,4)--(-4,4)--(-4,0)--(0,0);
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (0,-3) grid (10,4);
+		% x-Achse
+		\draw[->] (0,0) -- (10,0) node[below,xshift=-1em] {$\mathbb{N}$}; 
+		%Zahlen auf x-Achse
+		%\foreach \x in {-3,...,-1}
+		%\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,9}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-3) -- (0,4) node[left,yshift=-1em] {$\mathbb{R}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-3,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (-1.5pt,-2pt) node[below] {\footnotesize $0$};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=-2:0] 
+		%(\x,{-2*\x}) node[below, xshift=-6.5em, yshift=9em] {$y=-2x$};
+		
+		
+		
+		\fill [blue] (0,3.5) circle (.051cm) ;	
+		
+		\fill [blue] (1,3) circle (.051cm) ;
+		\fill [blue] (2,2) circle (.051cm) ;
+		\fill [blue] (3,1.5) circle (.051cm) ;
+		\fill [blue] (4,-1) circle (.051cm) ;
+		\fill [blue] (5,-1) circle (.051cm) ;
+		\fill [blue] (6,-1) circle (.051cm) ;
+		\fill [blue] (7,-1) circle (.051cm) ;
+		\fill [blue] (8,-1.6) circle (.051cm) ;
+		\fill [blue] (9,-2.8) circle (.051cm) ;	
+		%\fill [blue] (8,3) node{\footnotesize streng monoton wachsend} ;	
+	\end{tikzpicture}\\
+\end{center}
+\newpage
+\noindent
+\begin{center}
+	Monoton wachsende Folge $ (x)_{n\in\mathbb{N}}$\\
+	\begin{tikzpicture}
+		%\filldraw [red,opacity=0.5] (0,0)--(-1,2)--(-2,4)--(-4,4)--(-4,0)--(0,0);
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (0,-3) grid (10,4);
+		% x-Achse
+		\draw[->] (0,0) -- (10,0) node[below,xshift=-1em] {$\mathbb{N}$}; 
+		%Zahlen auf x-Achse
+		%\foreach \x in {-3,...,-1}
+		%\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,9}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-3) -- (0,4) node[left,yshift=-1em] {$\mathbb{R}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-3,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (-1.5pt,-2pt) node[below] {\footnotesize $0$};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=-2:0] 
+		%(\x,{-2*\x}) node[below, xshift=-6.5em, yshift=9em] {$y=-2x$};
+		
+		
+		
+		\fill [blue] (0,-2.5) circle (.051cm) ;	
+		
+		\fill [blue] (1,-2) circle (.051cm) ;
+		\fill [blue] (2,-1.5) circle (.051cm) ;
+		\fill [blue] (3,.5) circle (.051cm) ;
+		\fill [blue] (4,1) circle (.051cm) ;
+		\fill [blue] (5,1) circle (.051cm) ;
+		\fill [blue] (6,1) circle (.051cm) ;
+		\fill [blue] (7,2) circle (.051cm) ;
+		\fill [blue] (8,2.6) circle (.051cm) ;
+		\fill [blue] (9,3) circle (.051cm) ;	
+		%\fill [blue] (8,3) node{\footnotesize streng monoton wachsend} ;	
+	\end{tikzpicture}\\
+\end{center}
+\begin{center}
+	Monoton wachsende oder fallende Folge $ (1)_{n\in\mathbb{N}}$\\
+	\begin{tikzpicture}
+		%\filldraw [red,opacity=0.5] (0,0)--(-1,2)--(-2,4)--(-4,4)--(-4,0)--(0,0);
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (0,-3) grid (10,4);
+		% x-Achse
+		\draw[->] (0,0) -- (10,0) node[below,xshift=-1em] {$\mathbb{N}$}; 
+		%Zahlen auf x-Achse
+		%\foreach \x in {-3,...,-1}
+		%\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,9}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-3) -- (0,4) node[left,yshift=-1em] {$\mathbb{R}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-3,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (-1.5pt,-2pt) node[below] {\footnotesize $0$};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=-2:0] 
+		%(\x,{-2*\x}) node[below, xshift=-6.5em, yshift=9em] {$y=-2x$};
+		
+		
+		
+		\fill [blue] (0,-2.5) circle (.051cm) ;	
+		
+		\fill [blue] (1,1) circle (.051cm) ;
+		\fill [blue] (2,1) circle (.051cm) ;
+		\fill [blue] (3,1) circle (.051cm) ;
+		\fill [blue] (4,1) circle (.051cm) ;
+		\fill [blue] (5,1) circle (.051cm) ;
+		\fill [blue] (6,1) circle (.051cm) ;
+		\fill [blue] (7,1) circle (.051cm) ;
+		\fill [blue] (8,1) circle (.051cm) ;
+		\fill [blue] (9,1) circle (.051cm) ;	
+		%\fill [blue] (8,3) node{\footnotesize streng monoton wachsend} ;	
+	\end{tikzpicture}\\
+\end{center}
+Beispiel:\\
+\textbullet \;\; Die Folge $ (n)_{n\in\mathbb{N}} $ ist streng monoton wachsend, weil:\\
+\begin{align*}
+	x_n=n< x_{n+1}=n+1 \;\;\text{für alle }\;\;n\in\mathbb{N}
+\end{align*}
+\textbullet \;\;Die Folge $ (\frac{1}{n})_{n\in\mathbb{N}\backslash\{0\}} $ ist streng monoton fallend, weil:\\
+\begin{align*}
+	x_n=\frac{1}{n}>x_{n+1}=\frac{1}{n+1}\;\;\text{für alle } n\in\mathbb{N}\backslash\{0\}
+\end{align*}
+\textbullet \;\; Die konstante Folge $ (a)_{n\in \mathbb{N}} $ mit  $ a\in\mathbb{R} $ ist sowohl monoton wachsend als auch monoton fallend.\\
+\subsection{Aufgabe zur Monotonie von Folgen}
+
+Zeige, dass dir rekrusive Folge gegeben durch $a_0=1,\; a_{n+1}=a_n+\frac{1}{a_n} $ streng monoton wachsend ist.\vspace*{2mm}\\
+Bemerkung:\\
+Bei einer rekrusiven Folge muss man die Monotonie mit Hilfe der vollständigen Induktion beweisen.\\
+Die Summanden von der rekrusiven Folge müssen größer Null sein, dass die streng wachsende Monotonie möglich ist.\\
+Also zeige:\\
+\begin{align*}
+	a_n>0 \;\;\text{für alle }\;\;n_0\in \mathbb{N}\Rightarrow \frac{1}{a_n}>0
+\end{align*}
+Damit hätte man:\\
+\begin{align*}
+	&a_{n+1}=a_n+\frac{1}{a_n}>a_n+0=a_n \;\;\text{für alle }\;\;n\in \mathbb{N}\\
+	&a_{n+1}> a_n
+\end{align*}
+Beweis von $ a_n>0 $ für alle $ n\in\mathbb{N} $ mittels vollständiger Induktion:\\
+\textbf{\textbullet \;\; (I.A.)}:\\
+\begin{quote}
+	für $ n=0 $ gilt:\\
+	\begin{align*}
+		a_n=a_0=1>0_{\;\;_{\Square}}
+	\end{align*}
+\end{quote}
+\textbf{\textbullet \;\; (I.V.)}:\\
+\begin{quote}
+	für ein $ n $ gilt:\\
+	\begin{align*}
+		a_n>0 \Rightarrow \frac{1}{a_n}>0
+	\end{align*}
+\end{quote}
+\textbf{\textbullet \;\;(I.S.)}:\\
+\begin{quote}
+	zu zeigen:\\
+	\begin{align*}
+		a_{n+1}>0
+	\end{align*}
+	betrachte:\\
+	\begin{align*}
+		a_{n+1}>a_n+\frac{1}{a_n}\overset{(I.V.)}{>}0+ 0=0_{\;\;_{\Square}}
+	\end{align*}
+\end{quote}

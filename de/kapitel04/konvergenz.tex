@@ -1,0 +1,171 @@
+\section{Konvergenz von Zahlenfolgen}
+
+\textbf{Definition:}\\
+Eine reelle Folge $(x_n)_{n\in\mathbb{N}}$ heißt \emph{konvergent gegen}
+$a\in\mathbb{R}$, wenn es zu jedem $\varepsilon>0$ ein
+$n_0\in\mathbb{N}$ gibt, sodass
+\[
+\boxed{\lvert x_n-a\rvert<\varepsilon
+\qquad\text{für alle }n\geq n_0}
+\]
+gilt. Wir schreiben dann:
+\[
+\boxed{\lim_{n\to\infty}x_n=a.}
+\]
+Eine Folge $(x_n)_{n\in\mathbb{N}}$ heißt konvergent, wenn es ein
+$a\in\mathbb{R}$ gibt, gegen das sie konvergiert. Andernfalls heißt
+sie \emph{divergent}.
+
+\begin{center}
+\begin{tikzpicture}
+    % Gitternetzlinien
+    \draw[xstep=1cm,ystep=1cm,very thin,color=lightgray]
+        (0,0) grid (8,4);
+    % Achsen
+    \draw[->] (0,0)--(9,0) node[below] {$n$};
+    \foreach \x in {1,...,7}
+        \draw (\x,2pt)--(\x,-2pt)
+            node[below] {\footnotesize $\x$};
+    \draw[->] (0,0)--(0,4.2) node[above] {$x_n$};
+    % Epsilon-Streifen
+    \draw[red,thick,dashed] (0,2.8)--(8,2.8)
+        node[right] {$a+\varepsilon$};
+    \draw[blue,thick] (0,2)--(8,2) node[right] {$a$};
+    \draw[red,thick,dashed] (0,1.2)--(8,1.2)
+        node[right] {$a-\varepsilon$};
+    % Einzelne Folgenglieder als schematisches Beispiel
+    \foreach \x/\y in {1/0.2,2/0.4,3/0.6,4/1.25,5/1.8,6/2.6,7/1.6}
+        \fill[blue] (\x,\y) circle (0.05cm);
+    \node[above right] at (4,1.25) {\footnotesize $x_{n_0}$};
+    \node[above right] at (5,1.8) {\footnotesize $x_{n_0+1}$};
+    \node[below right] at (7,1.6) {\footnotesize $x_n$};
+    \node[below=13pt] at (4,0) {\footnotesize $n_0=4$};
+\end{tikzpicture}
+\end{center}
+Die Skizze veranschaulicht einen $\varepsilon$-Streifen um den Grenzwert
+$a$. Ab dem Index $n_0=4$ liegen die \emph{eingezeichneten}
+Folgenglieder im Bereich zwischen $a-\varepsilon$ und
+$a+\varepsilon$. Für den Nachweis der Konvergenz muss diese
+Eigenschaft jedoch für \emph{alle} $n\geq n_0$ gelten und zwar
+für jedes $\varepsilon>0$. Aus endlich vielen eingezeichneten
+Punkten allein folgt noch keine Konvergenz.
+
+\subsection{Betrachtung der Folge
+$\left(\frac{1}{n}\right)_{n\in\mathbb{N}\setminus\{0\}}$}
+
+Betrachte die Folge
+$\left(\frac{1}{n}\right)_{n\in\mathbb{N}\setminus\{0\}}$
+mit den Gliedern $1,\frac12,\frac13,\ldots$.
+Wir wollen zeigen:
+\[
+\lim_{n\to\infty}\frac{1}{n}=0.
+\]
+Zu zeigen: Für jedes $\varepsilon>0$ gibt es ein
+$n_0\in\mathbb{N}$, sodass
+$\left|\frac1n-0\right|<\varepsilon$ für alle $n\geq n_0$ gilt.
+
+\textbf{Skizze:}
+\begin{center}
+\begin{tikzpicture}[yscale=3]
+    % Gitternetzlinien
+    \draw[xstep=1cm,ystep=0.3cm,very thin,color=lightgray]
+        (0,-1) grid (8,1.2);
+    % Achsen
+    \draw[->] (0,0)--(8.4,0) node[below] {$\mathbb{N}$};
+    \foreach \x in {1,...,7}
+        \draw (\x,2pt)--(\x,-2pt)
+            node[below] {\footnotesize $\x$};
+    \draw[->] (0,-1)--(0,1.25) node[above] {$x_n$};
+    \foreach \y in {-1,1}
+        \draw (2pt,\y)--(-2pt,\y)
+            node[left] {\footnotesize $\y$};
+    % Epsilon-Streifen für epsilon = 1/4
+    \draw[red,thick,dashed] (0,0.25)--(8,0.25)
+        node[right] {$\varepsilon=\frac14$};
+    \draw[red,thick,dashed] (0,-0.25)--(8,-0.25)
+        node[right] {$-\varepsilon$};
+    % Diskrete Folgenglieder
+    \foreach \n/\y in {1/1,2/0.5,3/0.33333,4/0.25,5/0.2,6/0.16667,7/0.14286}
+        \fill[black] (\n,\y) circle (0.04cm);
+    \node[left] at (0,0) {\footnotesize $0$};
+    \node[below=13pt] at (5,0) {\footnotesize $n_0=5$};
+\end{tikzpicture}
+\end{center}
+Für $\varepsilon=\frac14$ liegt das vierte Folgenglied noch
+\emph{auf} der oberen Grenze des $\varepsilon$-Streifens.
+Erst für alle $n\geq5$ gilt $\frac1n<\frac14$.
+
+\textbf{Formaler Beweis von $\displaystyle\lim_{n\to\infty}\frac1n=0$:}
+
+Sei $\varepsilon>0$ beliebig, aber fest. Für $n\geq1$ gilt:
+\begin{align*}
+\left|\frac1n-0\right|
+    &=\left|\frac1n\right|=\frac1n<\varepsilon\\
+&\Longleftrightarrow \frac1\varepsilon<n.
+\end{align*}
+Wähle nun
+\[
+n_0=\left\lceil\frac1\varepsilon\right\rceil+1
+\qquad\text{(aufgerundet; z.\,B. $\lceil0{,}7\rceil=1$,
+$\lceil2{,}1\rceil=3$).}
+\]
+Dann gilt für alle $n\geq n_0$:
+\begin{align*}
+n&\geq n_0
+=\left\lceil\frac1\varepsilon\right\rceil+1\\
+&\geq\frac1\varepsilon+1
+>\frac1\varepsilon.
+\end{align*}
+Da $n$ und $\varepsilon$ positiv sind, folgt:
+\[
+\frac1n<\varepsilon
+\quad\Longleftrightarrow\quad
+\left|\frac1n-0\right|<\varepsilon.
+\]
+Damit ist die Konvergenz bewiesen. $\square$
+
+\newpage
+\subsection{Beispiel für konvergente Folgen}
+
+Zeige mithilfe der Definition der Konvergenz von Folgen, dass
+\[
+\lim_{n\to\infty}\frac1{\sqrt[3]{n}}=0.
+\]
+\textbf{Zu zeigen:} Für jedes $\varepsilon>0$ existiert
+$n_0\in\mathbb{N}$, sodass
+$\left|\frac1{\sqrt[3]{n}}-0\right|<\varepsilon$
+für alle $n\geq n_0$ gilt.
+
+\textbf{Betrachte:}
+Für $n\geq1$ ist $\sqrt[3]{n}>0$. Deshalb gilt:
+\begin{align*}
+\left|\frac1{\sqrt[3]{n}}-0\right|
+&=\left|\frac1{\sqrt[3]{n}}\right|
+=\frac1{\sqrt[3]{n}}<\varepsilon\\
+&\Longleftrightarrow \frac1\varepsilon<\sqrt[3]{n}\\
+&\Longleftrightarrow \frac1{\varepsilon^3}<n.
+\end{align*}
+Wähle:
+\[
+n_0:=\left\lceil\frac1{\varepsilon^3}\right\rceil+1.
+\]
+Dann gilt für alle $n\geq n_0$:
+\begin{align*}
+n&\geq n_0
+=\left\lceil\frac1{\varepsilon^3}\right\rceil+1\\
+&\geq\frac1{\varepsilon^3}+1
+>\frac1{\varepsilon^3}.
+\end{align*}
+Da alle vorkommenden Größen positiv sind, erhalten wir:
+\begin{align*}
+n>\frac1{\varepsilon^3}
+&\Longrightarrow \sqrt[3]{n}>\frac1\varepsilon\\
+&\Longrightarrow \frac1{\sqrt[3]{n}}<\varepsilon\\
+&\Longrightarrow
+\left|\frac1{\sqrt[3]{n}}-0\right|<\varepsilon.
+\end{align*}
+Damit gilt
+\[
+\boxed{\lim_{n\to\infty}\frac1{\sqrt[3]{n}}=0.}
+\qquad\square
+\]

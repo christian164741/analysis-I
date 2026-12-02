@@ -1,0 +1,151 @@
+
+\section{Konvergenz von Zahlenfolgen }
+
+Definition:\\
+Eine Folge $ (x_n)_{n\in \mathbb{N}} $ heißt konvergent gegen $ a\in\mathbb{R} $, wenn es zu jeden $ \varepsilon>0 $ ein $ n_0 $ gibt, s. d.\\
+\begin{align*}
+	\boxed{
+		|x_n-a|<\varepsilon \;\; \text{ für alle}\;\; n\geq n_0}
+\end{align*}
+gilt.\vspace*{2mm}\\
+Wir schreiben dann:\\
+\begin{align*}
+	\boxed{\lim\limits_ {n\to\infty}x_n=a}
+\end{align*}
+Eine Folge $ (x_n)_{n\in \mathbb{N}} $ heißt konvergent, wenn es ein $ a\in\mathbb{R} $ gibt, gegen das sie konvergiert.\\
+Andersfall heißt $ (x_n)_{n\in \mathbb{N}} $ divergent.\\
+\begin{center}
+	
+	
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (0,0) grid (8,4);
+		% x-Achse
+		\draw[->] (0,0) -- (9,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		%\foreach \x in {-3,...,-1}
+		%\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {0,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,0) -- (0,4) node[left,yshift=-1em] {$\mathbb{R}$};%node[above left]
+		%Zahlen auf y-Achse
+		%\foreach \y in {-1,...,-1}
+		%\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%\foreach \y in {1,...,3}
+		%\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		\draw[thick,color=red,dashed] plot[samples=200, domain=0:8] 
+		(\x,{2.8}) node[left, xshift=-20em] {$a+\varepsilon$};
+		\draw[thick,color=blue] plot[samples=200, domain=0:8] 
+		(\x,{2}) node[left, xshift=-20em] {$a$};
+		\draw[thick,color=red,dashed] plot[samples=200, domain=0:8] 
+		(\x,{1.2}) node[left, xshift=-20em]{$a-\varepsilon$};
+		
+		\fill [blue] (0,0) circle (.05cm) ;	
+		\fill [blue] (1,0.2) circle (.05) ;
+		\fill [blue] (2,0.4) circle (.05) ;
+		\fill [blue] (3,0.6) circle (.05) ;
+		\fill [blue] (3,0.6) circle (.05) ;
+		\fill [blue] (4,1.25) circle (.05) ;
+		\fill [blue] (5,1.8) circle (.05) ;
+		\fill [blue] (6,2.6) circle (0.05) ;
+		\fill [blue] (7,1.6) circle (0.05) ;
+		\draw[color=black] (4,-3pt) node[below] {\footnotesize $x_{n_0}$};
+		\draw[color=black] (5,-3pt) node[below] {\footnotesize $x_{n_0+1}$};
+		\draw[color=black] (7,-3pt) node[below] {\footnotesize $x_{n}$};
+	\end{tikzpicture}\\
+\end{center}
+Ab den Wert $ n_0=4 $ sind alle Wert bis $ n $ im Bereich von $ a\pm \varepsilon $, dann konvergiert die Folge $ (x)_{n\in \mathbb{N}} $ gegen den Grenwert $ \lim\limits_ {n\to\infty}x_n=a $.\\
+\subsection{Betrachtung der Folge $(\frac{1}{n})_{n\in \mathbb{N}\backslash\{0\}}  $}
+
+Betrachte die Folge $ (\frac{1}{n})_{n\in \mathbb{N}\backslash\{0\}}\;=1,\frac{1}{2},\frac{1}{3}\ldots $.\\
+Wir wollen zeigen $ \lim\limits_ {n\to\infty}\frac{1}{n}=0 $.\vspace*{2mm}\\
+Zu zeigen: Für jedes $ \varepsilon>0 $ gibt es ein $ n_0 \in \mathbb{N} $, s. d. $ |\frac{1}{n}-0|<\varepsilon $ für $ n\geq n_0 $.\\
+Skizze:\\
+\begin{center}
+	\begin{tikzpicture}[yscale=3]
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=0.3cm, very thin, color=lightgray] (0,-1) grid (8,1.2);
+		% x-Achse
+		\draw[->] (0,0) -- (8,0) node[below,xshift=-1em] {$\mathbb{N}$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {1,...,7}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		%\foreach \x in {1,...,3}
+		%\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-1) -- (0,1.2) node[left,yshift=0em] {$\mathbb{R}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		\draw[thick,color=red,dashed] plot[samples=200, domain=0:8] 
+		(\x,{1/4}) node[left, xshift=-20em] {$\varepsilon=\genfrac{}{}{}{2}{1 }{4 }$};
+		
+		\draw[thick,color=red,dashed] plot[samples=200, domain=0:8] 
+		(\x,{-1/4}) node[left, xshift=-20em]{$\varepsilon$};
+		
+		
+		\draw[color=black] (1,1) node {\footnotesize \textbullet};
+		\draw[color=black] (2,0.5) node {\footnotesize \textbullet};
+		\draw[color=black] (3,0.33) node {\footnotesize \textbullet};
+		\draw[color=black] (4,0.25) node {\footnotesize \textbullet};
+		\draw[color=black] (5,0.2) node {\footnotesize \textbullet};
+		\draw[color=black] (6,0.166) node {\footnotesize \textbullet};
+		\draw[color=black] (7,0.142) node {\footnotesize \textbullet};
+		\draw[color=black] (-1.5,0) node {\footnotesize Grenzwert=0};
+		\draw[color=black] (5,-0.4) node {\footnotesize $ n_0=5 $};
+	\end{tikzpicture}\\
+\end{center}
+Exemplarischen formalen Beweis von $ \lim\limits_ {n\to\infty}\frac{1}{n}=0 $.\\
+Betrachte:\\
+Sei $ \varepsilon>0 $ beliebig aber fest.
+\begin{align}
+	&\bigg|\frac{1}{n}-0\bigg|=\bigg|\frac{1}{n}\bigg|=\frac{1}{n}<\varepsilon\\
+	&\Leftrightarrow \frac{1}{\varepsilon}<n
+\end{align}
+Wähle:\\
+\begin{align*}
+	n_0=\bigg\lceil\frac{1}{\varepsilon}\bigg \rceil+1 \;\;\text{\tiny{aufgerundet $ \lceil0.7\rceil=1,\lceil2.1\rceil=3 $} }
+\end{align*}
+Dann gilt:\\
+\begin{align*}
+	&n\geq n_0=\bigg\lceil\frac{1}{\varepsilon}\bigg\rceil+1\geq \frac{1}{\varepsilon}+1>\frac{1}{\varepsilon}\\
+	&\Leftrightarrow \frac{1}{\varepsilon} < n\\
+	&\Leftrightarrow\bigg|\frac{1}{n}-0\bigg|<\varepsilon_{\;\;_{\Square}} \;\;\;\;\text{wegen (IV.1), (IV.2)}\;\;\\
+\end{align*}
+\newpage
+\noindent
+\subsection{Beispiel für kovergente Folgen}
+
+Zeige mit Hilfe der Definition der Konvergenz von Folgen, dass\\
+\begin{align*}
+	\lim\limits_ {n\to\infty}\frac{1}{\sqrt[3]{n}}=0
+\end{align*}
+Zu zeigen:\\
+Für $ \varepsilon>0 $ fest und beliebig exestiert ein $ n_0\in \mathbb{N}$, s.d. $\big |\frac{1}{\sqrt[3]{n}}\big|<\varepsilon $ für alle $ n>n_0 $\\
+Betrachte:\\
+\begin{align*}
+	&\bigg|\frac{1}{\sqrt[3]{n}}-0 \bigg |=\bigg |\frac{1}{\sqrt[3]{n}}\bigg |=\frac{1}{\sqrt[3]{n}}<\varepsilon\\
+	&\Leftrightarrow\frac{1}{\varepsilon}<\sqrt[3]{n}\\
+	&\Leftrightarrow \frac{1}{\varepsilon^3}<n\\
+\end{align*}
+Wähle:\\
+\begin{align*}
+	n_0:=\bigg\lceil\frac{1}{\varepsilon^3}\bigg\rceil+1
+\end{align*}
+Dann gilt für alle:\\
+
+\begin{align*}
+	n\geq n_0&\Leftrightarrow n\geq n_0=\bigg\lceil\frac{1}{\varepsilon^3}\bigg\rceil+1\geq\frac{1}{e^3}+1> \frac{1}{\varepsilon^3}_{_{\Square}}\\
+	& \Leftrightarrow \bigg |\frac{1}{\sqrt[3]{n}}-0 \bigg|<\varepsilon
+\end{align*}

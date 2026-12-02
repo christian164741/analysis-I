@@ -1,0 +1,180 @@
+\section{Divergenz}
+
+Eine reelle Zahlenfolge $(x_n)_{n\in\mathbb{N}_0}$ heißt
+\emph{divergent}, wenn sie in $\mathbb{R}$ nicht konvergiert.
+Eine divergente Folge muss nicht gegen $+\infty$ oder $-\infty$
+streben: Sie kann beispielsweise zwischen verschiedenen Werten
+hin- und herspringen.
+
+\textbf{Beispiel 1:} Die Folge $(n)_{n\in\mathbb{N}_0}$ mit
+\[
+ x_n=n,\qquad n=0,1,2,\ldots
+\]
+ist divergent und wächst unbegrenzt. Wir schreiben
+\[
+ \lim_{n\to\infty}n=+\infty.
+\]
+Dabei ist $+\infty$ keine reelle Zahl und somit kein endlicher
+Grenzwert.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+  % Gitternetz
+  \draw[xstep=1cm,ystep=1cm,very thin,color=lightgray]
+    (0,0) grid (10,10);
+  % Achsen
+  \draw[->] (0,0)--(10.3,0) node[below] {$n$};
+  \draw[->] (0,0)--(0,10.3) node[left] {$x_n$};
+  \foreach \x in {0,...,9}
+    \draw (\x,0.07)--(\x,-0.07)
+      node[below] {\footnotesize $\x$};
+  \foreach \y in {1,...,9}
+    \draw (0.07,\y)--(-0.07,\y)
+      node[left] {\footnotesize $\y$};
+  % Nur Folgenglieder, keine verbindende Gerade
+  \foreach \n in {0,...,9}
+    \fill[blue] (\n,\n) circle (0.10);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Beispiel 2:} Die Folge
+\[
+ x_n=(-1)^n,\qquad n\in\mathbb{N}_0,
+\]
+besitzt die Folgenglieder
+\[
+ 1,-1,1,-1,\ldots
+\]
+und ist ebenfalls divergent. Sie besitzt keinen Grenzwert
+in $\mathbb{R}$. Die geraden Folgenglieder sind stets $1$,
+die ungeraden stets $-1$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+  % Gitternetz
+  \draw[xstep=1cm,ystep=1cm,very thin,color=lightgray]
+    (0,-2) grid (10,3);
+  \draw[->] (0,0)--(10.3,0) node[below] {$n$};
+  \draw[->] (0,-2)--(0,3.3) node[left] {$x_n$};
+  \foreach \x in {0,...,9}
+    \draw (\x,0.06)--(\x,-0.06)
+      node[below] {\footnotesize $\x$};
+  \foreach \y in {-2,-1,1,2}
+    \draw (0.06,\y)--(-0.06,\y)
+      node[left] {\footnotesize $\y$};
+  \foreach \n in {0,...,9} {
+    \pgfmathsetmacro{\yy}{1-2*mod(\n,2)}
+    \fill[blue] (\n,\yy) circle (0.10);
+  }
+  % Beispiel: Epsilon-Umgebung des möglichen Grenzwerts 1
+  \draw[red,thick,dashed] (0,0.75)--(10,0.75);
+  \draw[red,thick,dashed] (0,1.25)--(10,1.25);
+  \node[red!70!black,anchor=west,fill=white,inner sep=1pt]
+    at (5.0,1.63) {\footnotesize $1-\varepsilon<x_n<1+\varepsilon,\quad\varepsilon=\frac14$};
+\end{tikzpicture}
+\end{center}
+
+Zur Konvergenz gegen eine reelle Zahl $a$ müsste für
+\emph{jedes} $\varepsilon>0$ ein Index $n_0$ existieren,
+sodass für alle $n\geq n_0$ gilt:
+\[
+ |x_n-a|<\varepsilon.
+\]
+Das ist hier nicht möglich: Für die Teilfolge mit geraden Indizes
+gilt $x_{2k}=1$, für die mit ungeraden Indizes gilt
+$x_{2k+1}=-1$. Beide Teilfolgen hätten bei Konvergenz der
+gesamten Folge denselben Grenzwert haben müssen. Wegen
+$1\neq-1$ ist die Folge divergent.
+
+\textbf{Beispiel 3:} Die Folge $(-n)_{n\in\mathbb{N}_0}$
+mit den Gliedern
+\[
+ 0,-1,-2,-3,\ldots
+\]
+strebt gegen $-\infty$. Man schreibt
+\[
+ \lim_{n\to\infty}(-n)=-\infty.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+  % Gitternetz
+  \draw[xstep=1cm,ystep=1cm,very thin,color=lightgray]
+    (0,-10) grid (10,2);
+  \draw[->] (0,0)--(10.3,0) node[below] {$n$};
+  \draw[->] (0,-10)--(0,2.3) node[left] {$x_n$};
+  \foreach \x in {0,...,9}
+    \draw (\x,0.07)--(\x,-0.07)
+      node[above] {\footnotesize $\x$};
+  \foreach \y in {-9,...,-1}
+    \draw (0.07,\y)--(-0.07,\y)
+      node[left] {\footnotesize $\y$};
+  \draw (0.07,1)--(-0.07,1) node[left] {\footnotesize $1$};
+  \foreach \n in {0,...,9}
+    \fill[blue] (\n,-\n) circle (0.10);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Definition: bestimmte Divergenz}
+
+Eine reelle Zahlenfolge $(x_n)_{n\in\mathbb{N}_0}$ heißt
+\emph{bestimmt divergent gegen $+\infty$}, wenn zu jeder
+beliebig großen reellen Zahl $M>0$ ein $n_0\in\mathbb{N}_0$
+existiert, sodass für alle $n\geq n_0$ gilt:
+\[
+ \boxed{x_n>M.}
+\]
+
+Entsprechend heißt sie \emph{bestimmt divergent gegen
+$-\infty$}, wenn zu jedem $M>0$ ein $n_0\in\mathbb{N}_0$
+existiert, sodass für alle $n\geq n_0$ gilt:
+\[
+ \boxed{x_n<-M.}
+\]
+
+\textbf{Bemerkung:} Anders als bei der Konvergenz geht es hier
+nicht um eine kleine $\varepsilon$-Umgebung eines Grenzwertes,
+sondern darum, dass die Folgenglieder schließlich jede
+vorgegebene Schranke $M$ überschreiten beziehungsweise
+unter $-M$ fallen.
+
+\textbf{Beispiel 4:} Für die Folge $x_n=n$ zeigen wir
+mit der Definition, dass $x_n\to+\infty$.
+
+Sei $M>0$ beliebig vorgegeben. Wir wählen
+\[
+ n_0=\lfloor M\rfloor+1.
+\]
+Dann gilt für alle $n\geq n_0$:
+\[
+ x_n=n\geq\lfloor M\rfloor+1>M.
+\]
+Damit ist die bestimmte Divergenz gegen $+\infty$ gezeigt.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+  % Gitternetz
+  \draw[xstep=1cm,ystep=1cm,very thin,color=lightgray]
+    (0,0) grid (10,10);
+  \draw[->] (0,0)--(10.3,0) node[below] {$n$};
+  \draw[->] (0,0)--(0,10.3) node[left] {$x_n$};
+  \foreach \x in {0,...,9}
+    \draw (\x,0.07)--(\x,-0.07)
+      node[below] {\footnotesize $\x$};
+  \foreach \y in {1,...,9}
+    \draw (0.07,\y)--(-0.07,\y)
+      node[left] {\footnotesize $\y$};
+  \foreach \n in {0,...,9}
+    \fill[blue] (\n,\n) circle (0.10);
+  % Beispielhafte Schranke M=5
+  \draw[red,thick,dashed] (0,5)--(10,5);
+  \node[red!70!black,anchor=south] at (9.5,5) {$M=5$};
+  \draw[green!50!black,thick,dashed] (6,0)--(6,6);
+  \node[green!50!black,anchor=north] at (6,-0.3) {$n_0=6$};
+  \node[blue!70!black,anchor=west] at (7.2,8.5)
+      {\footnotesize $x_n=n$};
+\end{tikzpicture}
+\end{center}
+
+In der Zeichnung ist die Schranke $M=5$ lediglich als
+Beispiel gewählt. Der Beweis gilt für \emph{jedes} $M>0$.

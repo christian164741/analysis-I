@@ -1,0 +1,237 @@
+\section{Monotonie von Folgen}
+
+\textbf{Definition:} Eine reelle Folge $(x_n)_{n\in\mathbb{N}}$ heißt
+\emph{streng monoton wachsend}, wenn gilt:
+\[
+ x_n<x_{n+1}\qquad\text{für alle }n\in\mathbb{N}.
+\]
+Eine reelle Folge $(x_n)_{n\in\mathbb{N}}$ heißt
+\emph{streng monoton fallend}, wenn gilt:
+\[
+ x_n>x_{n+1}\qquad\text{für alle }n\in\mathbb{N}.
+\]
+Eine reelle Folge $(x_n)_{n\in\mathbb{N}}$ heißt
+\emph{monoton wachsend}, wenn gilt:
+\[
+ x_n\leq x_{n+1}\qquad\text{für alle }n\in\mathbb{N}.
+\]
+Eine reelle Folge $(x_n)_{n\in\mathbb{N}}$ heißt
+\emph{monoton fallend}, wenn gilt:
+\[
+ x_n\geq x_{n+1}\qquad\text{für alle }n\in\mathbb{N}.
+\]
+
+\noindent
+\textbf{Bemerkung:} Bei monotonen Folgen dürfen aufeinanderfolgende
+Folgenglieder gleich sein. Strenge Monotonie verlangt dagegen
+bei jedem Schritt eine echte Ungleichung. Eine konstante Folge
+ist sowohl monoton wachsend als auch monoton fallend,
+aber weder streng monoton wachsend noch streng monoton fallend.
+
+
+\begin{center}
+	Streng monoton wachsende Folge $ (x)_{n\in\mathbb{N}}$\\
+	\begin{tikzpicture}
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (0,-3) grid (10,4);
+		\draw[->] (0,0) -- (10,0) node[below,xshift=-1em] {$\mathbb{N}$}; 
+		\foreach \x in {1,...,9}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\draw[->] (0,-3) -- (0,4) node[left,yshift=-1em] {$\mathbb{R}$};%node[above left]
+		\foreach \y in {-3,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		
+		
+		\fill [blue] (1,-2.1) circle (.051cm) ;
+		\fill [blue] (2,-2) circle (.051cm) ;
+		\fill [blue] (3,-1) circle (.051cm) ;
+		\fill [blue] (4,-0.2) circle (.051cm) ;
+		\fill [blue] (5,0.5) circle (.051cm) ;
+		\fill [blue] (6,1.7) circle (.051cm) ;
+		\fill [blue] (7,2) circle (.051cm) ;
+		\fill [blue] (8,3) circle (.051cm) ;
+		\fill [blue] (9,3.2) circle (.051cm) ;	
+	\end{tikzpicture}\\
+\end{center}
+\begin{center}
+	Streng monoton fallende Folge $ (x)_{n\in\mathbb{N}}$\\
+	\begin{tikzpicture}
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (0,-3) grid (10,4);
+		\draw[->] (0,0) -- (10,0) node[below,xshift=-1em] {$\mathbb{N}$}; 
+		\foreach \x in {1,...,9}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\draw[->] (0,-3) -- (0,4) node[left,yshift=-1em] {$\mathbb{R}$};%node[above left]
+		\foreach \y in {-3,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		
+		
+		\fill [blue] (1,3) circle (.051cm) ;
+		\fill [blue] (2,2) circle (.051cm) ;
+		\fill [blue] (3,1.5) circle (.051cm) ;
+		\fill [blue] (4,-0.2) circle (.051cm) ;
+		\fill [blue] (5,-0.5) circle (.051cm) ;
+		\fill [blue] (6,-1.7) circle (.051cm) ;
+		\fill [blue] (7,-2) circle (.051cm) ;
+		\fill [blue] (8,-2.6) circle (.051cm) ;
+		\fill [blue] (9,-2.8) circle (.051cm) ;	
+	\end{tikzpicture}\\
+\end{center}
+\begin{center}
+	Monoton fallende Folge $ (x)_{n\in\mathbb{N}}$\\
+	\begin{tikzpicture}
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (0,-3) grid (10,4);
+		\draw[->] (0,0) -- (10,0) node[below,xshift=-1em] {$\mathbb{N}$}; 
+		\foreach \x in {1,...,9}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\draw[->] (0,-3) -- (0,4) node[left,yshift=-1em] {$\mathbb{R}$};%node[above left]
+		\foreach \y in {-3,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		
+		
+		\fill [blue] (1,3) circle (.051cm) ;
+		\fill [blue] (2,2) circle (.051cm) ;
+		\fill [blue] (3,1.5) circle (.051cm) ;
+		\fill [blue] (4,-1) circle (.051cm) ;
+		\fill [blue] (5,-1) circle (.051cm) ;
+		\fill [blue] (6,-1) circle (.051cm) ;
+		\fill [blue] (7,-1) circle (.051cm) ;
+		\fill [blue] (8,-1.6) circle (.051cm) ;
+		\fill [blue] (9,-2.8) circle (.051cm) ;	
+	\end{tikzpicture}\\
+\end{center}
+
+\begin{center}
+	Monoton wachsende Folge $ (x)_{n\in\mathbb{N}}$\\
+	\begin{tikzpicture}
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (0,-3) grid (10,4);
+		\draw[->] (0,0) -- (10,0) node[below,xshift=-1em] {$\mathbb{N}$}; 
+		\foreach \x in {1,...,9}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\draw[->] (0,-3) -- (0,4) node[left,yshift=-1em] {$\mathbb{R}$};%node[above left]
+		\foreach \y in {-3,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		
+		
+		\fill [blue] (1,-2) circle (.051cm) ;
+		\fill [blue] (2,-1.5) circle (.051cm) ;
+		\fill [blue] (3,.5) circle (.051cm) ;
+		\fill [blue] (4,1) circle (.051cm) ;
+		\fill [blue] (5,1) circle (.051cm) ;
+		\fill [blue] (6,1) circle (.051cm) ;
+		\fill [blue] (7,2) circle (.051cm) ;
+		\fill [blue] (8,2.6) circle (.051cm) ;
+		\fill [blue] (9,3) circle (.051cm) ;	
+	\end{tikzpicture}\\
+\end{center}
+\begin{center}
+	Monoton wachsende oder fallende Folge $ (1)_{n\in\mathbb{N}}$\\
+	\begin{tikzpicture}
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (0,-3) grid (10,4);
+		\draw[->] (0,0) -- (10,0) node[below,xshift=-1em] {$\mathbb{N}$}; 
+		\foreach \x in {1,...,9}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\draw[->] (0,-3) -- (0,4) node[left,yshift=-1em] {$\mathbb{R}$};%node[above left]
+		\foreach \y in {-3,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		
+		
+		\fill [blue] (1,1) circle (.051cm) ;
+		\fill [blue] (2,1) circle (.051cm) ;
+		\fill [blue] (3,1) circle (.051cm) ;
+		\fill [blue] (4,1) circle (.051cm) ;
+		\fill [blue] (5,1) circle (.051cm) ;
+		\fill [blue] (6,1) circle (.051cm) ;
+		\fill [blue] (7,1) circle (.051cm) ;
+		\fill [blue] (8,1) circle (.051cm) ;
+		\fill [blue] (9,1) circle (.051cm) ;	
+	\end{tikzpicture}\\
+\end{center}
+\noindent
+\textbf{Beispiele:}
+
+\begin{itemize}
+\item Die Folge $(x_n)_{n\in\mathbb{N}}$ mit $x_n=n$ ist
+streng monoton wachsend, weil
+\[
+ x_n=n<n+1=x_{n+1}\qquad\text{für alle }n\in\mathbb{N}.
+\]
+\item Die Folge $(x_n)_{n\in\mathbb{N}}$ mit $x_n=\frac1n$
+ist streng monoton fallend, weil für alle $n\geq1$ gilt:
+\[
+ x_n=\frac1n>\frac1{n+1}=x_{n+1}.
+\]
+\item Jede konstante Folge $(x_n)_{n\in\mathbb{N}}$ mit
+$x_n=a$ für ein festes $a\in\mathbb{R}$ ist sowohl
+monoton wachsend als auch monoton fallend, denn
+\[
+ x_n=a=x_{n+1}\qquad\text{für alle }n\in\mathbb{N}.
+\]
+\end{itemize}
+
+\subsection{Aufgabe zur Monotonie von Folgen}
+
+\textbf{Aufgabe:} Zeige, dass die rekursiv definierte Folge
+\[
+ a_0=1,\qquad a_{n+1}=a_n+\frac1{a_n}
+ \qquad(n\in\mathbb{N}_0)
+\]
+streng monoton wachsend ist.
+
+\textbf{Lösung:}
+
+Aus der Rekursionsvorschrift folgt
+\[
+ a_{n+1}-a_n=\frac1{a_n}.
+\]
+Wenn $a_n>0$ für alle $n\in\mathbb{N}_0$ gilt, dann ist
+\[
+ \frac1{a_n}>0
+ \quad\Longrightarrow\quad
+ a_{n+1}-a_n>0
+ \quad\Longrightarrow\quad
+ a_{n+1}>a_n.
+\]
+Wir zeigen deshalb zunächst mit vollständiger Induktion,
+dass alle Folgenglieder positiv sind.
+
+\textbf{Induktionsanfang (I.A.):}
+
+Für $n=0$ gilt nach der Aufgabenstellung:
+\[
+ a_0=1>0.
+\]
+
+\textbf{Induktionsvoraussetzung (I.V.):}
+
+Für ein beliebiges, aber festes $n\in\mathbb{N}_0$ gelte:
+\[
+ a_n>0.
+\]
+Daraus folgt wegen der Positivität von $a_n$ auch
+\[
+ \frac1{a_n}>0.
+\]
+
+\textbf{Induktionsschritt (I.S.):}
+
+Zu zeigen ist $a_{n+1}>0$. Wir verwenden die
+Rekursionsvorschrift und anschließend die
+Induktionsvoraussetzung:
+\begin{align*}
+ a_{n+1}
+ &=a_n+\frac1{a_n}\\
+ &>0+0\\
+ &=0.
+\end{align*}
+Damit gilt $a_n>0$ für alle $n\in\mathbb{N}_0$.
+
+\textbf{Nachweis der strengen Monotonie:}
+
+Da alle Folgenglieder positiv sind, ist
+\begin{align*}
+ a_{n+1}
+ &=a_n+\frac1{a_n}\\
+ &>a_n+0\\
+ &=a_n
+ \qquad\text{für alle }n\in\mathbb{N}_0.
+\end{align*}
+Somit ist die Folge streng monoton wachsend.

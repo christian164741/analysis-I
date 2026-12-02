@@ -1,0 +1,97 @@
+\section{Zahlenfolgen }
+
+Definition:\\
+Eine reele bzw. komplexe (Zahlen) Folge ist eine Funktion:\\
+\begin{center}
+	\boxed{x:\mathbb{N}\longmapsto \mathbb{R} (\text{ bzw.  }  \mathbb{C}) \text{ mit } n\longmapsto x_n} 
+\end{center}
+\begin{center}
+	\begin{tikzpicture}
+		%\filldraw [red,opacity=0.5] (0,0)--(-1,2)--(-2,4)--(-4,4)--(-4,0)--(0,0);
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (0,-3) grid (10,4);
+		% x-Achse
+		\draw[->] (0,0) -- (10,0) node[below,xshift=-1em] {$\mathbb{N}$}; 
+		%Zahlen auf x-Achse
+		%\foreach \x in {-3,...,-1}
+		%\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,9}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-3) -- (0,4) node[left,yshift=-1em] {$\mathbb{R}$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-3,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (-1.5pt,-2pt) node[below] {\footnotesize $0$};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=-2:0] 
+		%(\x,{-2*\x}) node[below, xshift=-6.5em, yshift=9em] {$y=-2x$};
+		
+		
+		
+		\fill [blue] (0,0.4) circle (.051cm) ;	
+		
+		\fill [blue] (1,0.5) circle (.051cm) ;
+		\fill [blue] (2,2.3) circle (.051cm) ;
+		\fill [blue] (3,1.3) circle (.051cm) ;
+		\fill [blue] (5,2.1) circle (.051cm) ;
+		\fill [blue] (6,3) circle (.051cm) ;
+		\fill [blue] (7,-1.1) circle (.051cm) ;
+		\fill [blue] (8,-2.2) circle (.051cm) ;
+		\fill [blue] (9,-2.4) circle (.051cm) ;	
+		\fill [blue] (4,-0.5) circle (.051cm) ;	
+	\end{tikzpicture}\\
+\end{center}
+Stattdessen schreibt man:\\
+\begin{center}
+	\boxed{x_0,x_1,x_2\ldots = (x_n)_{n\in \mathbb{N}}}
+\end{center}
+Beispiel:\vspace*{2mm}\\
+\textbullet \;\; $ (\frac{1}{2^n})_{n\in \mathbb{N}}\; =1,\frac{1}{2},\frac{1}{4},\frac{1}{8}\ldots$\\
+\newpage
+\noindent
+\textbullet \;\;$ (n^2)_{n\in \mathbb{N}} \;=0,1,4,9\ldots$\\
+\begin{center}
+	
+	
+	\begin{tikzpicture} [scale=0.5]
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (0,0) grid (10,10);
+		% x-Achse
+		\draw[->] (0,0) -- (10,0) node[below,xshift=-1em] {$\mathbb{N}$}; 
+		%Zahlen auf x-Achse
+		%\foreach \x in {-3,...,-1}
+		%\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {0,...,8}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,0) -- (0,10) node[left,yshift=-1em] {$\mathbb{R}$};%node[above left]
+		%Zahlen auf y-Achse
+		%\foreach \y in {-1,...,-1}
+		%\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,8}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		\draw[thick,dashed,color=red] plot[samples=200, domain=0:3] 
+		(\x,{\x*\x}) node[below, xshift=4em,yshift=-6] {\tiny{Teilgraph einer Parabel}};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=-1:2] 
+		%(\x,{\x-1}) node[below, xshift=1em]{$g(x)$};
+		\fill [blue] (0,0) circle (.1cm) ;	
+		\fill [blue] (1,1) circle (.1) ;
+		\fill [blue] (2,4) circle (.1) ;
+		\fill [blue] (3,9) circle (.1) ;
+		%\fill [blue] (3,3) circle (.1cm) ;
+		
+		
+	\end{tikzpicture}\\
+\end{center}
+\textbullet \;\; $(\frac{1}{n})_{n\in \mathbb{N}\backslash \{0\}} \;=1,\frac{1}{2} ,\frac{1}{3}\ldots$\vspace*{2mm}\\
+\textbullet \;\; $ (1)_{n\in \mathbb{N}}=1,1,1,\ldots$\vspace*{2mm}\\
+\textbullet \;\; $ (\mathrm{i}^n)_{n\in \mathbb{N}}\;=1,\mathrm{i},\mathrm{i}^2,\mathrm{i}^3,\mathrm{i}^4\ldots =\mathrm{i},-1,-\mathrm{i},1\ldots$

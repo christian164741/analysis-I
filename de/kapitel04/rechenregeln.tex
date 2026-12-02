@@ -1,0 +1,359 @@
+\section{Rechenregeln für konvergente Folgen}
+
+\textbf{Berechnung von Grenzwerten:}
+
+\textbf{Beispiel 1:} Für die konvergente Folge $x_n=1/n$ ($n\geq1$) gilt:
+\begin{align*}
+ \lim_{n\to\infty}\left(\frac1n\cdot\frac1n\right)
+ &=\lim_{n\to\infty}\frac1n\cdot\lim_{n\to\infty}\frac1n\\
+ &=0\cdot0=0.
+\end{align*}
+
+\textbf{Beispiel 2:} Folgende scheinbare Rechnung ist \emph{falsch}:
+\begin{align*}
+ 1&=\lim_{n\to\infty}1
+ =\lim_{n\to\infty}\left(n\cdot\frac1n\right)\\
+ &\overset{\text{falsch}}{=}
+ \left(\lim_{n\to\infty}n\right)
+ \left(\lim_{n\to\infty}\frac1n\right)
+ \overset{\text{falsch}}{=}\infty\cdot0=0.
+\end{align*}
+Der Fehler liegt bereits in der Anwendung der Produktregel: Die Folge
+$(n)_{n\in\mathbb N}$ ist nicht konvergent in $\mathbb R$.
+Die Produktregel darf deshalb hier nicht angewendet werden.
+
+\textbf{Wichtig:}
+\begin{itemize}
+ \item $0\cdot\infty$ ist kein definierter Ausdruck der reellen Arithmetik;
+ bei Grenzwerten spricht man von einer \emph{unbestimmten Form}.
+ \item $\infty$ ist keine reelle Zahl. Deshalb ist auch $1/\infty$
+ keine gewöhnliche Division. Die Schreibweise
+ $\lim_{n\to\infty}1/n=0$ ist dagegen korrekt.
+ \item Grenzwertregeln dürfen nur unter ihren jeweiligen Voraussetzungen
+ angewendet werden.
+\end{itemize}
+
+\textbf{Rechenregeln für konvergente Folgen:}
+
+Seien $(x_n)_{n\in\mathbb N}$ und $(y_n)_{n\in\mathbb N}$
+konvergente reelle Folgen mit
+\[
+ \lim_{n\to\infty}x_n=a,\qquad
+ \lim_{n\to\infty}y_n=b,\qquad c\in\mathbb R.
+\]
+Dann gilt:
+\begin{center}
+\fbox{\begin{minipage}{0.91\linewidth}
+\begin{align*}
+ \text{1.}\quad&\lim_{n\to\infty}(x_n+y_n)=a+b,\\
+ \text{2.}\quad&\lim_{n\to\infty}(x_ny_n)=ab,\\
+ \text{3.}\quad&\lim_{n\to\infty}(cx_n)=ca,\\
+ \text{4.}\quad&\lim_{n\to\infty}\frac{x_n}{y_n}=\frac ab
+ \quad\text{falls }b\ne0,\\
+ \text{5.}\quad&a\leq b
+ \quad\text{falls }x_n\leq y_n
+ \text{ für alle hinreichend großen }n.
+\end{align*}
+\end{minipage}}
+\end{center}
+Bei Regel 4 ist $y_n\ne0$ für alle hinreichend großen $n$
+automatisch erfüllt, da $y_n\to b\ne0$.
+Die Quotientenfolge muss daher nur ab einem hinreichend großen
+Index betrachtet werden.
+
+\textbf{Zu 1. -- Summenregel:}
+\begin{align*}
+ \lim_{n\to\infty}\left(\frac1n+\frac1{n^2}\right)
+ &=\lim_{n\to\infty}\frac1n+
+   \lim_{n\to\infty}\frac1{n^2}\\
+ &=0+0=0.
+\end{align*}
+
+\textbf{Zu 2. -- Produktregel:}
+\begin{align*}
+ \lim_{n\to\infty}\left(\frac1n\cdot\frac1n\right)
+ &=\lim_{n\to\infty}\frac1n\cdot
+   \lim_{n\to\infty}\frac1n\\
+ &=0\cdot0=0.
+\end{align*}
+
+\textbf{Zu 3. -- Faktorregel:}
+\begin{align*}
+ \lim_{n\to\infty}\left(7\cdot\frac1{n^2}\right)
+ &=7\cdot\lim_{n\to\infty}\frac1{n^2}\\
+ &=7\cdot0=0.
+\end{align*}
+
+\textbf{Zu 4. -- Quotientenregel:}
+\begin{align*}
+ \lim_{n\to\infty}\frac{\frac1n}{\frac1{n^2}+1}
+ &=\frac{\displaystyle\lim_{n\to\infty}\frac1n}
+ {\displaystyle\lim_{n\to\infty}\left(\frac1{n^2}+1\right)}\\
+ &=\frac{\displaystyle\lim_{n\to\infty}\frac1n}
+ {\displaystyle\lim_{n\to\infty}\frac1{n^2}
+ +\lim_{n\to\infty}1}\\
+ &=\frac0{0+1}=0.
+\end{align*}
+
+\textbf{Zu 5. -- Vergleichsregel und Quetschlemma:}
+
+Wir betrachten die Folge
+\[
+ b_n=\left|\frac{\cos(n)}n\right|,\qquad n\geq1.
+\]
+Weil für alle reellen Zahlen $t$ gilt
+$0\leq|\cos t|\leq1$, erhalten wir für $n>0$:
+\begin{align*}
+ 0&\leq|\cos(n)|\leq1,\\
+ 0&\leq\frac{\lvert\cos(n)\rvert}{n}\leq\frac1n,\\
+\end{align*}
+Damit liegt die Folge $(b_n)$ zwischen der konstanten
+Nullfolge und der Folge $(1/n)$.
+
+\begin{center}
+\begin{tikzpicture}
+ % Gitternetzlinien wie im Original
+ \draw[xstep=1cm,ystep=1cm,very thin,color=lightgray]
+   (0,-2) grid (8,2);
+ % Koordinatenachsen
+ \draw[->] (0,0)--(8,0) node[below,xshift=-1em] {$\mathbb N$};
+ \draw[->] (0,-2)--(0,2) node[left,yshift=-1em] {$\mathbb R$};
+ \foreach \x in {1,...,7}
+   \draw (\x,2pt)--(\x,-2pt)
+     node[below] {\footnotesize $\x$};
+ \foreach \y in {-1,1}
+   \draw (2pt,\y)--(-2pt,\y)
+     node[left] {\footnotesize $\y$};
+ % Nur zur Veranschaulichung: die stetige Betragsfunktion
+ \draw[thick,red,dashed,domain=0:7.5,samples=200]
+   plot (\x,{abs(cos(\x r))});
+ % Diskrete Folgenglieder |cos(n)|
+ \foreach \n in {1,...,7}
+   \fill[blue] (\n,{abs(cos(\n r))}) circle (0.075cm);
+ \node[blue] at (5.8,1.45) {\footnotesize $|\cos(n)|$};
+\end{tikzpicture}
+\end{center}
+
+\noindent
+Die Grafik zeigt die Werte $|\cos(n)|$. Für die Folge
+$|\cos(n)|/n$ wird jeder dieser Werte noch durch $n$ geteilt.
+Die rote gestrichelte Kurve dient nur der Veranschaulichung,
+die diskreten blauen Punkte sind die Folgenglieder von $|\cos(n)|$.
+
+Da
+\[
+ \lim_{n\to\infty}0=0
+ \quad\text{und}\quad
+ \lim_{n\to\infty}\frac1n=0,
+\]
+folgt nach dem Quetschlemma (Einschließungssatz):
+\begin{align*}
+ 0&\leq\lim_{n\to\infty}
+ \left|\frac{\cos(n)}n\right|\leq0,\\
+ \Rightarrow\quad
+ \lim_{n\to\infty}\left|\frac{\cos(n)}n\right|&=0.
+\end{align*}
+Wichtig ist hierbei: Die Existenz des mittleren Grenzwerts
+wird durch das Quetschlemma begründet.
+
+\newpage
+\subsection{Tricks zur Berechnung von Grenzwerten I}
+
+Berechne (falls vorhanden) die folgenden Grenzwerte:
+\begin{align*}
+ \text{(i)}\quad&\lim_{n\to\infty}
+ \frac{n^5+7n}{3n^5+7n^4},\\
+ \text{(ii)}\quad&\lim_{n\to\infty}
+ \left(\frac{n^2+4n}{n^3-2n^2}-7n^4\right).
+\end{align*}
+
+\textbf{Zu (i):}
+
+\begin{quote}
+\textbf{Nebenrechnung:} Wir schauen uns die höchsten Potenzen
+von $n$ in Zähler und Nenner an:
+\[
+ \frac{n^5}{3n^5}=\frac13.
+\]
+Das ist zunächst nur eine Orientierung, noch kein Beweis.
+
+Für die vollständige Rechnung klammern wir $n^5$ aus:
+\begin{align*}
+ &\lim_{n\to\infty}\frac{n^5+7n}{3n^5+7n^4}\\
+ &\quad=\lim_{n\to\infty}
+ \frac{n^5\left(1+\frac7{n^4}\right)}
+ {n^5\left(3+\frac7n\right)}\\
+ &\quad=\lim_{n\to\infty}
+ \frac{1+\frac7{n^4}}{3+\frac7n}\\
+ &\quad=\frac{1+0}{3+0}=\boxed{\frac13}.
+\end{align*}
+\end{quote}
+
+\textbf{Zu (ii):}
+\begin{quote}
+Der Summand $-7n^4$ ist bestimmt divergent gegen
+$-\infty$; die Grenzwertregel für die Differenz zweier
+\emph{konvergenter} Folgen ist daher nicht direkt anwendbar.
+
+Wir betrachten zunächst den Bruch (für $n>2$):
+\begin{align*}
+ \frac{n^2+4n}{n^3-2n^2}
+ &=\frac{n^2\left(1+\frac4n\right)}
+ {n^3\left(1-\frac2n\right)}\\
+ &=\frac1n\cdot\frac{1+\frac4n}{1-\frac2n}
+ \xrightarrow[n\to\infty]{}0.
+\end{align*}
+Da zugleich $-7n^4\to-\infty$, folgt:
+\[
+ \boxed{\lim_{n\to\infty}
+ \left(\frac{n^2+4n}{n^3-2n^2}-7n^4\right)=-\infty.}
+\]
+Die Folge ist also bestimmt divergent.
+
+\textbf{Nebenrechnung über die höchsten Potenzen:}
+\begin{align*}
+ &\frac{n^2+4n}{n^3-2n^2}-7n^4\\
+ &\quad=\frac{n^2+4n-7n^4(n^3-2n^2)}
+ {n^3-2n^2}\\
+ &\quad=\frac{-7n^7+14n^6+n^2+4n}
+ {n^3-2n^2}.
+\end{align*}
+Die höchsten Potenzen liefern als Orientierung
+\[
+ \frac{-7n^7}{n^3}=-7n^4\longrightarrow-\infty.
+\]
+Dies stimmt mit dem oben begründeten Grenzverhalten überein.
+\end{quote}
+
+\subsection{Tricks zur Berechnung von Grenzwerten II}
+
+Berechne (falls vorhanden) die folgenden Grenzwerte:
+\begin{align*}
+ \text{(i)}\quad&\lim_{n\to\infty}
+ \frac{n^2}{\sqrt{n^5-n}},\\
+ \text{(ii)}\quad&\lim_{n\to\infty}\frac{(-1)^n}{n},\\
+ \text{(iii)}\quad&\lim_{n\to\infty}\frac{\cos(n)}n.
+\end{align*}
+Dabei ist bei (i) der Ausdruck erst für $n\geq2$
+definiert; die Grenzwertbetrachtung ist davon nicht betroffen.
+
+\textbf{Zu (i):}
+\begin{quote}
+\textbf{Nebenrechnung:} Wegen der höchsten Potenzen
+erwarten wir
+\begin{align*}
+ \frac{n^2}{\sqrt{n^5}}
+ &=\frac{n^2}{n^{5/2}}\\
+ &=n^{2-5/2}=n^{-1/2}=\frac1{\sqrt n}
+ \longrightarrow0.
+\end{align*}
+Dies ist die Orientierung; die vollständige Rechnung lautet:
+\begin{align*}
+ &\lim_{n\to\infty}\frac{n^2}{\sqrt{n^5-n}}\\
+ &\quad=\lim_{n\to\infty}
+ \frac{n^2}{\sqrt{n^5\left(1-\frac1{n^4}\right)}}\\
+ &\quad=\lim_{n\to\infty}
+ \frac{n^2}{n^{5/2}\sqrt{1-\frac1{n^4}}}\\
+ &\quad=\lim_{n\to\infty}
+ \left(\frac1{\sqrt n}\cdot
+ \frac1{\sqrt{1-\frac1{n^4}}}\right)\\
+ &\quad=0\cdot1=\boxed{0}.
+\end{align*}
+\end{quote}
+
+\textbf{Zu (ii):}
+\begin{quote}
+Gesucht ist
+\[
+ \lim_{n\to\infty}\frac{(-1)^n}n.
+\]
+Die Folge $((-1)^n)$ ist nicht konvergent, deshalb darf
+die Quotientenregel für zwei konvergente Folgen hier nicht
+einfach angewendet werden.
+
+Es gilt für alle $n\geq1$:
+\begin{align*}
+ -1&\leq(-1)^n\leq1,\\
+ -\frac1n&\leq\frac{(-1)^n}n\leq\frac1n.
+\end{align*}
+Die beiden einschließenden Folgen besitzen den Grenzwert null:
+\[
+ \lim_{n\to\infty}\left(-\frac1n\right)=0,
+ \qquad \lim_{n\to\infty}\frac1n=0.
+\]
+Nach dem Quetschlemma folgt daher
+\[
+ \boxed{\lim_{n\to\infty}\frac{(-1)^n}n=0.}
+\]
+\end{quote}
+
+\textbf{Zu (iii):}
+\begin{quote}
+Für jeden natürlichen Index $n\geq1$ gilt:
+\begin{align*}
+ -1&\leq\cos(n)\leq1,\\
+ -\frac1n&\leq\frac{\cos(n)}n\leq\frac1n.
+\end{align*}
+Da beide Randfolgen gegen null konvergieren,
+folgt nach dem Quetschlemma:
+\[
+ \boxed{\lim_{n\to\infty}\frac{\cos(n)}n=0.}
+\]
+\end{quote}
+
+\subsection{Tricks zur Berechnung von Grenzwerten III}
+
+Berechne den Grenzwert:
+\[
+ \lim_{n\to\infty}
+ \left(\sqrt{n^2+n+2}-\sqrt{n^2+2}\right).
+\]
+
+Mit der dritten binomischen Formel erzeugen wir einen Bruch.
+Es gilt für $a+b\neq0$:
+\begin{align*}
+ a^2-b^2&=(a-b)(a+b),\\
+ a-b&=\frac{(a-b)(a+b)}{a+b}
+ =\frac{a^2-b^2}{a+b}.
+\end{align*}
+Wir setzen
+\[
+ a=\sqrt{n^2+n+2},\qquad b=\sqrt{n^2+2}
+\]
+und erhalten:
+\begin{align*}
+ &\sqrt{n^2+n+2}-\sqrt{n^2+2}\\
+ &\quad=\frac{(n^2+n+2)-(n^2+2)}
+ {\sqrt{n^2+n+2}+\sqrt{n^2+2}}\\
+ &\quad=\frac{n}{\sqrt{n^2+n+2}+\sqrt{n^2+2}}.
+\end{align*}
+
+\textbf{Nebenrechnung:} Die höchsten Potenzen lassen den
+Grenzwert $1/2$ erwarten, denn für $n>0$ gilt:
+\[
+ \frac{n}{\sqrt{n^2}+\sqrt{n^2}}
+ =\frac{n}{n+n}=\frac12.
+\]
+Das ist wieder nur eine Orientierung. Wir rechnen
+nun vollständig:
+\begin{align*}
+ &\lim_{n\to\infty}
+ \frac{n}{\sqrt{n^2+n+2}+\sqrt{n^2+2}}\\
+ &\quad=\lim_{n\to\infty}
+ \frac{n}{
+ \sqrt{n^2\left(1+\frac1n+\frac2{n^2}\right)}
+ +\sqrt{n^2\left(1+\frac2{n^2}\right)}}\\
+ &\quad=\lim_{n\to\infty}
+ \frac{n}{n\sqrt{1+\frac1n+\frac2{n^2}}
+ +n\sqrt{1+\frac2{n^2}}}\\
+ &\quad=\lim_{n\to\infty}
+ \frac1{\sqrt{1+\frac1n+\frac2{n^2}}
+ +\sqrt{1+\frac2{n^2}}}\\
+ &\quad=\frac1{\sqrt{1+0+0}+\sqrt{1+0}}\\
+ &\quad=\frac1{1+1}=\boxed{\frac12}.
+\end{align*}
+Somit gilt:
+\[
+ \boxed{\lim_{n\to\infty}
+ \left(\sqrt{n^2+n+2}-\sqrt{n^2+2}\right)=\frac12.}
+\]
