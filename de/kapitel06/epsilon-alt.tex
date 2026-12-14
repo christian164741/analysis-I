@@ -1,0 +1,203 @@
+
+\section{Epsilon-Delta Definition}
+
+Definition (Epsilon-Delta Kriterium):\vspace*{2mm}\\
+Die Funktion $ f:\mathbb{D}\subset \mathbb{R}\longmapsto\mathbb{R} $ ist stetig in $ x_0\in \mathbb{D} $, wenn zu jedem $ \varepsilon > 0 $ ein $ \delta>0 $ existiert, so dass für alle $ x\in \mathbb{D} $ mit $ |x-x_0|<\delta $ gilt $ |f(x)-f(x_0)<\varepsilon $.\\
+Oder in math. Kurzschreibweise:\\
+\begin{align*}
+	\forall\varepsilon>0\;\exists\delta>0\;\forall x\in \mathbb{D}:(|x-x_0|<\delta\Rightarrow|f(x)-f(x_0|<\varepsilon)
+\end{align*}
+\begin{center}
+	
+	
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,5) grid (5,-2);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		%\foreach \x in {1,...,3}
+		%\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,5) node[left,yshift=-1em] {$f(x)$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%foreach \y in {1,...,3}
+		%draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		
+		
+		\draw[thick,color=blue] plot[samples=200, domain=-4:3.3] 
+		(\x,{0.25*(\x+1.5)^2-1}) node[below, xshift=1em]{$f(x)$};
+		\draw[color=blue,dashed,thick] (2,0)--(2,2);
+		\draw[color=blue] (2,-0.3) node{\footnotesize $x_0$};
+		\draw[color=blue,dashed,thick] (0,2)--(2,2);
+		\draw[color=blue] (-0.5,2) node{\footnotesize $f(x_0)$};
+		\draw[color=red,thick] (0,0.5)--(0,3.5);
+		\draw[color=red,thick] (-1,3.5)node{\footnotesize $f(x_0)+\varepsilon$};
+		\draw[color=red,thick] (-1,0.5)node{\footnotesize $f(x_0)-\varepsilon$};
+		%\draw[color=red,thick,rotate=90] (0,3)node{\footnotesize $[$};
+		\node at (0,3.5) [rotate=90,color=red] {$[$};
+		\node at (0,0.5) [rotate=-90,color=red] {$[$};
+		%\draw[color=red,thick,dashed] (2.5,0)--(2.5,3);
+		%\draw[color=red,thick,dashed] (2.5,3)--(0,3);
+		%\draw[color=red,thick,dashed] (0,1)--(1.35,1);
+		%\draw[color=red,thick,dashed] (1.35,1)--(1.35,0);
+		\draw[color=red,thick] (1.3,0)--(2.7,0);
+		\node at (1.3,0) [rotate=0,color=red] {$]$};
+		\node at (2.7,0) [rotate=0,color=red] {$[$};
+		\node at (2.8,-1) [rotate=-90,color=red] {\footnotesize $x_0+\delta$};
+		\node at (1.3,-1) [rotate=-90,color=red] {\footnotesize $x_0-\delta$};
+		\draw[color=black] (2.5,-0.3) node{\footnotesize $x^\prime$};
+		\draw[color=black,thick,dashed] (2.5,0)--(2.5,3);
+		\draw[color=black,thick,dashed] (2.5,3)--(0,3);
+		\draw[color=black] (-0.5,3) node{\footnotesize $f(x^\prime )$};
+	\end{tikzpicture}\\
+	Hier gilt:\\
+	\begin{align*}
+		\forall\varepsilon>0\;\exists\;\delta>0\;\forall x^\prime \in \mathbb{D} :(|x^\prime -x_0|<\delta \Rightarrow
+		|f(x^ \prime)-f(x_0)|<\varepsilon) \\
+	\end{align*}
+\end{center}
+\begin{center}
+	
+	
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,6) grid (6,-2);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		%\foreach \x in {1,...,3}
+		%\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,6) node[left,yshift=-1em] {$f(x)$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%foreach \y in {1,...,3}
+		%draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		\draw[thick,color=blue] plot[samples=200, domain=-4:2] 
+		(\x,{0.25*(\x+1.5)^2-1});
+		
+		
+		\draw[thick,color=blue] plot[samples=200, domain=2:3.4] 
+		(\x,{0.15*(\x+1.5)^2+2.4}) node[below, xshift=1em]{$f(x)$};
+		\draw[color=blue,dashed,thick] (2,0)--(2,2);
+		\draw[color=blue] (2,-0.3) node{\footnotesize $x_0$};
+		\draw[color=blue,dashed,thick] (0,2)--(2,2);
+		\draw[color=blue] (-0.5,2) node{\footnotesize $f(x_0)$};
+		\draw[color=red,thick] (0,0.5)--(0,3.5);
+		\draw[color=red,thick] (-1,3.5)node{\footnotesize $f(x_0)+\varepsilon$};
+		\draw[color=red,thick] (-1,0.5)node{\footnotesize $f(x_0)-\varepsilon$};
+		%\draw[color=red,thick,rotate=90] (0,3)node{\footnotesize $[$};
+		\node at (0,3.5) [rotate=90,color=red] {$[$};
+		\node at (0,0.5) [rotate=-90,color=red] {$[$};
+		%\draw[color=red,thick,dashed] (1.3,0)--(1.3,0.8);
+		%\draw[color=red,thick,dashed] (2.5,3)--(0,3);
+		%\draw[color=red,thick,dashed] (0,1)--(1.35,1);
+		%\draw[color=red,thick,dashed] (1.35,1)--(1.35,0);
+		\draw[color=red,thick] (1.3,0)--(2.7,0);
+		\node at (1.3,0) [rotate=0,color=red] {$]$};
+		\node at (2.7,0) [rotate=0,color=red] {$[$};
+		\node at (2.8,-1) [rotate=-90,color=red] {\footnotesize $x_0+\delta$};
+		\node at (1.3,-1) [rotate=-90,color=red] {\footnotesize $x_0-\delta$};
+		\draw[color=black] (2.5,-0.3) node{\footnotesize $x^\prime$};
+		\draw[color=black,thick,dashed] (2.5,0)--(2.5,4.8);
+		\draw[color=black,thick,dashed] (0,4.8)--(2.5,4.8);
+		\draw[color=black] (-0.5,4.8) node{\footnotesize $f(x^\prime )$};
+	\end{tikzpicture}\\
+	Es gilt nicht mehr:\\
+	\begin{align*}
+		\forall\varepsilon>0\;\exists\;\delta>0\;\forall x^\prime \in \mathbb{D} :(|x^\prime -x_0|<\delta \Rightarrow
+		|f(x^ \prime)-f(x_0)|<\varepsilon) \\
+	\end{align*}
+	
+\end{center}
+Bemerkung:\\
+Eine Funktion $ f $ heißt stetig in $ \mathbb{D} $, wenn $ f $ stetig in allen $ x_0\in \mathbb{D} $ ist.\\
+\subsection{Beispiel Epsilon-Delta Definition}
+
+Zeige, dass $ f:\mathbb{R}\longmapsto\mathbb{R} $ mit $ f(x)=x^2 $ in $ x_0=0 $ stetig ist.\vspace*{2mm}\\
+Zu zeigen:\\
+\begin{align*}
+	\forall\;\varepsilon>0\;\exists\;\delta >0\;\forall x\in \mathbb{R}:(|x-x_0|<\varepsilon\Rightarrow|f(x)-f(x_0)|<\delta)
+\end{align*}
+Sei $ \varepsilon>0 $ beliebig:\\
+Es gilt für $ x_0=0 $ :\\
+\begin{align}
+	|x-x_0|<\delta \nonumber\\
+	|x|<\delta 
+\end{align}
+Und es gilt für $ f(x)=x^2 $ und $ f(x_0)=x_0^2 $\\
+\begin{align}
+	|f(x)-f(x_0)|<\varepsilon \nonumber\\
+	|x^2-x_0^2|=|x^2|<\varepsilon
+\end{align}
+In Gleichung (VI.2) Gleichung (VI.1) einsetzen:\\
+\begin{align*}
+	|\delta^2|<\varepsilon\\
+	\delta<\sqrt{\varepsilon}\\
+\end{align*}
+Wähle: $ 0<\delta<\sqrt{\varepsilon} $\\
+Beweis mit: $ \varepsilon>0 $ mit $ \delta=\sqrt{\varepsilon}\;\;\forall x\in \mathbb{R} $ mit $ |x|<\delta $\\
+\begin{align*}
+	|f(x)-f(x_0)|&=|x^2|\\
+	&<|\delta^2| \;\;\text{mit } \delta=\sqrt{\varepsilon}\\
+	&<|\sqrt{\varepsilon}^2|\\|f(x)-f(x_0)|&<\varepsilon_{_{\Square}}
+\end{align*}
+\subsection{Aufgabe Epsilon-Delta Definition}
+
+Zeige, dass $ f:\mathbb{R}\longmapsto\mathbb{R} $ mit $ f(x)=\frac{x-1}{x^2+1} $ in $ x_0=-1 $ stetig ist.\vspace*{2mm}\\
+Zu zeigen:\\
+\begin{align*}
+	\forall\;\varepsilon>0\;\exists\;\delta >0\;\forall x\in \mathbb{R}:(|x-x_0|<\varepsilon\Rightarrow|f(x)-f(x_0)|<\delta)
+\end{align*}
+Es gilt für $ x_0=-1 $ :\\
+\begin{align*}
+	|x-x_0&|<\delta\\
+	|x-(-1)|&<\delta\\
+	|x+1|&<\delta
+\end{align*}
+\newpage
+\noindent
+Und es gilt:\\
+\begin{align*}
+	|f(x)-f(x_0)&<\varepsilon\\
+	\bigg|\frac{x-1}{x^2+1}-\frac{x_0-1}{x_0^2+1}\bigg|&<\varepsilon\\
+	\bigg|\frac{x-1}{x^2+1}-\frac{-2}{2}\bigg|&<\varepsilon\\
+	\bigg|\frac{x-1}{x^2+1}+1\bigg|&<\varepsilon\\
+	\bigg|\frac{x-1+x^2+1}{x^2+1}\bigg|&<\varepsilon\\
+	\bigg|\frac{x^2+x}{x^2+1}\bigg|&<\varepsilon\\
+	\bigg|\frac{x(x+1)}{x^2+1}\bigg|&<\varepsilon\\
+	\bigg|\frac{x}{x^2+1}\bigg|\bigg|x+1\bigg|&<\varepsilon
+\end{align*}
+Behauptung:\\
+\begin{align*}
+	\bigg|\frac{x}{x^2+1}\bigg|<1\;\;\forall x\in\mathbb{R}
+\end{align*}
+Beweis:\\
+\begin{align*}
+	&\bigg|\frac{x}{x^2+1}\bigg|<1\\
+	&\Leftrightarrow |x|<|x^2+1|\;\;\forall x\in\mathbb{R}_{_{\;\;\Square}}
+\end{align*}
+Zur Stetigkeit:\\
+Sei $ \varepsilon>0 $ beliebig und wähle $ \delta=\varepsilon $ dann gilt für:\\
+\begin{align*}
+	|x-x_0|=|x+1|<\delta=\varepsilon
+\end{align*}
+dass
+\begin{align*}
+	|f(x)-f(x_0)|=\underbrace {\bigg|\frac{x}{x^2+1}\bigg|}_{<1}\underbrace {\bigg|x+1\bigg|}_{<\delta=\varepsilon}<\varepsilon_{\;\;_{\Square}}
+\end{align*}

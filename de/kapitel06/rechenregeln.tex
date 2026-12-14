@@ -1,0 +1,200 @@
+\section{Rechenregeln für stetige Funktionen}
+
+Seien $f$ und $g$ an einer Stelle $x_0$ stetige reelle Funktionen.
+Dann sind an dieser Stelle auch die folgenden Funktionen stetig:
+\begin{center}
+\fbox{\begin{minipage}{0.78\linewidth}
+\begin{itemize}
+    \item $f+g$, $f-g$ und $f\cdot g$,
+    \item $\dfrac{f}{g}$, sofern $g(x_0)\neq 0$,
+    \item die Verkettung $f\circ g$, sofern $g$ in $x_0$ und $f$
+          in $g(x_0)$ stetig sind und die Verkettung definiert ist.
+\end{itemize}
+\end{minipage}}
+\end{center}
+
+\noindent\textbf{Beispiel: Ist die Betragsfunktion stetig?}
+
+Wir betrachten
+\[
+|\cdot|:\mathbb R\longrightarrow[0,\infty[,
+\qquad
+|x|=\begin{cases}
+-x,&x<0,\\
+ x,&x\geq0.
+\end{cases}
+\]
+
+Für $x<0$ ist $|x|=-x$ und für $x>0$ ist $|x|=x$.
+Beide Ausdrücke sind dort als lineare Funktionen stetig.
+Damit bleibt nur die Übergangsstelle $x_0=0$ zu überprüfen.
+
+\noindent\textbf{Hinweis für Prüfungsaufgaben:}
+Es genügt nicht, nur die Übergangsstelle zu prüfen.
+Man sollte auch begründen, warum die Funktion in den übrigen
+Bereichen bereits stetig ist.
+
+Für die beiden einseitigen Grenzwerte gilt:
+\begin{align*}
+\lim_{\substack{x\to0\\x<0}}|x|
+  &=\lim_{x\to0}(-x)=0,\\
+\lim_{\substack{x\to0\\x>0}}|x|
+  &=\lim_{x\to0}x=0.
+\end{align*}
+Außerdem ist $|0|=0$. Daher folgt:
+\[
+\lim_{x\to0}|x|=|0|=0.
+\]
+Die Betragsfunktion ist somit auf ganz $\mathbb R$ stetig.
+
+\subsection{Aufgabe 1 zu Rechenregeln für stetige Funktionen}
+
+\noindent\textbf{Aufgabe:} Untersuche die folgende Funktion auf Stetigkeit:
+\[
+f:\mathbb R\longrightarrow\mathbb R,\qquad
+f(x)=\begin{cases}
+|1-x|,&x\geq0,\\
+-x^2,&x<0.
+\end{cases}
+\]
+
+\begin{center}
+\begin{tikzpicture}
+    % Gitternetz (bewusst beibehalten)
+    \draw[xstep=1cm,ystep=1cm,very thin,color=gray!30]
+        (-4,-4) grid (4,4);
+    % Achsen
+    \draw[->] (-4,0)--(4,0) node[below,xshift=-1em] {$x$};
+    \draw[->] (0,-4)--(0,4) node[left,yshift=-1em] {$f(x)$};
+    \foreach \x in {-3,-2,-1,1,2,3}
+        \draw (\x,2pt)--(\x,-2pt) node[below] {\footnotesize $\x$};
+    \foreach \y in {-3,-2,-1,1,2,3}
+        \draw (2pt,\y)--(-2pt,\y) node[left] {\footnotesize $\y$};
+    \node[below left] at (0,0) {\footnotesize $0$};
+
+    % Für x<0: f(x)=-x^2, bei (0,0) nicht definiert
+    \draw[black,thick,domain=-2:0,samples=120]
+        plot (\x,{-\x*\x});
+    \draw[black,fill=white,thick] (0,0) circle (2.5pt);
+
+    % Für 0<=x<=1: f(x)=1-x
+    \draw[black,thick] (0,1)--(1,0);
+    % Für x>=1: f(x)=x-1
+    \draw[black,thick] (1,0)--(4,3)
+         node[above left] {$f(x)$};
+    % Tatsächlicher Funktionswert f(0)=1
+    \fill[black] (0,1) circle (2.5pt);
+\end{tikzpicture}
+\end{center}
+
+\noindent\textbf{Frage: Welche Stellen müssen wir untersuchen?}
+
+Der Betrag lässt sich für $x\geq0$ schreiben als
+\[
+|1-x|=\begin{cases}
+1-x,&0\leq x<1,\\
+x-1,&x\geq1.
+\end{cases}
+\]
+In den offenen Intervallen $]-\infty,0[$, $]0,1[$ und
+$]1,\infty[$ ist $f$ durch Polynome gegeben und daher stetig.
+Es bleiben die Stellen $x_0=0$ und $x_0=1$.
+
+\noindent\textbf{1. Stelle: $x_0=1$}
+
+Zu zeigen ist, dass beide einseitigen Grenzwerte
+mit dem Funktionswert $f(1)$ übereinstimmen:
+\begin{align*}
+\lim_{\substack{x\to1\\x>1}}f(x)
+ &=\lim_{x\to1}(x-1)=0,\\
+\lim_{\substack{x\to1\\x<1}}f(x)
+ &=\lim_{x\to1}(1-x)=0,\\
+f(1)&=|1-1|=0.
+\end{align*}
+Somit gilt:
+\[
+\lim_{\substack{x\to1\\x>1}}f(x)
+=\lim_{\substack{x\to1\\x<1}}f(x)
+=f(1)=0.
+\]
+Also ist $f$ an der Stelle $x_0=1$ stetig.
+
+\noindent\textbf{2. Stelle: $x_0=0$}
+
+Wir berechnen wieder beide einseitigen Grenzwerte:
+\begin{align*}
+\lim_{\substack{x\to0\\x>0}}f(x)
+ &=\lim_{x\to0}(1-x)=1,\\
+\lim_{\substack{x\to0\\x<0}}f(x)
+ &=\lim_{x\to0}(-x^2)=0,\\
+f(0)&=|1-0|=1.
+\end{align*}
+Da die einseitigen Grenzwerte verschieden sind,
+existiert $\lim_{x\to0}f(x)$ nicht.
+Daher ist $f$ in $x_0=0$ nicht stetig.
+
+\noindent\textbf{Fazit:}
+\[
+\boxed{\text{$f$ ist auf $\mathbb R\setminus\{0\}$ stetig.}}
+\]
+
+\subsection{Aufgabe 2 zu Rechenregeln für stetige Funktionen}
+
+\noindent\textbf{Aufgabe:}
+Wähle $\alpha,\beta\in\mathbb R$ so, dass die folgende Funktion
+auf ganz $\mathbb R$ stetig ist:
+\[
+f(x)=\begin{cases}
+\mathrm e^x,&x\geq0,\\
+\alpha\cos x+\beta\sin x,&-\dfrac{\pi}{2}\leq x<0,\\[3pt]
+2+\left(x+\dfrac{\pi}{2}\right)^2,&x<-\dfrac{\pi}{2}.
+\end{cases}
+\]
+
+In den offenen Intervallen $]0,\infty[$,
+$]-\frac{\pi}{2},0[$ und $]-\infty,-\frac{\pi}{2}[$
+ist $f$ jeweils stetig, da Exponential-, trigonometrische
+und Polynomfunktionen stetig sind.
+Wir müssen daher nur die beiden Übergangsstellen
+$x_0=0$ und $x_0=-\frac{\pi}{2}$ prüfen.
+
+\noindent\textbf{1. Stelle: $x_0=0$}
+
+Für Stetigkeit müssen beide einseitigen Grenzwerte
+mit dem Funktionswert übereinstimmen:
+\begin{align*}
+\lim_{\substack{x\to0\\x>0}}f(x)
+  &=\lim_{x\to0}\mathrm e^x=1,\\
+\lim_{\substack{x\to0\\x<0}}f(x)
+  &=\lim_{x\to0}(\alpha\cos x+\beta\sin x)\\
+  &=\alpha\cdot1+\beta\cdot0=\alpha,\\
+f(0)&=\mathrm e^0=1.
+\end{align*}
+Also muss $\alpha=1$ gelten.
+
+\noindent\textbf{2. Stelle: $x_0=-\dfrac{\pi}{2}$}
+
+Auch an dieser Stelle vergleichen wir die einseitigen Grenzwerte:
+\begin{align*}
+\lim_{\substack{x\to-\pi/2\\x<-\pi/2}}f(x)
+ &=\lim_{x\to-\pi/2}
+    \left(2+\left(x+\frac{\pi}{2}\right)^2\right)=2,\\
+\lim_{\substack{x\to-\pi/2\\x>-\pi/2}}f(x)
+ &=\lim_{x\to-\pi/2}
+    (\alpha\cos x+\beta\sin x)\\
+ &=\alpha\cdot0+\beta\cdot(-1)=-\beta,\\
+f\left(-\frac{\pi}{2}\right)
+ &=\alpha\cos\left(-\frac{\pi}{2}\right)
+   +\beta\sin\left(-\frac{\pi}{2}\right)=-\beta.
+\end{align*}
+Für die Stetigkeit muss also $2=-\beta$ gelten.
+Daraus folgt $\beta=-2$.
+
+\noindent\textbf{Fazit:}
+Für $\alpha=1$ und $\beta=-2$ stimmen an beiden
+Übergangsstellen die jeweiligen einseitigen Grenzwerte
+mit den Funktionswerten überein. Somit ist die Funktion
+auf ganz $\mathbb R$ stetig:
+\[
+\boxed{\alpha=1,\qquad\beta=-2.}
+\]

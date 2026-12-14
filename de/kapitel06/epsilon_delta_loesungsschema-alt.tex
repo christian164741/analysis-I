@@ -1,0 +1,172 @@
+% Ergaenzung fuer Kapitel VI: Stetigkeit / Epsilon-Delta-Definition
+% Einbindung innerhalb des Abschnitts mit:
+% \input{kapitel06/epsilon_delta_loesungsschema}
+% Benötigt: amsmath, amssymb
+
+\subsubsection*{Ein Lösungsschema für Epsilon-Delta-Aufgaben}
+
+Beim Epsilon-Delta-Verfahren ist die entscheidende Frage oft nicht, wie
+man rechnet, sondern \emph{wie man die passende Abschätzung findet}.
+Bei vielen Aufgaben hilft das folgende Schema.
+
+\begin{enumerate}
+  \item \textbf{Funktionswert berechnen:} Bestimme $f(x_0)$.
+  \item \textbf{Differenz bilden:} Untersuche $|f(x)-f(x_0)|$.
+  \item \textbf{Geeignet umformen:} Versuche, den Faktor $|x-x_0|$
+        sichtbar zu machen. Bei einer Differenz von Quadraten ist die
+        dritte binomische Formel besonders hilfreich:
+        \[
+          a^2-b^2=(a-b)(a+b).
+        \]
+  \item \textbf{Rest abschätzen:} Suche möglichst eine Konstante $M>0$,
+        sodass in einer Umgebung von $x_0$ gilt:
+        \[
+          |f(x)-f(x_0)|\leq M|x-x_0|.
+        \]
+  \item \textbf{$\delta$ wählen und überprüfen:} Gilt diese Abschätzung
+        in der benötigten Umgebung, so wähle $\delta>0$ so klein,
+        dass $M\delta\leq\varepsilon$ ist.
+\end{enumerate}
+
+\noindent\textbf{Beispiel: $f(x)=x^2$ an der Stelle $x_0=2$}
+
+Zu zeigen ist: Zu jedem $\varepsilon>0$ gibt es ein $\delta>0$, sodass
+\[
+  |x-2|<\delta\quad\Longrightarrow\quad|x^2-4|<\varepsilon.
+\]
+
+Mit der dritten binomischen Formel erhält man:
+\[
+  |x^2-4|=|(x-2)(x+2)|=|x-2|\,|x+2|.
+\]
+
+Der gesuchte Faktor $|x-2|$ ist nun sichtbar. Es bleibt, $|x+2|$
+abzuschätzen. Wir wählen zunächst $\delta\leq1$. Dann folgt aus
+$|x-2|<\delta\leq1$:
+\[
+  1<x<3\quad\Longrightarrow\quad 3<x+2<5.
+\]
+Also gilt $|x+2|<5$ und damit
+\[
+  |x^2-4|<5|x-2|.
+\]
+
+Wir wählen deshalb
+\[
+  \boxed{\delta=\min\!\left\{1,\frac{\varepsilon}{5}\right\}.}
+\]
+Für jedes $x$ mit $|x-2|<\delta$ ergibt sich:
+\[
+  |f(x)-f(2)|=|x^2-4|<5|x-2|<5\delta\leq\varepsilon.
+\]
+Damit ist die Stetigkeit von $f$ an der Stelle $x_0=2$ bewiesen.
+
+\medskip
+\noindent\textbf{Einfacheres Beispiel: $f(x)=x^2$ an der Stelle $x_0=0$}
+
+Hier ist keine weitere Abschätzung nötig:
+\[
+  |f(x)-f(0)|=|x|^2.
+\]
+Die Wahl $\delta=\sqrt{\varepsilon}$ genügt, denn aus $|x|<\delta$
+folgt unmittelbar
+\[
+  |f(x)-f(0)|=|x|^2<\delta^2=\varepsilon.
+\]
+
+\medskip
+\noindent\textbf{Merke:} Bei Ausdrücken der Form $x^2-x_0^2$
+zuerst die dritte binomische Formel versuchen. Ist der verbleibende
+Faktor nicht auf ganz $\mathbb R$ beschränkt, genügt oft eine kleine
+Umgebung von $x_0$, beispielsweise $|x-x_0|<1$.
+Das Schema hilft bei vielen typischen Aufgaben; nicht jede stetige
+Funktion lässt sich allerdings auf diese Weise abschätzen.
+
+\subsubsection*{Aufgabe: Stetigkeit an einer beliebigen Stelle}
+
+\textbf{Aufgabe:} Zeige mithilfe der Epsilon-Delta-Definition, dass
+\[
+  f:\mathbb R\to\mathbb R,\qquad f(x)=x^2
+\]
+an jeder Stelle $x_0\in\mathbb R$ stetig ist.
+Verwende dabei die dritte binomische Formel und die Dreiecksungleichung.
+
+\medskip
+\noindent\textbf{Lösung:}
+
+Seien $x_0\in\mathbb R$ beliebig und $\varepsilon>0$ vorgegeben.
+Wir suchen ein $\delta>0$, sodass aus $|x-x_0|<\delta$ folgt:
+\[
+  |f(x)-f(x_0)|<\varepsilon.
+\]
+
+\textbf{1. Umformen mit der dritten binomischen Formel}
+\[
+\begin{aligned}
+  |f(x)-f(x_0)|
+    &=|x^2-x_0^2|\\
+    &=|(x-x_0)(x+x_0)|\\
+    &=|x-x_0|\,|x+x_0|.
+\end{aligned}
+\]
+Der erste Faktor ist bereits der gesuchte Abstand $|x-x_0|$.
+Wir müssen also $|x+x_0|$ abschätzen.
+
+\textbf{2. Abschätzen mit der Dreiecksungleichung}
+
+Zunächst schreiben wir $x+x_0$ so um, dass $x-x_0$ vorkommt:
+\[
+  x+x_0=x-x_0+2x_0=(x-x_0)+2x_0.
+\]
+Nach der Dreiecksungleichung $|a+b|\leq|a|+|b|$ gilt:
+\[
+\begin{aligned}
+  |x+x_0|
+    &=|(x-x_0)+2x_0|\\
+    &\leq|x-x_0|+|2x_0|\\
+    &=|x-x_0|+2|x_0|.
+\end{aligned}
+\]
+Wir beschränken den Abstand zunächst durch $|x-x_0|<1$.
+Dann folgt:
+\[
+  |x+x_0|<1+2|x_0|.
+\]
+Dabei ist $1+2|x_0|$ eine feste positive Zahl, die nicht von $x$ abhängt.
+
+\textbf{3. Beide Abschätzungen zusammensetzen}
+\[
+\begin{aligned}
+  |f(x)-f(x_0)|
+    &=|x-x_0|\,|x+x_0|\\
+    &<(1+2|x_0|)\,|x-x_0|.
+\end{aligned}
+\]
+
+\textbf{4. $\delta$ wählen und Beweis abschließen}
+
+Wir wählen
+\[
+  \boxed{\delta=\min\!\left\{1,\frac{\varepsilon}{1+2|x_0|}\right\}.}
+\]
+Dann ist $\delta>0$. Für jedes $x$ mit $|x-x_0|<\delta$
+gilt wegen $\delta\leq1$ die zuvor hergeleitete Abschätzung:
+\[
+\begin{aligned}
+  |f(x)-f(x_0)|
+    &<(1+2|x_0|)\,|x-x_0|\\
+    &<(1+2|x_0|)\,\delta\\
+    &\leq(1+2|x_0|)\,\frac{\varepsilon}{1+2|x_0|}\\
+    &=\varepsilon.
+\end{aligned}
+\]
+Da $x_0\in\mathbb R$ beliebig war, ist die Funktion
+$f(x)=x^2$ auf ganz $\mathbb R$ stetig.
+
+\medskip
+\noindent\textbf{Merke:} Die Umformung
+\[
+  x+x_0=(x-x_0)+2x_0
+\]
+ist kein Zufall: Sie macht den Abstand $|x-x_0|$ sichtbar,
+den wir mit $\delta$ klein halten können.

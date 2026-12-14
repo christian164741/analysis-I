@@ -1,0 +1,354 @@
+% Kapitel 6: Stetigkeit
+% Einbindung: \input{kapitel06/stetigkeit}
+% Benötigt: amsmath, amssymb, tikz, xcolor
+% Die TikZ-Gitternetze und alle fünf Beispiele aus der Vorlage bleiben erhalten.
+
+\section{Stetigkeit (Definition)}
+
+Im vorherigen Kapitel haben wir den Grenzwert einer Funktion untersucht.
+Nun fragen wir, ob sich die Funktionswerte in der Nähe eines Punktes
+auch dem \emph{tatsächlichen Funktionswert} an diesem Punkt nähern.
+
+Sei $f:D_f\to\mathbb R$ eine Funktion und $x_0\in D_f$ ein
+Häufungspunkt von $D_f$. Die Funktion $f$ heißt in $x_0$ \textbf{stetig},
+wenn
+\[
+\boxed{\lim_{x\to x_0} f(x)=f(x_0).}
+\]
+Das bedeutet: Wenn $x$ gegen $x_0$ läuft, nähern sich die Funktionswerte
+$f(x)$ dem Wert $f(x_0)$ an.
+
+Sind im Definitionsbereich Punkte sowohl links als auch rechts von
+$x_0$ beliebig nahe an $x_0$ vorhanden, so ist dies gleichbedeutend mit
+\[
+\boxed{
+\lim_{\substack{x\to x_0\\x<x_0}} f(x)
+=f(x_0)
+=\lim_{\substack{x\to x_0\\x>x_0}} f(x).}
+\]
+An einem Randpunkt des Definitionsbereichs genügt dagegen der
+jeweils vorhandene einseitige Grenzwert.
+
+\begin{center}
+\begin{tikzpicture}
+  % Gitternetz
+  \draw[xstep=1cm,ystep=1cm,very thin,color=lightgray] (-4,-2) grid (4,8);
+  \draw[->] (-4,0)--(4.2,0) node[below] {$x$};
+  \draw[->] (0,-2)--(0,8.2) node[left] {$f(x)$};
+  \foreach \x in {-3,-2,-1,1,2,3}
+    \draw (\x,2pt)--(\x,-2pt) node[below] {\footnotesize $\x$};
+  \foreach \y in {-1,1,...,7}
+    \draw (2pt,\y)--(-2pt,\y) node[left] {\footnotesize $\y$};
+  \node[below left] at (0,0) {$0$};
+  \draw[thick] (-1,-2)--(4,8) node[above left] {$f(x)=2x$};
+  \draw[blue,dashed,thick] (2,0)--(2,4)--(0,4);
+  \fill[blue] (2,4) circle (2pt);
+  \node[blue,below] at (2,0) {$x_0$};
+  \node[blue,left] at (0,4) {$f(x_0)$};
+  \draw[blue,->,thick] (.6,.35)--(1.65,.35);
+  \node[blue,below] at (1.0,.3) {\footnotesize von links};
+  \draw[red,->,thick] (3.4,.35)--(2.35,.35);
+  \node[red,below] at (3.0,.3) {\footnotesize von rechts};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Beispiel:} Sei $f:\mathbb R\to[0,\infty[$ mit $f(x)=x^2$.
+
+\textbf{Stetigkeit an der Stelle $x_0=0$:}
+\begin{align*}
+\lim_{\substack{x\to0\\x<0}}x^2
+&=0,\\
+\lim_{\substack{x\to0\\x>0}}x^2
+&=0,\\
+f(0)&=0^2=0.
+\end{align*}
+Da beide einseitigen Grenzwerte und der Funktionswert übereinstimmen,
+ist $f$ in $x_0=0$ stetig.
+
+\textbf{Stetigkeit an einer beliebigen Stelle $x_0\in\mathbb R$:}
+\begin{align*}
+\lim_{x\to x_0}f(x)
+&=\lim_{x\to x_0}x^2\\
+&=\left(\lim_{x\to x_0}x\right)^2\\
+&=x_0^2\\
+&=f(x_0).
+\end{align*}
+Also ist $f(x)=x^2$ an jeder Stelle $x_0\in\mathbb R$ stetig.
+Eine Funktion heißt \textbf{stetig auf ihrem Definitionsbereich},
+wenn sie an jeder Stelle dieses Bereichs stetig ist.
+
+\subsection{Unstetigkeit -- Teil I}
+
+Eine Funktion heißt in $x_0\in D_f$ \textbf{unstetig}, wenn sie dort
+nicht stetig ist. Bereits eine einzige Unstetigkeitsstelle genügt,
+damit die Funktion nicht auf ihrem gesamten Definitionsbereich stetig ist.
+
+\textbf{Typ 1: Hebbare Unstetigkeit (Lücke)}
+
+Existiert der endliche Grenzwert
+\[
+\lim_{x\to x_0}f(x)=L,
+\]
+aber $f(x_0)\neq L$, dann ist die Funktion in $x_0$ unstetig.
+Wir können die Unstetigkeit beheben, indem wir den Funktionswert auf
+$f(x_0)=L$ ändern.
+
+\textbf{Beispiel:}
+\[
+f:\mathbb R\to\mathbb R,\qquad
+f(x)=\begin{cases}
+x^2,&x\neq0,\\
+1,&x=0.
+\end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}
+  % Gitternetz
+  \draw[xstep=1cm,ystep=1cm,very thin,color=lightgray] (-4,-2) grid (4,4);
+  \draw[->] (-4,0)--(4.2,0) node[below] {$x$};
+  \draw[->] (0,-2)--(0,4.2) node[left] {$f(x)$};
+  \foreach \x in {-3,-2,-1,1,2,3}
+    \draw (\x,2pt)--(\x,-2pt) node[below] {\footnotesize $\x$};
+  \foreach \y in {-1,1,2,3}
+    \draw (2pt,\y)--(-2pt,\y) node[left] {\footnotesize $\y$};
+  \node[below left] at (0,0) {$0$};
+  \draw[thick,blue,domain=-2:-0.07,samples=100] plot(\x,{\x*\x});
+  \draw[thick,blue,domain=0.07:2,samples=100] plot(\x,{\x*\x});
+  \draw[thick,blue,fill=white] (0,0) circle (2.5pt);
+  \fill[blue] (0,1) circle (2.5pt);
+  \node[blue,right] at (.1,1.15) {$f(0)=1$};
+  \node[blue,below right] at (.13,-.1) {Lücke};
+\end{tikzpicture}
+\end{center}
+
+Die beidseitige Annäherung liefert
+\begin{align*}
+\lim_{\substack{x\to0\\x<0}}f(x)&=0,\\
+\lim_{\substack{x\to0\\x>0}}f(x)&=0,
+\end{align*}
+aber der tatsächliche Funktionswert ist $f(0)=1$.
+Damit gilt
+\[
+\boxed{\lim_{x\to0}f(x)=0\neq1=f(0).}
+\]
+Die Funktion ist in $x_0=0$ nicht stetig, aber die
+Unstetigkeit ist \textbf{hebbar}.
+
+Wir ändern nur einen einzigen Funktionswert:
+\[
+\widetilde f(x)=\begin{cases}
+x^2,&x\neq0,\\
+0,&x=0.
+\end{cases}
+\]
+Dann gilt $\widetilde f(x)=x^2$ für alle $x\in\mathbb R$.
+Die abgeänderte Funktion $\widetilde f$ ist stetig.
+
+\textbf{Eine verwandte Situation: Der Punkt fehlt im Definitionsbereich.}
+
+Sei $g:\mathbb R\setminus\{0\}\to\mathbb R$ mit $g(x)=x^2$.
+Dann ist $g$ an jedem Punkt ihres Definitionsbereichs stetig.
+In $x=0$ ist $g$ nicht definiert; deshalb können wir dort
+nicht von Stetigkeit oder Unstetigkeit der ursprünglichen Funktion sprechen.
+Es gilt aber
+\[
+\lim_{x\to0}g(x)=0.
+\]
+
+\begin{center}
+\begin{tikzpicture}
+  % Gitternetz
+  \draw[xstep=1cm,ystep=1cm,very thin,color=lightgray] (-4,-2) grid (4,4);
+  \draw[->] (-4,0)--(4.2,0) node[below] {$x$};
+  \draw[->] (0,-2)--(0,4.2) node[left] {$g(x)$};
+  \foreach \x in {-3,-2,-1,1,2,3}
+    \draw (\x,2pt)--(\x,-2pt) node[below] {\footnotesize $\x$};
+  \foreach \y in {-1,1,2,3}
+    \draw (2pt,\y)--(-2pt,\y) node[left] {\footnotesize $\y$};
+  \node[below left] at (0,0) {$0$};
+  \draw[thick,blue,domain=-2:-0.07,samples=100] plot(\x,{\x*\x});
+  \draw[thick,blue,domain=0.07:2,samples=100] plot(\x,{\x*\x});
+  \draw[thick,blue,fill=white] (0,0) circle (2.5pt);
+  \node[blue,below right] at (.13,-.12) {Lücke};
+\end{tikzpicture}
+\end{center}
+
+Durch die zusätzliche Festlegung $\widetilde g(0)=0$ erhalten
+wir eine \textbf{stetige Fortsetzung} auf ganz $\mathbb R$:
+\[
+\widetilde g(x)=\begin{cases}
+x^2,&x\neq0,\\
+0,&x=0.
+\end{cases}
+\]
+
+\textbf{Typ 2: Sprungstelle}
+
+Eine Sprungstelle liegt vor, wenn die beiden endlichen einseitigen
+Grenzwerte existieren, aber voneinander verschieden sind:
+\[
+\boxed{
+\lim_{\substack{x\to x_0\\x<x_0}}f(x)
+\neq
+\lim_{\substack{x\to x_0\\x>x_0}}f(x).}
+\]
+
+\textbf{Beispiel:}
+\[
+f:\mathbb R\to\mathbb R,\qquad
+f(x)=\begin{cases}
+1,&x\geq0,\\
+-1,&x<0.
+\end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}
+  % Gitternetz
+  \draw[xstep=1cm,ystep=1cm,very thin,color=lightgray] (-4,-2) grid (4,4);
+  \draw[->] (-4,0)--(4.2,0) node[below] {$x$};
+  \draw[->] (0,-2)--(0,4.2) node[left] {$f(x)$};
+  \foreach \x in {-3,-2,-1,1,2,3}
+    \draw (\x,2pt)--(\x,-2pt) node[below] {\footnotesize $\x$};
+  \foreach \y in {-1,1,2,3}
+    \draw (2pt,\y)--(-2pt,\y) node[left] {\footnotesize $\y$};
+  \node[below left] at (0,0) {$0$};
+  \draw[thick,blue] (-4,-1)--(0,-1);
+  \draw[thick,blue] (0,1)--(4,1);
+  \draw[thick,blue,fill=white] (0,-1) circle (2.5pt);
+  \fill[blue] (0,1) circle (2.5pt);
+  \node[blue,right] at (.2,1.3) {Sprungstelle};
+\end{tikzpicture}
+\end{center}
+
+Für $x_0=0$ erhalten wir
+\begin{align*}
+\lim_{\substack{x\to0\\x<0}}f(x)&=-1,\\
+\lim_{\substack{x\to0\\x>0}}f(x)&=1.
+\end{align*}
+Die Grenzwerte stimmen nicht überein. Daher existiert
+$\lim_{x\to0}f(x)$ nicht; der Sprung kann nicht dadurch
+behoben werden, dass man lediglich den Funktionswert $f(0)$ ändert.
+
+\subsection{Unstetigkeit -- Teil II}
+
+\textbf{Typ 3: Polartiges Verhalten (unendlicher einseitiger Grenzwert)}
+
+An einer polartigen Unstetigkeitsstelle wächst der Betrag der
+Funktionswerte bei der Annäherung von mindestens einer Seite
+unbeschränkt an. Man schreibt beispielsweise
+\[
+\lim_{\substack{x\to x_0\\x>x_0}}f(x)=+\infty.
+\]
+Dies ist kein endlicher reeller Grenzwert.
+
+\textbf{Beispiel:}
+\[
+f:\mathbb R\to\mathbb R,\qquad
+f(x)=\begin{cases}
+\dfrac1x,&x>0,\\[3pt]
+0,&x\leq0.
+\end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}
+  % Gitternetz
+  \draw[xstep=1cm,ystep=1cm,very thin,color=lightgray] (-4,-2) grid (4,4);
+  \draw[->] (-4,0)--(4.2,0) node[below] {$x$};
+  \draw[->] (0,-2)--(0,4.2) node[left] {$f(x)$};
+  \foreach \x in {-3,-2,-1,1,2,3}
+    \draw (\x,2pt)--(\x,-2pt) node[below] {\footnotesize $\x$};
+  \foreach \y in {-1,1,2,3}
+    \draw (2pt,\y)--(-2pt,\y) node[left] {\footnotesize $\y$};
+  \node[below left] at (0,0) {$0$};
+  \draw[thick,blue] (-4,0)--(0,0);
+  \fill[blue] (0,0) circle (2.5pt);
+  \draw[thick,blue,domain=.255:4,samples=200]
+    plot(\x,{1/\x});
+  \node[blue,above right] at (.65,2.2) {$f(x)=1/x$};
+\end{tikzpicture}
+\end{center}
+
+Die einseitigen Grenzwerte sind
+\begin{align*}
+\lim_{\substack{x\to0\\x<0}}f(x)&=0,\\
+\lim_{\substack{x\to0\\x>0}}f(x)&=+\infty.
+\end{align*}
+Somit ist $f$ in $x_0=0$ unstetig. Es handelt sich nicht
+um eine gewöhnliche Sprungstelle mit zwei endlichen Grenzwerten.
+Auch durch eine andere Wahl von $f(0)$ wird die Funktion
+nicht stetig.
+
+\textbf{Typ 4: Oszillierende Unstetigkeit}
+
+Eine Funktion kann bei der Annäherung an einen Punkt
+immer stärker schwanken, ohne sich auf einen Grenzwert
+festzulegen. Ein typisches Beispiel ist
+\[
+f:\mathbb R\to\mathbb R,\qquad
+f(x)=\begin{cases}
+\sin\left(\dfrac1x\right),&x\neq0,\\[3pt]
+0,&x=0.
+\end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}
+  % Gitternetz
+  \draw[xstep=1cm,ystep=1cm,very thin,color=lightgray] (-4,-2) grid (4,2);
+  \draw[->] (-4,0)--(4.2,0) node[below] {$x$};
+  \draw[->] (0,-2)--(0,2.2) node[left] {$f(x)$};
+  \foreach \x in {-3,-2,-1,1,2,3}
+    \draw (\x,2pt)--(\x,-2pt) node[below] {\footnotesize $\x$};
+  \foreach \y in {-1,1}
+    \draw (2pt,\y)--(-2pt,\y) node[left] {\footnotesize $\y$};
+  \node[below left] at (0,0) {$0$};
+  % Gezielte Punktdichte nahe 0 für die schnellen Schwingungen
+  \draw[thick,blue,domain=-4:-.03,samples=1600,smooth=false]
+     plot(\x,{sin(1/\x r)});
+  \draw[thick,blue,domain=.03:4,samples=1600,smooth=false]
+     plot(\x,{sin(1/\x r)});
+  \fill[blue] (0,0) circle (2pt);
+  \node[blue,above right] at (1,1.1) {$f(x)=\sin(1/x)$};
+\end{tikzpicture}
+\end{center}
+
+Für $x\neq0$ gilt stets
+\[
+-1\leq\sin\left(\frac1x\right)\leq1.
+\]
+Die Funktion ist also beschränkt, dennoch existiert für
+$x\to0$ kein Grenzwert. Dies zeigen zwei Nullfolgen:
+\[
+x_n=\frac{1}{\frac{\pi}{2}+2\pi n},
+\qquad
+y_n=\frac{1}{\frac{3\pi}{2}+2\pi n},
+\qquad n\in\mathbb N_0.
+\]
+Beide Folgen sind positiv und konvergieren gegen null. Aber
+\begin{align*}
+f(x_n)
+&=\sin\left(\frac{\pi}{2}+2\pi n\right)=1,\\
+f(y_n)
+&=\sin\left(\frac{3\pi}{2}+2\pi n\right)=-1.
+\end{align*}
+Die Funktionswerte nähern sich also zwei verschiedenen Zahlen.
+Nach dem Folgenkriterium kann $\lim_{x\to0}f(x)$ nicht existieren.
+Insbesondere ist $f$ in $x_0=0$ nicht stetig.
+
+\medskip
+\textbf{Zusammenfassung}
+
+\begin{itemize}
+\item Eine hebbare Unstetigkeit lässt sich durch die Änderung
+  eines Funktionswertes beseitigen; fehlt die Stelle im
+  Definitionsbereich, ist eine stetige Fortsetzung möglich.
+\item Sprungstellen mit verschiedenen endlichen einseitigen
+  Grenzwerten sind nicht durch die Änderung eines einzigen
+  Funktionswertes behebbar.
+\item Polartiges Verhalten und Oszillation verhindern ebenfalls
+  einen endlichen Grenzwert und damit die Stetigkeit an der Stelle.
+\item Polynome sind auf ganz $\mathbb R$ stetig.
+  Rationale Funktionen sind an allen Stellen stetig,
+  an denen ihr Nenner nicht null ist.
+\item Bei zusammengesetzten oder stückweise definierten Funktionen
+  müssen besonders die Übergangsstellen geprüft werden.
+\end{itemize}

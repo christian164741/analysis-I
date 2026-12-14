@@ -1,0 +1,83 @@
+% Ergaenzung fuer Kapitel VI: Stetigkeit / Epsilon-Delta-Definition
+% Einbindung innerhalb des Abschnitts mit:
+% \input{kapitel06/epsilon_delta_loesungsschema}
+% Benötigt: amsmath, amssymb
+
+\subsection{Ein Lösungsschema für Epsilon-Delta-Aufgaben}
+
+Beim Epsilon-Delta-Verfahren ist die entscheidende Frage oft nicht, wie
+man rechnet, sondern \emph{wie man die passende Abschätzung findet}.
+Bei vielen Aufgaben hilft das folgende Schema.
+
+\begin{enumerate}
+	\item \textbf{Funktionswert berechnen:} Bestimme $f(x_0)$.
+	\item \textbf{Differenz bilden:} Untersuche $|f(x)-f(x_0)|$.
+	\item \textbf{Geeignet umformen:} Versuche, den Faktor $|x-x_0|$
+	sichtbar zu machen. Bei einer Differenz von Quadraten ist die
+	dritte binomische Formel besonders hilfreich:
+	\[
+	a^2-b^2=(a-b)(a+b).
+	\]
+	\item \textbf{Rest abschätzen:} Suche möglichst eine Konstante $M>0$,
+	sodass in einer Umgebung von $x_0$ gilt:
+	\[
+	|f(x)-f(x_0)|\leq M|x-x_0|.
+	\]
+	\item \textbf{$\delta$ wählen und überprüfen:} Gilt diese Abschätzung
+	in der benötigten Umgebung, so wähle $\delta>0$ so klein,
+	dass $M\delta\leq\varepsilon$ ist.
+\end{enumerate}
+
+\noindent\textbf{Beispiel: $f(x)=x^2$ an der Stelle $x_0=2$}
+
+Zu zeigen ist: Zu jedem $\varepsilon>0$ gibt es ein $\delta>0$, sodass
+\[
+|x-2|<\delta\quad\Longrightarrow\quad|x^2-4|<\varepsilon.
+\]
+
+Mit der dritten binomischen Formel erhält man:
+\[
+|x^2-4|=|(x-2)(x+2)|=|x-2|\,|x+2|.
+\]
+
+Der gesuchte Faktor $|x-2|$ ist nun sichtbar. Es bleibt, $|x+2|$
+abzuschätzen. Wir wählen zunächst $\delta\leq1$. Dann folgt aus
+$|x-2|<\delta\leq1$:
+\[
+1<x<3\quad\Longrightarrow\quad 3<x+2<5.
+\]
+Also gilt $|x+2|<5$ und damit
+\[
+|x^2-4|<5|x-2|.
+\]
+
+Wir wählen deshalb
+\[
+\boxed{\delta=\min\!\left\{1,\frac{\varepsilon}{5}\right\}.}
+\]
+Für jedes $x$ mit $|x-2|<\delta$ ergibt sich:
+\[
+|f(x)-f(2)|=|x^2-4|<5|x-2|<5\delta\leq\varepsilon.
+\]
+Damit ist die Stetigkeit von $f$ an der Stelle $x_0=2$ bewiesen.
+
+\medskip
+\noindent\textbf{Einfacheres Beispiel: $f(x)=x^2$ an der Stelle $x_0=0$}
+
+Hier ist keine weitere Abschätzung nötig:
+\[
+|f(x)-f(0)|=|x|^2.
+\]
+Die Wahl $\delta=\sqrt{\varepsilon}$ genügt, denn aus $|x|<\delta$
+folgt unmittelbar
+\[
+|f(x)-f(0)|=|x|^2<\delta^2=\varepsilon.
+\]
+
+\medskip
+\noindent\textbf{Merke:} Bei Ausdrücken der Form $x^2-x_0^2$
+zuerst die dritte binomische Formel versuchen. Ist der verbleibende
+Faktor nicht auf ganz $\mathbb R$ beschränkt, genügt oft eine kleine
+Umgebung von $x_0$, beispielsweise $|x-x_0|<1$.
+Das Schema hilft bei vielen typischen Aufgaben; nicht jede stetige
+Funktion lässt sich allerdings auf diese Weise abschätzen.

@@ -1,0 +1,96 @@
+% Ergaenzung fuer Kapitel VI: Stetigkeit / Epsilon-Delta-Definition
+% Einbindung innerhalb des Abschnitts mit:
+% \input{kapitel06/epsilon_delta_loesungsschema}
+% Benötigt: amsmath, amssymb
+
+
+
+
+\subsection{Aufgabe: Stetigkeit an einer beliebigen Stelle}
+
+\textbf{Aufgabe:} Zeige mithilfe der Epsilon-Delta-Definition, dass
+\[
+f:\mathbb R\to\mathbb R,\qquad f(x)=x^2
+\]
+an jeder Stelle $x_0\in\mathbb R$ stetig ist.
+Verwende dabei die dritte binomische Formel und die Dreiecksungleichung.
+
+\medskip
+\noindent\textbf{Lösung:}
+
+Seien $x_0\in\mathbb R$ beliebig und $\varepsilon>0$ vorgegeben.
+Wir suchen ein $\delta>0$, sodass aus $|x-x_0|<\delta$ folgt:
+\[
+|f(x)-f(x_0)|<\varepsilon.
+\]
+
+\textbf{1. Umformen mit der dritten binomischen Formel}
+\[
+\begin{aligned}
+	|f(x)-f(x_0)|
+	&=|x^2-x_0^2|\\
+	&=|(x-x_0)(x+x_0)|\\
+	&=|x-x_0|\,|x+x_0|.
+\end{aligned}
+\]
+Der erste Faktor ist bereits der gesuchte Abstand $|x-x_0|$.
+Wir müssen also $|x+x_0|$ abschätzen.
+
+\textbf{2. Abschätzen mit der Dreiecksungleichung}
+
+Zunächst schreiben wir $x+x_0$ so um, dass $x-x_0$ vorkommt:
+\[
+x+x_0=x-x_0+2x_0=(x-x_0)+2x_0.
+\]
+Nach der Dreiecksungleichung $|a+b|\leq|a|+|b|$ gilt:
+\[
+\begin{aligned}
+	|x+x_0|
+	&=|(x-x_0)+2x_0|\\
+	&\leq|x-x_0|+|2x_0|\\
+	&=|x-x_0|+2|x_0|.
+\end{aligned}
+\]
+Wir beschränken den Abstand zunächst durch $|x-x_0|<1$.
+Dann folgt:
+\[
+|x+x_0|<1+2|x_0|.
+\]
+Dabei ist $1+2|x_0|$ eine feste positive Zahl, die nicht von $x$ abhängt.
+
+\textbf{3. Beide Abschätzungen zusammensetzen}
+\[
+\begin{aligned}
+	|f(x)-f(x_0)|
+	&=|x-x_0|\,|x+x_0|\\
+	&<(1+2|x_0|)\,|x-x_0|.
+\end{aligned}
+\]
+
+\textbf{4. $\delta$ wählen und Beweis abschließen}
+
+Wir wählen
+\[
+\boxed{\delta=\min\!\left\{1,\frac{\varepsilon}{1+2|x_0|}\right\}.}
+\]
+Dann ist $\delta>0$. Für jedes $x$ mit $|x-x_0|<\delta$
+gilt wegen $\delta\leq1$ die zuvor hergeleitete Abschätzung:
+\[
+\begin{aligned}
+	|f(x)-f(x_0)|
+	&<(1+2|x_0|)\,|x-x_0|\\
+	&<(1+2|x_0|)\,\delta\\
+	&\leq(1+2|x_0|)\,\frac{\varepsilon}{1+2|x_0|}\\
+	&=\varepsilon.
+\end{aligned}
+\]
+Da $x_0\in\mathbb R$ beliebig war, ist die Funktion
+$f(x)=x^2$ auf ganz $\mathbb R$ stetig.
+
+\medskip
+\noindent\textbf{Merke:} Die Umformung
+\[
+x+x_0=(x-x_0)+2x_0
+\]
+ist kein Zufall: Sie macht den Abstand $|x-x_0|$ sichtbar,
+den wir mit $\delta$ klein halten können.

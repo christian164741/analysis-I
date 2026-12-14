@@ -1,0 +1,244 @@
+\section{Epsilon-Delta-Definition}
+
+\textbf{Definition (Epsilon-Delta-Kriterium):}
+
+Eine Funktion $f:D\to\mathbb{R}$ mit $D\subseteq\mathbb{R}$ heißt
+\emph{stetig an der Stelle} $x_0\in D$, wenn es zu jedem
+$\varepsilon>0$ ein $\delta>0$ gibt, sodass für alle $x\in D$ gilt:
+\[
+|x-x_0|<\delta\quad\Longrightarrow\quad
+|f(x)-f(x_0)|<\varepsilon.
+\]
+
+In mathematischer Kurzschreibweise:
+\[
+\boxed{\forall\varepsilon>0\;\exists\delta>0\;\forall x\in D:\
+\bigl(|x-x_0|<\delta\Rightarrow
+|f(x)-f(x_0)|<\varepsilon\bigr).}
+\]
+
+Anschaulich bedeutet dies: Wenn wir die Funktionswerte in einem
+beliebig schmalen Bereich von $f(x_0)-\varepsilon$ bis
+$f(x_0)+\varepsilon$ halten wollen, können wir dafür einen
+passenden Bereich von $x_0-\delta$ bis $x_0+\delta$ finden.
+Dabei darf $\delta$ von $\varepsilon$ abhängen, aber nicht vom
+jeweils gewählten $x$.
+
+\textbf{1. Beispiel: stetige Funktion.}
+
+Wir betrachten die stetige Funktion
+$f(x)=\tfrac14(x+\tfrac32)^2-1$ an der Stelle $x_0=2$.
+Die folgende Skizze zeigt eine passende Umgebung.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.90]
+  % Gitternetz des ursprünglichen Skripts
+  \draw[step=1cm,very thin,color=lightgray] (-3,-2) grid (5,5);
+  % Epsilon-Streifen und Delta-Intervall
+  \fill[red!10] (-3,0.5625) rectangle (5,3.5625);
+  \fill[red!18] (1.4,-0.13) rectangle (2.6,0.13);
+  \draw[red!75!black,dashed] (-3,0.5625)--(5,0.5625);
+  \draw[red!75!black,dashed] (-3,3.5625)--(5,3.5625);
+  \draw[red!75!black,thick] (1.4,0)--(2.6,0);
+  \draw[->] (-3,0)--(5.15,0) node[below] {$x$};
+  \draw[->] (0,-2)--(0,5.15) node[left] {$f(x)$};
+  \foreach \x in {-2,-1,1,2,3,4}
+    \draw (\x,0.06)--(\x,-0.06) node[below] {\footnotesize $\x$};
+  \foreach \y in {-1,1,2,3,4}
+    \draw (0.06,\y)--(-0.06,\y) node[left] {\footnotesize $\y$};
+  \draw[blue,thick,domain=-3:3.6,samples=150]
+    plot (\x,{0.25*(\x+1.5)^2-1});
+  \draw[blue,dashed] (2,0)--(2,2.0625)--(0,2.0625);
+  \draw[black,dashed] (2.5,0)--(2.5,3)--(0,3);
+  \fill[blue] (2,2.0625) circle (2pt);
+  \fill[black] (2.5,3) circle (2pt);
+  \node[blue,above left] at (0,2.0625) {\footnotesize $f(x_0)$};
+  \node[black,above left] at (0,3) {\footnotesize $f(x')$};
+  \node[red!70!black,left] at (-3,3.5625) {\footnotesize $f(x_0)+\varepsilon$};
+  \node[red!70!black,left] at (-3,0.5625) {\footnotesize $f(x_0)-\varepsilon$};
+  \node[red!70!black,below] at (1.4,-0.5) {\footnotesize $x_0-\delta$};
+  \node[red!70!black,below] at (2.6,-0.5) {\footnotesize $x_0+\delta$};
+  \node[above right] at (2.5,0) {\footnotesize $x'$};
+\end{tikzpicture}
+\end{center}
+
+In der Zeichnung wurden beispielhaft $\varepsilon=1{,}5$,
+$\delta=0{,}6$ und $x'=2{,}5$ gewählt.
+Bei dieser Funktion liegt für alle
+$|x-2|<0{,}6$ der Wert $f(x)$ innerhalb des markierten
+$\varepsilon$-Streifens. Eine Zeichnung veranschaulicht die
+Bedingung; für den mathematischen Nachweis muss sie für jedes
+$\varepsilon>0$ erfüllt sein.
+
+\textbf{2. Beispiel: unstetige Funktion.}
+
+Wir betrachten eine Funktion mit einem Sprung bei $x_0=2$:
+\[
+g(x)=
+\begin{cases}
+\tfrac14(x+\tfrac32)^2-1, & x\leq 2,\\
+\tfrac{3}{20}(x+\tfrac32)^2+\tfrac{12}{5}, & x>2.
+\end{cases}
+\]
+Der Funktionswert ist $g(2)=\tfrac{33}{16}=2{,}0625$.
+Von rechts nähert sich die Funktion dagegen dem Wert
+$\tfrac{339}{80}=4{,}2375$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.90]
+  % Gitternetz beibehalten
+  \draw[step=1cm,very thin,color=lightgray] (-3,-2) grid (5,6);
+  \fill[red!10] (-3,0.5625) rectangle (5,3.5625);
+  \fill[red!18] (1.4,-0.13) rectangle (2.6,0.13);
+  \draw[red!75!black,dashed] (-3,0.5625)--(5,0.5625);
+  \draw[red!75!black,dashed] (-3,3.5625)--(5,3.5625);
+  \draw[red!75!black,thick] (1.4,0)--(2.6,0);
+  \draw[->] (-3,0)--(5.15,0) node[below] {$x$};
+  \draw[->] (0,-2)--(0,6.15) node[left] {$g(x)$};
+  \foreach \x in {-2,-1,1,2,3,4}
+    \draw (\x,0.06)--(\x,-0.06) node[below] {\footnotesize $\x$};
+  \foreach \y in {-1,1,2,3,4,5}
+    \draw (0.06,\y)--(-0.06,\y) node[left] {\footnotesize $\y$};
+  \draw[blue,thick,domain=-3:2,samples=100]
+    plot (\x,{0.25*(\x+1.5)^2-1});
+  \draw[blue,thick,domain=2:3.3,samples=100]
+    plot (\x,{0.15*(\x+1.5)^2+2.4});
+  \fill[blue] (2,2.0625) circle (2.3pt);
+  \draw[blue,fill=white,thick] (2,4.2375) circle (2.3pt);
+  \draw[blue,dashed] (2,0)--(2,2.0625)--(0,2.0625);
+  \draw[black,dashed] (2.5,0)--(2.5,4.8)--(0,4.8);
+  \fill[black] (2.5,4.8) circle (2pt);
+  \node[blue,left] at (0,2.0625) {\footnotesize $g(x_0)$};
+  \node[black,left] at (0,4.8) {\footnotesize $g(x')$};
+  \node[red!70!black,left] at (-3,3.5625) {\footnotesize $g(x_0)+\varepsilon$};
+  \node[red!70!black,left] at (-3,0.5625) {\footnotesize $g(x_0)-\varepsilon$};
+  \node[red!70!black,below] at (1.4,-0.5) {\footnotesize $x_0-\delta$};
+  \node[red!70!black,below] at (2.6,-0.5) {\footnotesize $x_0+\delta$};
+  \node[above right] at (2.5,0) {\footnotesize $x'$};
+\end{tikzpicture}
+\end{center}
+
+Für $\varepsilon=1$ kann kein geeignetes $\delta>0$ gefunden
+werden: Rechts von $x_0=2$ liegen Funktionswerte beliebig nahe
+bei $4{,}2375$ und damit außerhalb des Bereichs
+$(g(2)-1,g(2)+1)$.
+Die Funktion $g$ ist daher in $x_0=2$ nicht stetig.
+
+\textbf{Bemerkung:} Eine Funktion $f:D\to\mathbb R$ heißt
+\emph{stetig auf $D$}, wenn sie an jeder Stelle $x_0\in D$
+stetig ist.
+
+\subsection{Beispiel zur Epsilon-Delta-Definition}
+
+\textbf{Aufgabe:} Zeige, dass $f:\mathbb R\to\mathbb R$ mit
+$f(x)=x^2$ in $x_0=0$ stetig ist.
+
+\textbf{Zu zeigen:}
+Zu jedem $\varepsilon>0$ muss ein $\delta>0$ existieren,
+sodass für alle $x\in\mathbb R$ gilt:
+\[
+|x-0|<\delta\quad\Longrightarrow\quad
+|f(x)-f(0)|<\varepsilon.
+\]
+
+\textbf{Lösung:}
+
+Sei $\varepsilon>0$ beliebig. Wegen $f(0)=0$ müssen wir
+$|x^2|<\varepsilon$ zeigen.
+Wir betrachten zunächst die Bedingung für $x$:
+\begin{align*}
+|x-x_0|&<\delta,\\
+|x|&<\delta.
+\end{align*}
+Daraus folgt, da $\delta>0$ ist:
+\[
+|x|^2<\delta^2.
+\]
+Damit erhalten wir für die Funktionswerte:
+\begin{align*}
+|f(x)-f(0)|
+ &=|x^2-0|\\
+ &=|x|^2\\
+ &<\delta^2.
+\end{align*}
+Damit der letzte Ausdruck kleiner als $\varepsilon$ wird,
+wählen wir
+\[
+\boxed{\delta=\sqrt{\varepsilon}.}
+\]
+Diese Wahl ist zulässig, weil $\varepsilon>0$ ist.
+Für jedes $x$ mit $|x|<\delta$ gilt nun:
+\begin{align*}
+|f(x)-f(0)|
+ &=|x|^2\\
+ &<\delta^2\\
+ &=\bigl(\sqrt{\varepsilon}\bigr)^2\\
+ &=\varepsilon.
+\end{align*}
+Die Epsilon-Delta-Bedingung ist erfüllt.
+Damit ist $f(x)=x^2$ an der Stelle $x_0=0$ stetig.
+\hfill$\square$
+
+\subsection{Aufgabe zur Epsilon-Delta-Definition}
+
+\textbf{Aufgabe:} Zeige, dass
+\[
+f:\mathbb R\to\mathbb R,\qquad
+f(x)=\frac{x-1}{x^2+1}
+\]
+in $x_0=-1$ stetig ist.
+
+\textbf{Zu zeigen:}
+Für jedes $\varepsilon>0$ soll ein $\delta>0$ existieren,
+sodass für alle $x\in\mathbb R$ gilt:
+\[
+|x+1|<\delta\quad\Longrightarrow\quad
+|f(x)-f(-1)|<\varepsilon.
+\]
+
+\textbf{Lösung:}
+
+Sei $\varepsilon>0$ beliebig.
+Zunächst bestimmen wir den Funktionswert an der betrachteten Stelle:
+\[
+f(-1)=\frac{-1-1}{(-1)^2+1}=-1.
+\]
+
+Wir untersuchen nun die Differenz der Funktionswerte:
+\begin{align*}
+|f(x)-f(-1)|
+ &=\left|\frac{x-1}{x^2+1}+1\right|\\
+ &=\left|\frac{x-1+x^2+1}{x^2+1}\right|\\
+ &=\left|\frac{x^2+x}{x^2+1}\right|\\
+ &=\left|\frac{x(x+1)}{x^2+1}\right|\\
+ &=\frac{|x|}{x^2+1}\,|x+1|.
+\end{align*}
+
+Um den ersten Faktor abzuschätzen, genügt die Beobachtung
+\[
+x^2+1>|x| \qquad \text{für alle } x\in\mathbb R.
+\]
+Denn für $|x|\leq 1$ gilt $x^2+1\geq1\geq|x|$;
+bei $|x|=1$ ist die erste Ungleichung streng.
+Für $|x|>1$ gilt $x^2>|x|$.
+Somit folgt wegen $x^2+1>0$:
+\[
+0\leq\frac{|x|}{x^2+1}<1.
+\]
+
+Wir wählen jetzt
+\[
+\boxed{\delta=\varepsilon.}
+\]
+Wenn $|x+1|<\delta$ ist, folgt:
+\begin{align*}
+|f(x)-f(-1)|
+ &=\underbrace{\frac{|x|}{x^2+1}}_{<1}
+   \underbrace{|x+1|}_{<\delta}\\
+ &<|x+1|\\
+ &<\delta\\
+ &=\varepsilon.
+\end{align*}
+Damit ist die Epsilon-Delta-Bedingung erfüllt,
+und $f$ ist an der Stelle $x_0=-1$ stetig.
+\hfill$\square$

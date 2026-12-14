@@ -1,0 +1,333 @@
+
+\section{Stetigkeit (Definition)}
+
+Sei $ f:\mathbb{D}_f\longmapsto \mathbb{W}_f $ Funktion und $ x_0\in \mathbb{D}_f $\\
+Definition:\\
+Die Funktion $ f $ heißt in $ x_0\in\mathbb{D}_f $ stetig, wenn $ \lim\limits_ {x\to x_0}f(x)=f(x_0) $\\
+\begin{align*}
+	\Leftrightarrow \lim\limits_ {\substack{x\to x_0\\x<0}}f(x)=f(x_0)=\lim\limits_ {\substack{x\to x_0\\x>0}}f(x)=f(x_0)
+\end{align*}
+\begin{center}
+	Die Folge $ (a_n)$ bzw. $f(a_n) $ kommt von links zum Wert $ x_0$ bzw.$f(x_0) $\\ und rechts zum Wert $ x_0$ bzw. $f(x_0) $.\\
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,8) grid (4,-2);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,8) node[left,yshift=-1em] {$f(x)$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,7}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		
+		
+		\draw[thick,color=black] plot[samples=200, domain=-1:4] 
+		(\x,{2*\x}) node[below, xshift=-1.5em]{$f(x)$};
+		
+		\draw[color=blue] (2,0) node[yshift=-20] {\footnotesize $x_0$};
+		\draw[color=blue] (1,0) node[yshift=-30] {\footnotesize $(a_n)\longrightarrow x_0$};
+		\draw[color=blue] (0,4) node[xshift=-20] {\footnotesize $f(x_0)$};
+		\draw[color=blue] (0,2) node[xshift=-20,rotate=90] {\footnotesize $f(a_n)\longrightarrow f(x_0)$};
+		\draw[color=blue,dashed,thick] (2,0)--(2,4)--(0,4);
+		\draw[color=red] (3,0) node[yshift=-30] {\footnotesize $x_0\longleftarrow (a_n)$};
+		\draw[color=red] (1,5.6) node[xshift=-20,rotate=-90] {\footnotesize $f(a_n)\longrightarrow f(x_0)$};
+	\end{tikzpicture}\\
+\end{center}
+Beispiel:\\
+Sei $ f:\mathbb{R}\longmapsto[0,\infty[ $ mit $ f(x)=x^2 $\\
+\textbullet\;\; Wenn $ f(x) $ ist stetig bei $ x_0=0 $, dann ist $ f(x) $ stetig im Punkt $ x_0 $.\\
+\begin{quote}
+	\begin{align*}
+		\lim\limits_ {\substack{x \to 0\\x<0}}f(x)=	\lim\limits_ {\substack{x \to 0\\x<0}}x^2=\underbrace {0}_{f(0)=0^2}=\lim\limits_ {\substack{x \to 0\\x>0}}f(x)=	\lim\limits_ {\substack{x \to 0\\x>0}}x^2
+	\end{align*}
+	
+\end{quote}
+\textbullet\;\; Wenn $ f(x) $ ist stetig bei jeden Wert von $ x_0\in\mathbb{D}_f$, dann heißt $ f(x) $ ist stetig.\\
+\begin{quote}
+	\begin{align*}
+		\lim\limits_ {\substack{x \to x_0\\x<0}}f(x)=	\lim\limits_ {\substack{x \to x_0\\x<0}}x^2=\underbrace {x_0^2}_{f(x_0)=x_0^2}=\lim\limits_ {\substack{x \to x_0\\x>0}}f(x)=	\lim\limits_ {\substack{x \to x_0\\x>0}}x^2
+	\end{align*}
+	
+	
+\end{quote}
+\subsection{Unstetigkeit-Teil I}
+
+Die Funktion $ f:\mathbb{D}_f\longmapsto\mathbb{W}_f $ heißt in $ x_0 \in \mathbb{D}_f $ unstetig , wenn $ f $ in $ x_0 $ nicht stetig ist.\\
+Wenn die Funktion in einem Punkt $ x_0 $ nicht stetig ist, dann ist die ganze Funktion nicht stetig.\\
+\begin{align*}
+	\boxed{\lim\limits_ {\substack{x\to x_0\\x<x_0}}f(x)=\lim\limits_ {\substack{x\to x_0\\x>x_0}}f(x)=f(x_0)}
+\end{align*}
+\textbf{Typ 1: Lücke}\\
+\begin{align*}
+	&\text{Grenzwerte exestieren }\\
+	&\boxed{\lim\limits_ {\substack{x\to x_0\\x<x_0}}f(x)=\lim\limits_ {\substack{x\to x_0\\x>x_0}}f(x)\neq f(x_0)}
+\end{align*}
+Bemerkung: Grenzwert muß ein reeller Wert sein:\vspace*{2mm}\\
+Beispiel:\\
+Sei: $ f:\mathbb{R}\longmapsto \mathbb{R} $ mit $ f(x) =     \left\{ \begin{array}{rcl}
+	x^2& \mbox{für} & x\neq0\\
+	1& \mbox{für} & x= 0 \\
+	
+\end{array}\right. $\\
+\begin{center}
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-2);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,4) node[left,yshift=-1em] {$f(x)$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=blue] (-15pt,-20pt) node[right] {\footnotesize Lücke};
+		\draw[color=blue] (-15pt,-10pt) node[right] {\footnotesize $x=0$};
+		\draw[color=blue] (-20pt,40pt) node[right] {\footnotesize $f(x)=1$};
+		\draw[thick,color=blue] plot[samples=200, domain=-2:-0.1] 
+		(\x,{\x*\x});
+		
+		\draw[thick,color=blue] plot[samples=200, domain=0.1:2] 
+		(\x,{\x*\x}) node[below, xshift=1em]{$f(x)$};
+		
+		\draw [blue] (0,0) circle (.081cm) ;
+		\fill [blue] (0,1) circle (.081cm) ;	
+	\end{tikzpicture}\\
+\end{center}
+Wenn der linksseitige Grenzwert bei $ x_0 $ und der rechtsseitige Grenzwert bei $ x_0 $ gleich ist und der Funktionswert nicht gleich den Grenzwert ist, dann spricht man von einer Lücke.\\
+Es gilt:\\
+\begin{align*}
+	&\lim\limits_ {\substack{x \to 0\\x<0}}f(x)=0=\lim\limits_ {\substack{x \to 0\\x>0}}f(x)\neq f(x_0)=f(0)=1\\
+	&\Rightarrow\;\;f\;\text{ist in  }\;x_0=0\;\;\text{nicht stetig}
+\end{align*}
+Da der linksseitige und der rechtsseitige Grenzwert gleich ist und der Funktionswert nicht gleich dem Grenzwert  an der Stelle $ x_0 $  ist, ist die Funktion nicht stetig und besitzt eine behebbare Lücke.\\
+Bemerkung:\\
+In diesen Fall kann man die Unstetigkeit beheben.\\
+Z.B. ist die Funktion $ \overset{\AC}{f}:\mathbb{R}\longmapsto \mathbb{R}$  mit $ f(x) =     \left\{ \begin{array}{rcl}
+	x^2 & \mbox{für} & x\neq0\\
+	0 & \mbox{für} & x= 0 \\
+	
+\end{array}\right.$ stetig.\\
+Damit ist die Unstetigkeitsstelle behoben.\\
+Die Funktion $ \overset{\AC}{f}$ ist gleich die stetige Fortsetzung von $ f $.\vspace*{6mm}\\
+Es ist eigentlich nicht notwendig, dass $ x_0 $ in $ \mathbb{D}_f $ ist.\\
+Sei: $ f:\mathbb{R}\backslash \{0\}\longmapsto\mathbb{R} $ mit $ f(x)=x^2 $\\
+\begin{center}
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-2);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,4) node[left,yshift=-1em] {$f(x)$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=blue] (-15pt,-10pt) node[right] {\footnotesize Lücke};
+		%\draw[color=blue] (-20pt,40pt) node[right] {\footnotesize $f(x)=1$};
+		\draw[thick,color=blue] plot[samples=200, domain=-2:-0.1] 
+		(\x,{\x*\x});
+		
+		\draw[thick,color=blue] plot[samples=200, domain=0.1:2] 
+		(\x,{\x*\x}) node[below, xshift=1em]{$f(x)$};
+		
+		\draw [blue] (0,0) circle (.081cm) ;
+		%\fill [blue] (0,1) circle (.081cm) ;	
+	\end{tikzpicture}\\
+\end{center}
+
+\begin{align*}
+	\lim\limits_ {\substack{x \to 0\\x<0}}f(x)=0=\lim\limits_ {\substack{x \to 0\\x>0}}f(x)\neq f(0) \;\;\text{nicht im Definitionbereich, hier ist eine Lücke }
+\end{align*}
+In diesen Fall kann man die Unstetigkeit beheben mit:\\
+\begin{align*}
+	f(x) =     \left\{ \begin{array}{rcl}
+		x^2& \mbox{für} & x\neq0\\
+		0 & \mbox{für} & x= 0 \\
+	\end{array}\right.
+\end{align*}
+\textbf{Typ 2: Sprungstelle}\\
+\begin{align*}
+	\text{Grenzwerte exestieren }\\
+	\boxed{\lim\limits_ {\substack{x\to x_0\\x<x_0}}f(x)\neq\lim\limits_ {\substack{x\to x_0\\x>x_0}}f(x)}
+\end{align*}
+Beispiel:\\
+Sei: $ f:\mathbb{R}\longmapsto\mathbb{R} $ mit$ f(x) =     \left\{ \begin{array}{rcl}
+	1 & \mbox{für} & x\geq0\\
+	-1 & \mbox{für} & x< 0 \\
+	
+\end{array}\right.$\\
+\begin{center}
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-2);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,4) node[left,yshift=-1em] {$f(x)$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[right] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=blue] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		\draw[thick,color=blue] plot[samples=200, domain=0:4] 
+		(\x,{1}) node[below, xshift=-5em] {$f(x)$};
+		
+		\draw[thick,color=blue] plot[samples=200, domain=-4:0] 
+		(\x,{-1});
+		\draw[color=blue,thick] (0pt,-1) node[xshift=0em] {\footnotesize $]$};
+		
+		\draw[thick,color=blue] (0pt,1) node[xshift=0em] {\footnotesize $]$};
+		\draw[thick,color=blue] (0pt,1) node[xshift=0em,yshift=0.8em] {\footnotesize Sprungstelle};
+	\end{tikzpicture}\\
+\end{center}
+Betrachte: für $ x_0=0 $\\
+\begin{align*}
+	\lim\limits_ {\substack{x \to 0\\x<0}}f(x)=-1\neq\lim\limits_ {\substack{x \to 0\\x\geq0}}f(x)=1
+\end{align*}
+\subsection{Unstetigkeit-Teil II}
+
+\textbf{Typ 3: Polstelle}\\
+\begin{align*}
+	\boxed{\lim\limits_ {\substack{x\to x_0\\x<x_0}}f(x)=\pm\infty\;\;\text{oder }\lim\limits_ {\substack{x\to x_0\\x>x_0}}f(x)=\pm\infty}
+\end{align*}
+Beispiel:\\
+Sei: $ f:\mathbb{R}\longmapsto\mathbb{R} $ mit$ f(x) =     \left\{ \begin{array}{rcl}
+	\frac{1}{x} & \mbox{für} & x>0\\
+	0 & \mbox{für} & x\leq0 \\
+	
+\end{array}\right.$\\
+\begin{center}
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-2);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,4) node[left,yshift=-1em] {$f(x)$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		\draw[thick,color=blue] plot[samples=200, domain=0.25:4] 
+		(\x,{1/\x}) node[xshift=-1em,yshift=20] {$f(x)$};
+		
+		\draw[thick,color=blue] plot[samples=200, domain=-4:0] 
+		(\x,{0});
+		
+		
+		
+	\end{tikzpicture}\\
+	\glqq Ist auch eine unendliche Sprungstelle.\grqq\\
+\end{center}
+\begin{align*}
+	&\lim\limits_ {\substack{x \to 0\\x<0}}f(x)=0\;\;\;\;\lim\limits_ {\substack{x \to 0\\x>0}}f(x)=\infty\\
+	&\Rightarrow f\;\;\text{in }\;\; x_0=0\;\;\text{unstetig }\\
+	&\text{d.h. }\;\;f\;\;\text{ist nicht stetig }\\
+\end{align*}
+\textbf{Typ 3: Oszillation}\\
+\begin{center}
+	\fbox{\parbox  {78mm} {
+			$\lim\limits_ {\substack{x \to 0\\x<0}}f(x)$ existiert nicht und $\lim\limits_ {\substack{x \to 0\\x<0}}f(x)\neq\infty$\vspace*{4mm}\\
+			$\lim\limits_ {\substack{x \to 0\\x>0}}f(x)$ existiert nicht und $\lim\limits_ {\substack{x \to 0\\x>0}}f(x)\neq\infty$\\}}
+\end{center}
+Beispiel:\\
+Sei: $ f:\mathbb{R}n\longmapsto\mathbb{R}n $ mit $ f(x) =     \left\{ \begin{array}{rcl}
+	\sin(\frac{1}{x}) & \mbox{für} & x\neq0\\
+	0 & \mbox{für} & x=0 \\
+	
+\end{array}\right. $\\
+\begin{center}
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,2) grid (4,-2);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,2) node[left,yshift=-1em] {$f(x)$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		\draw[thick,color=blue,rotate=180] plot[samples=200, domain=0.01:4] 
+		(\x,{sin(1/\x r)});
+		
+		\draw[thick,color=blue] plot[samples=200, domain=0.01:4] 
+		(\x,{sin(1/\x r)}) node[xshift=-1em,yshift=1.5em]{$f(x)$};
+		
+		
+	\end{tikzpicture}\\
+\end{center}
+\begin{align*}
+	\lim\limits_ {\substack{x \to 0\\x<0}}f(x)=\lim\limits_ {\substack{x \to 0\\x<0}} \sin(\frac{1}{x})\text{existiert nicht! };\;\\
+	\lim\limits_ {\substack{x \to 0\\x>0}}f(x)=\lim\limits_ {\substack{x \to 0\\x<0}} \sin(\frac{1}{x})\text{existiert nicht! };\;\\
+\end{align*}
+Der Funktionswert ist immer zwischen -1 und +1 (ähnlich wie $ \lim\limits_ {n\to\infty}(-1)^n $)und der Grenzwert von dem Funktionswert existiert nicht.\\
+\begin{align*}
+	&-1\leq\lim\limits_ {\substack{x \to 0\\x<0}}f(x)=\lim\limits_ {\substack{x \to 0\\x<0}}\leq 1 \;\;\text{und }\lim\limits_ {\substack{x \to 0\\x<0}}f(x)\;\;\text{existiert nicht }\\
+	&\Rightarrow f \;\;\text{in }\;\;x_0=0\;\;\text{nicht stetig ist. }
+\end{align*}
+Bemerkung:\\
+
+\textbullet\;\;Typ 2-4 sind nicht behebbar\\
+
+\textbullet\;\;Polynome und rationale Funktionen sind auf ihren Definitionsbereich stetig.\\
+
+\textbullet\;\;Stetigkeitsuntersuchungen werden immer auf zusammengesetzte Funktionen angewandt.\\
