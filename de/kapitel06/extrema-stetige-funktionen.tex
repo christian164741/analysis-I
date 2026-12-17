@@ -1,18 +1,22 @@
 
 \section{ Extrema stetiger Funktionen}
 
-\underline{Satz}\\
-Seien $ a,b\in\mathbb{R} $ und $ f:[a,b] \longmapsto \mathbb{W}_f\subseteq \mathbb{R}$, so besitzt $ f $ ein Maximum und ein Minimum.\vspace*{2mm}\\
-Wenn eine stetige Funktion mit einem kompakten Intervall definiert ist, dann hat es mindestens ein Minumum und mindestens ein Maximum.\vspace*{2mm}\\
-Beispiel:\\
-$\blacktriangleright \;\; f:[-2,2] $ mit $ x \longmapsto x $\\
+\underline{Satz (Extremwertsatz)}\\
+Seien $a,b\in\mathbb{R}$ mit $a<b$ und sei
+$f:[a,b]\longrightarrow\mathbb{R}$ eine \textbf{stetige} Funktion.
+Dann nimmt $f$ auf $[a,b]$ mindestens einmal ein globales Maximum und
+mindestens einmal ein globales Minimum an.\vspace*{2mm}\\
+Da das Intervall $[a,b]$ abgeschlossen und beschränkt, also kompakt ist,
+sind beide globalen Extrema garantiert.\vspace*{2mm}\\
+\textbf{Beispiele:}\\
+$\blacktriangleright \;\; f:[-2,2]\to\mathbb R $ mit $ x \longmapsto x $\\
 \begin{quote}
-	Da $ f $ stetig ist und $[-2,2]  $ ein kompaktes Intervall besitzt hat die Funktion ein Maximum und ein Minimum.\\
+	Da $f$ stetig ist und $[-2,2]$ ein kompaktes Intervall ist, besitzt die Funktion ein globales Minimum $f(-2)=-2$ und ein globales Maximum $f(2)=2$.\\
 	
 	\pagebreak
 	\begin{center}
 		\begin{align*}
-			f:[-2,2]\longmapsto\;[-2,2]\;\;\text{mit }\;\;f(x)=x
+			f:[-2,2]\longrightarrow [-2,2]\;\;\text{mit }\;\;f(x)=x
 		\end{align*}
 		\begin{tikzpicture}
 			
@@ -28,7 +32,7 @@ $\blacktriangleright \;\; f:[-2,2] $ mit $ x \longmapsto x $\\
 			% y-Achse 
 			\draw[->] (0,-4) -- (0,4) node[left,yshift=-1em] {$f(x)$};%node[above left]
 			%Zahlen auf y-Achse
-			\foreach \y in {-1,...,-3}
+			\foreach \y in {-3,...,-1}
 			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
 			\foreach \y in {1,...,3}
 			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
@@ -46,13 +50,13 @@ $\blacktriangleright \;\; f:[-2,2] $ mit $ x \longmapsto x $\\
 		\end{tikzpicture}\\
 	\end{center}
 \end{quote}
-$\blacktriangleright \;\; f:[-2,2] $ mit $ x \longmapsto 1 $\\
+$\blacktriangleright \;\; f:[-2,2]\to\mathbb R $ mit $ x \longmapsto 1 $\\
 \begin{quote}
-	Jeder Punkt nimmt globales bzw. lokales Max./Min. ein.\\	
+	An jeder Stelle wird sowohl das globale Maximum als auch das globale Minimum $1$ angenommen. Jede Stelle ist zugleich lokales Maximum und lokales Minimum.\\	
 	\begin{center}
 		
 		\begin{align*}
-			f:[-2,2]\longmapsto\;[1]\;\;\text{mit }\;\;f(x)=1
+			f:[-2,2]\longrightarrow \{1\}\;\;\text{mit }\;\;f(x)=1
 		\end{align*}
 		\begin{tikzpicture}
 			
@@ -68,7 +72,7 @@ $\blacktriangleright \;\; f:[-2,2] $ mit $ x \longmapsto 1 $\\
 			% y-Achse 
 			\draw[->] (0,-2) -- (0,4) node[left,yshift=-1em] {$f(x)$};%node[above left]
 			%Zahlen auf y-Achse
-			\foreach \y in {-1,...,-1}
+			\foreach \y in {-1}
 			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
 			\foreach \y in {1,...,3}
 			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
@@ -86,15 +90,15 @@ $\blacktriangleright \;\; f:[-2,2] $ mit $ x \longmapsto 1 $\\
 		\end{tikzpicture}\\
 	\end{center}
 \end{quote}
-$\blacktriangleright \;\; f:[-1,0[ $ mit $ x \longmapsto \frac{1}{x} $\\
+$\blacktriangleright \;\; f:[-1,0[\to\mathbb R $ mit $ x \longmapsto \frac{1}{x} $\\
 \begin{quote}
-	Hat ein globales Maximum und kein Minimum.\\
+	Die Funktion besitzt ein globales Maximum bei $x_0=-1$, aber kein globales Minimum.\\
 	\pagebreak
 	
 	\begin{center}
 		
 		\begin{align*}
-			f:]-1,0[\;\longmapsto\;]-1,-\infty[\;\;\text{mit }\;\;f(x)=\frac{1}{x}
+			f:[-1,0[\;\longrightarrow\;]-\infty,-1]\;\;\text{mit }\;\;f(x)=\frac{1}{x}
 		\end{align*}
 		\begin{tikzpicture}
 			
@@ -110,41 +114,42 @@ $\blacktriangleright \;\; f:[-1,0[ $ mit $ x \longmapsto \frac{1}{x} $\\
 			% y-Achse 
 			\draw[->] (0,-5) -- (0,2) node[left,yshift=-1em] {$f(x)$};%node[above left]
 			%Zahlen auf y-Achse
-			\foreach \y in {-1,...,-4}
+			\foreach \y in {-4,...,-1}
 			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
-			\foreach \y in {1,...,1}
+			\foreach \y in {1}
 			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
 			%Ursprung
 			\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
 			
-			\draw[thick,color=blue] plot[samples=200, domain=-1:-0.2] 
-			(\x,{1/ \x}) node[left, xshift=1, yshift=10] {$f(x)$};
+			\draw[thick,color=blue] plot[samples=200, domain=-1:-0.201] 
+            (\x,{1/\x});
+            \node[blue] at (-1.6,-3.4) {$f(x)$};
 			
 			\draw[color=red,thick] (-1,0)--(0,0);
-			\draw[color=red,thick] (0,0) node {[};
-			\draw[color=red,thick] (-1,0) node {[};
+			\draw[color=red,thick,fill=white] (0,0) circle (2pt);
+            \filldraw[blue] (-1,-1) circle (2.5pt);
 			\draw[color=red,thick] (-2,-1) node {\footnotesize glob. Max.};
 			
 		\end{tikzpicture}\\
 	\end{center}
 \end{quote}
-Kein Minimum weil:\\
+Kein Minimum, weil die Funktionswerte nach unten unbeschränkt sind:
 \begin{align*}
-	\lim\limits_ {\substack{x \to 0 \\ x<0}}\frac{1}{x}=-\infty\;\;\text{es existiert kein Minimum }
+    \lim_{x\to 0^-}\frac1x=-\infty.
 \end{align*}
-Maximum weil:\\
+Ein globales Maximum existiert dagegen, weil $-1$ zum Definitionsbereich gehört:
 \begin{align*}
-	\text{ Maximum ist bei} \;\;x_0=-1
+    f(-1)=-1 \quad\text{und}\quad f(x)\leq -1\quad\text{für alle }x\in[-1,0[.
 \end{align*}
-$\blacktriangleright \;\; f:]-1,0[ $ mit $ x \longmapsto \frac{1}{x} $\\
+$\blacktriangleright \;\; f:]-1,0[\to\mathbb R $ mit $ x \longmapsto \frac{1}{x} $\\
 \begin{quote}
-	Hat kein globales Maximum und kein Minimum.\\
+	Die Funktion besitzt weder ein globales Maximum noch ein globales Minimum.\\
 	%\pagebreak
 	
 	\begin{center}
 		
 		\begin{align*}
-			f:]-1,0[\;\longmapsto\;]-1,-\infty[\;\;\text{mit }\;\;f(x)=\frac{1}{x}
+			f:]-1,0[\;\longrightarrow\;]-\infty,-1[\;\;\text{mit }\;\;f(x)=\frac{1}{x}
 		\end{align*}
 		\begin{tikzpicture}
 			
@@ -160,56 +165,55 @@ $\blacktriangleright \;\; f:]-1,0[ $ mit $ x \longmapsto \frac{1}{x} $\\
 			% y-Achse 
 			\draw[->] (0,-5) -- (0,2) node[left,yshift=-1em] {$f(x)$};%node[above left]
 			%Zahlen auf y-Achse
-			\foreach \y in {-1,...,-4}
+			\foreach \y in {-4,...,-1}
 			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
-			\foreach \y in {1,...,1}
+			\foreach \y in {1}
 			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
 			%Ursprung
 			\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
 			
-			\draw[thick,color=blue] plot[samples=200, domain=-1:-0.2] 
-			(\x,{1/ \x}) node[left, xshift=1, yshift=10] {$f(x)$};
+			\draw[thick,color=blue] plot[samples=200, domain=-1:-0.201] 
+            (\x,{1/\x});
+            \node[blue] at (-1.6,-3.4) {$f(x)$};
 			
 			\draw[color=red,thick] (-1,0)--(0,0);
-			\draw[color=red,thick] (0,0) node {[};
-			\draw[color=red,thick] (-1,0) node {]};
+			\draw[color=red,thick,fill=white] (0,0) circle (2pt);
+            \draw[blue,fill=white,thick] (-1,-1) circle (2.5pt);
 			%\draw[color=red,thick] (-2,-1) node {\footnotesize glob. Max.};
 			
 		\end{tikzpicture}\\
 	\end{center}
 	
-	Kein Minimum weil:\\
-	\begin{align*}
-		\lim\limits_ {\substack{x \to 0 \\ x<0}}\frac{1}{x}=-\infty\;\;\text{es existiert kein Minimum }
-	\end{align*}
-	Kein Maximum weil:\\
-	\begin{quote}
-		
-		\begin{align*}
-			\lim\limits_ {\substack{x \to -1 \\ x>-1}}\frac{1}{x}=-1
-		\end{align*}
-		Aber $ -1\neq \mathbb{W}_f $ , deshalb existiert kein Maximun.\\
-	\end{quote}
+	Kein Minimum, weil
+    \begin{align*}
+        \lim_{x\to 0^-}\frac1x=-\infty.
+    \end{align*}
+    Kein Maximum, weil
+    \begin{align*}
+        \lim_{x\to -1^+}\frac1x=-1,
+    \end{align*}
+    der Wert $-1$ aber nicht angenommen wird, da $-1$ nicht zum
+    Definitionsbereich gehört. Für alle $x\in]-1,0[$ gilt $f(x)<-1$.
 \end{quote}
 \subsection{Aufgabe zu Extrema stetiger Funktionen}
 
-Haben folgende Funktionen globale Extrema?\\
+Besitzen die folgenden Funktionen jeweils ein globales Maximum und ein globales Minimum?\\
 (i)\;\;$ f:[2,17]\longmapsto \mathbb{R} $ mit $ f(x)=\frac{2x}{\mathrm{e}^x}-\cos(x) $\vspace*{2mm}\\
 (ii)\;$ g:]0,1[\;\cup\;]1,2]\longmapsto \mathbb{R} $ mit $ g(x)= \frac{12}{1-x} $\vspace*{2mm}\\
 zu (i):\\
 \begin{quote}
-	Die Funktion $ f $ ist als Komposition stetiger Funktionen in dem kompakten Intervall $[2,17]  $ stetig, also hat $ f $ ein globales Maximum und globales Minimum.
+	Die Funktion $f$ ist auf $[2,17]$ stetig: Die Exponentialfunktion ist überall positiv, daher ist $2x/\mathrm{e}^x$ stetig; auch $\cos(x)$ ist stetig. Da $[2,17]$ abgeschlossen und beschränkt ist, besitzt $f$ nach dem Extremwertsatz ein globales Maximum und ein globales Minimum. Die konkreten Extremstellen müssen dafür nicht berechnet werden.
 \end{quote}
 zu (ii):\\
 \begin{quote}
 	Betrachte einseitige Grenzwerte:\\
 	\begin{align*}
-		\lim\limits_ {\substack{x \to 1 \\ x<1}}g(x)=\lim\limits_ {\substack{x \to 1 \\ x<1}} \frac{12}{1-x}=\infty
+		\lim\limits_ {\substack{x \to 1 \\ x<1}}g(x)=\lim\limits_ {\substack{x \to 1 \\ x<1}} \frac{12}{1-x}=+\infty
 	\end{align*}
-	Wenn $ x $ gegen 1 geht wird der Nenner ganz klein und der Bruch geht in das Unendliche.\\$ \Rightarrow $kein globales Maximum.
+	Für $x\to1^-$ nähert sich der positive Nenner der Null; die Funktionswerte wachsen ohne obere Schranke.\\$ \Rightarrow $kein globales Maximum.
 	\begin{align*}
 		\lim\limits_ {\substack{x \to 1 \\ x>1}}g(x)=\lim\limits_ {\substack{x \to 1 \\ x>1}} \frac{12}{1-x}=-\infty
 	\end{align*}
-	Wenn $ x $ gegen gößer 1 zu 1 geht wird der Nenner negativ und ganz klein und der Bruch geht dannn in das negative Unendliche.\\
+	Für $x\to1^+$ nähert sich der negative Nenner der Null; die Funktionswerte fallen ohne untere Schranke.\\
 	$\Rightarrow $ kein globales Minimum.
 \end{quote}

@@ -2,15 +2,27 @@
 
 \section{Extrema von Funktionen}
 
-\underline{Definition(Maximum, Minimum):}\vspace*{2mm}\\
-(i) $ f $ nimmt in $ x_0 $ sein globales Maximum $ y_0 $ an, wenn gilt:\\
-\begin{align*}
-	f(x)=y_0\geq f(x)\;\;\text{für alle  } \;\;x\in\mathbb{D}_f
-\end{align*}
-(ii) $ f $ nimmt in $ x_0 $ sein lokales Minimum $ y_0 $ an, wenn es:\\
-\begin{align*}
-	\varepsilon>0 \;\;\text{gibt mit }\;\;f(x_0)\geq f(x)\;\;\text{für alle }\;\;x\in\mathbb{D}_f\;\;\text{mit }\;\;|x-x_0|<\varepsilon
-\end{align*}
+\noindent\underline{Definition (Maximum und Minimum):}\par\medskip
+Sei $f\colon D_f\to\mathbb R$ eine Funktion und $x_0\in D_f$. Wir setzen $y_0=f(x_0)$.
+
+\noindent\textbf{(i) Globales Maximum:} $f$ nimmt in $x_0$ ein globales Maximum an, wenn gilt:
+\[
+ f(x_0)=y_0\geq f(x)\qquad\text{für alle }x\in D_f.
+\]
+\textbf{(ii) Lokales Maximum:} $f$ nimmt in $x_0$ ein lokales Maximum an, wenn es ein $\varepsilon>0$ gibt mit
+\[
+ f(x_0)\geq f(x)\qquad \text{für alle }x\in D_f\text{ mit }|x-x_0|<\varepsilon.
+\]
+\textbf{(iii) Globales Minimum:} $f$ nimmt in $x_0$ ein globales Minimum an, wenn gilt:
+\[
+ f(x_0)=y_0\leq f(x)\qquad\text{für alle }x\in D_f.
+\]
+\textbf{(iv) Lokales Minimum:} $f$ nimmt in $x_0$ ein lokales Minimum an, wenn es ein $\varepsilon>0$ gibt mit
+\[
+ f(x_0)\leq f(x)\qquad\text{für alle }x\in D_f\text{ mit }|x-x_0|<\varepsilon.
+\]
+Ein globales Extremum ist zugleich ein lokales Extremum. Bei lokalen Extrema betrachtet man die Umgebung nur innerhalb des Definitionsbereichs; daher können auch Randpunkte lokale Extrema sein.
+
 Beispiel:\\
 \begin{center}
 	Globales Maximum\vspace*{2mm}\\	
@@ -84,7 +96,7 @@ Beispiel:\\
 		\draw[color=red] (-2.4,1.2) node {\footnotesize $x_0$};
 	\end{tikzpicture}\\
 \end{center}
-Analog definiert man globales und lokales Minimum.\\
+Die folgenden Beispiele verdeutlichen den Unterschied zwischen lokalen und globalen Extrema.\\
 \begin{center}
 	
 	
@@ -155,7 +167,8 @@ Analog definiert man globales und lokales Minimum.\\
 	\end{tikzpicture}\\
 \end{center}
 \begin{center}
-	
+	\newpage
+	\noindent
 	kein globales Maximum und Minimum\\
 	\begin{tikzpicture}
 		
@@ -191,10 +204,10 @@ Analog definiert man globales und lokales Minimum.\\
 		\draw[color=red] (2,-2.7) node {\footnotesize $lokales\; Minimum$};
 	\end{tikzpicture}\\
 \end{center}
-\pagebreak
+
 
 \begin{center}
-	kein globales bzw. lokales Maximum/Minimum\\	
+	Bei $f(x)=0{,}5x+0{,}5$ auf $\mathbb R$: keine lokalen oder globalen Extrema\\	
 	\begin{tikzpicture}
 		
 		% Gitternetzlinien
@@ -227,7 +240,7 @@ Analog definiert man globales und lokales Minimum.\\
 	\end{tikzpicture}\\
 \end{center}
 \begin{center}
-	jeder Punkt nimmt globales bzw. lokales Max./Min. ein\\	
+	Bei einer konstanten Funktion ist jeder Punkt globales und lokales Maximum und Minimum\\	
 	
 	\begin{tikzpicture}
 		
@@ -258,9 +271,10 @@ Analog definiert man globales und lokales Minimum.\\
 		
 	\end{tikzpicture}\\
 \end{center}
+\noindent Im abgeschlossenen Intervall $[-2,2]$ werden beide Randwerte angenommen.\par\medskip
 \begin{center}
 	\begin{align*}
-		f:[-2,2]\longmapsto[-2,2]\;\;\text{mit }\;\;f(x)=x
+		f\colon[-2,2]\to[-2,2]\;\;\text{mit }\;\;f(x)=x
 	\end{align*}
 	\begin{tikzpicture}
 		
@@ -276,7 +290,7 @@ Analog definiert man globales und lokales Minimum.\\
 		% y-Achse 
 		\draw[->] (0,-4) -- (0,4) node[left,yshift=-1em] {$f(x)$};%node[above left]
 		%Zahlen auf y-Achse
-		\foreach \y in {-1,...,-3}
+		\foreach \y in {-3,...,-1}
 		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
 		\foreach \y in {1,...,3}
 		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
@@ -287,15 +301,18 @@ Analog definiert man globales und lokales Minimum.\\
 		
 		\draw[thick,color=blue] plot[samples=200, domain=-2:2] 
 		(\x,{\x}) node[below, xshift=1em]{$f(x)$};
+		\fill[blue] (-2,-2) circle (2.5pt);
+		\fill[blue] (2,2) circle (2.5pt);
 		
 		\draw[color=red] (-1,-2.7) node {\footnotesize $globales,\;\;lokales\; Minimum$};
 		\draw[color=red] (1.5,2.7) node {\footnotesize $globales,\;\;lokales\; Maximum$};
 	\end{tikzpicture}\\
 \end{center}
-\pagebreak
+
+\noindent Im halboffenen Intervall $(-2,2]$ wird der linke Grenzwert $-2$ nicht angenommen; ein Minimum existiert daher nicht.\par\medskip
 \begin{center}
 	\begin{align*}
-		f:]-2,2]\longmapsto\;]-2,2]\;\;\text{mit }\;\;f(x)=x
+		f\colon(-2,2]\to(-2,2]\;\;\text{mit }\;\;f(x)=x
 	\end{align*}
 	\begin{tikzpicture}
 		
@@ -311,7 +328,7 @@ Analog definiert man globales und lokales Minimum.\\
 		% y-Achse 
 		\draw[->] (0,-4) -- (0,4) node[left,yshift=-1em] {$f(x)$};%node[above left]
 		%Zahlen auf y-Achse
-		\foreach \y in {-1,...,-3}
+		\foreach \y in {-3,...,-1}
 		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
 		\foreach \y in {1,...,3}
 		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
@@ -322,6 +339,8 @@ Analog definiert man globales und lokales Minimum.\\
 		
 		\draw[thick,color=blue] plot[samples=200, domain=-2:2] 
 		(\x,{\x}) node[below, xshift=1em]{$f(x)$};
+		\draw[blue,fill=white,thick] (-2,-2) circle (2.5pt);
+		\fill[blue] (2,2) circle (2.5pt);
 		
 		\draw[color=red] (0,-2.7) node {\footnotesize $kein\;\; globales,\;\;lokales\; Minimum$};
 		\draw[color=red] (1.5,2.7) node {\footnotesize $globales,\;\;lokales\; Maximum$};

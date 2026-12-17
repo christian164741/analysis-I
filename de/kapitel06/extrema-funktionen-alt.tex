@@ -1,0 +1,330 @@
+
+
+\section{Extrema von Funktionen}
+
+\underline{Definition(Maximum, Minimum):}\vspace*{2mm}\\
+(i) $ f $ nimmt in $ x_0 $ sein globales Maximum $ y_0 $ an, wenn gilt:\\
+\begin{align*}
+	f(x)=y_0\geq f(x)\;\;\text{für alle  } \;\;x\in\mathbb{D}_f
+\end{align*}
+(ii) $ f $ nimmt in $ x_0 $ sein lokales Minimum $ y_0 $ an, wenn es:\\
+\begin{align*}
+	\varepsilon>0 \;\;\text{gibt mit }\;\;f(x_0)\geq f(x)\;\;\text{für alle }\;\;x\in\mathbb{D}_f\;\;\text{mit }\;\;|x-x_0|<\varepsilon
+\end{align*}
+Beispiel:\\
+\begin{center}
+	Globales Maximum\vspace*{2mm}\\	
+	
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-2);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,4) node[left,yshift=-1em] {$f(x)$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		\draw[thick,color=blue] plot[samples=200, domain=-2:2] 
+		(\x,{-\x*\x +2});
+		\draw[color=blue] (-1.5,2.5) node[right] {\footnotesize $globales Maximum f(x_0)=y_0$};
+		\draw[color=blue] (-0.5,-10pt) node[right] {\footnotesize $x_0=0$};
+		
+		
+		
+		
+	\end{tikzpicture}\\
+\end{center}
+
+\begin{center}
+	Lokales Maximum\vspace*{2mm}\\	
+	
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-2);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,4) node[left,yshift=-1em] {$f(x)$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		\draw[thick,color=blue] plot[samples=200, domain=-4:0] 
+		(\x,{sin(2*\x r)});
+		\draw[thick,color=blue] plot[samples=200, domain=0:3] 
+		(\x,{2*sin(3*\x r)});
+		\draw[color=blue] (-1.5,2.5) node[right] {\footnotesize $lokales Maximum f(x_0)=y_0$};
+		\draw[color=red] (-3,1) node[left] {\footnotesize $x_0-\varepsilon$};
+		\draw[color=red] (-1.8,1) node[right] {\footnotesize $x_0+\varepsilon$};
+		\draw[color=red,thick,dashed] (-3,-1)--(-3,1) ;
+		\draw[color=red,thick,dashed] (-1.8,-1)--(-1.8,1) ;
+		\draw[color=red,thick,dashed] (-2.4,-1)--(-2.4,1) ;
+		\draw[color=red] (-2.4,1.2) node {\footnotesize $x_0$};
+	\end{tikzpicture}\\
+\end{center}
+Analog definiert man globales und lokales Minimum.\\
+\begin{center}
+	
+	
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-3);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-3) -- (0,4) node[left,yshift=-1em] {$f(x)$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		\draw[thick,color=blue] plot[samples=200, domain=-4:0] 
+		(\x,{sin(2*\x r)});
+		\draw[thick,color=blue] plot[samples=200, domain=0:3] 
+		(\x,{2*sin(3*\x r)});
+		\draw[color=red] (-2.4,-1.2) node {\footnotesize $lokale \; Minima$};
+		\draw[color=red] (-2.4,1.2) node {\footnotesize $lokales\; Maximum$};
+		\draw[color=red] (1.8,2.5) node {\footnotesize $globale\; Maxima$};
+		\draw[color=red] (2,-2.7) node {\footnotesize $globales\; Minimum$};
+	\end{tikzpicture}\\
+\end{center}
+\begin{center}
+	
+	kein globales Maximum\\
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-3);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-3) -- (0,4) node[left,yshift=-1em] {$f(x)$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		\draw[thick,color=blue] plot[samples=200, domain=-2.85:-1.45] 
+		(\x,{-3*\x -4.6)});
+		\draw[thick,color=blue] plot[samples=200, domain=-1.5:0] 
+		(\x,{sin(2*\x r)});
+		\draw[thick,color=blue] plot[samples=200, domain=0:3] 
+		(\x,{2*sin(3*\x r)});
+		\draw[color=red] (-2.4,-1.2) node {\footnotesize $lokale \; Minima$};
+		%\draw[color=red] (-2.4,1.2) node {\footnotesize $lokales\; Maximum$};
+		\draw[color=red] (1.8,2.5) node {\footnotesize $lokale\; Maxima$};
+		\draw[color=red] (2,-2.7) node {\footnotesize $globales\; Minimum$};
+	\end{tikzpicture}\\
+\end{center}
+\begin{center}
+	
+	kein globales Maximum und Minimum\\
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-3);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-3) -- (0,4) node[left,yshift=-1em] {$f(x)$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		%\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		\draw[thick,color=blue] plot[samples=200, domain=-2.85:-1.45] 
+		(\x,{-3*\x -4.6)});
+		\draw[thick,color=blue] plot[samples=200, domain=-1.5:0] 
+		(\x,{sin(2*\x r)});
+		\draw[thick,color=blue] plot[samples=200, domain=0:3] 
+		(\x,{2*sin(3*\x r)});
+		\draw[thick,color=blue] plot[samples=200, domain=3:4] 
+		(\x,{-3*\x +9.9)});
+		\draw[color=red] (-2.4,-1.2) node {\footnotesize $lokales \; Minimum$};
+		%\draw[color=red] (-2.4,1.2) node {\footnotesize $lokales\; Maximum$};
+		\draw[color=red] (1.8,2.5) node {\footnotesize $lokale\; Maxima$};
+		\draw[color=red] (2,-2.7) node {\footnotesize $lokales\; Minimum$};
+	\end{tikzpicture}\\
+\end{center}
+\pagebreak
+
+\begin{center}
+	kein globales bzw. lokales Maximum/Minimum\\	
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-2);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,4) node[left,yshift=-1em] {$f(x)$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		%\draw[thick,color=black] plot[samples=200, domain=2:4] 
+		%(\x,{2}) node[below, xshift=-5em] {$h(x)$};
+		
+		\draw[thick,color=blue] plot[samples=200, domain=-4:4] 
+		(\x,{0.5*\x+0.5}) node[below, xshift=1em]{$f(x)$};
+		
+		
+		
+	\end{tikzpicture}\\
+\end{center}
+\begin{center}
+	jeder Punkt nimmt globales bzw. lokales Max./Min. ein\\	
+	
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-2);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-2) -- (0,4) node[left,yshift=-1em] {$f(x)$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-1}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		\draw[thick,color=blue] plot[samples=200, domain=-4:4] 
+		(\x,{2}) node[below, xshift=-5em] {$f(x)$};
+		
+		
+		
+		
+	\end{tikzpicture}\\
+\end{center}
+\begin{center}
+	\begin{align*}
+		f:[-2,2]\longmapsto[-2,2]\;\;\text{mit }\;\;f(x)=x
+	\end{align*}
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-4);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-4) -- (0,4) node[left,yshift=-1em] {$f(x)$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		
+		
+		\draw[thick,color=blue] plot[samples=200, domain=-2:2] 
+		(\x,{\x}) node[below, xshift=1em]{$f(x)$};
+		
+		\draw[color=red] (-1,-2.7) node {\footnotesize $globales,\;\;lokales\; Minimum$};
+		\draw[color=red] (1.5,2.7) node {\footnotesize $globales,\;\;lokales\; Maximum$};
+	\end{tikzpicture}\\
+\end{center}
+\pagebreak
+\begin{center}
+	\begin{align*}
+		f:]-2,2]\longmapsto\;]-2,2]\;\;\text{mit }\;\;f(x)=x
+	\end{align*}
+	\begin{tikzpicture}
+		
+		% Gitternetzlinien
+		\draw[xstep=1cm, ystep=1cm, very thin, color=lightgray] (-4,4) grid (4,-4);
+		% x-Achse
+		\draw[->] (-4,0) -- (4,0) node[below,xshift=-1em] {$x$}; 
+		%Zahlen auf x-Achse
+		\foreach \x in {-3,...,-1}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		\foreach \x in {1,...,3}
+		\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\x$};
+		% y-Achse 
+		\draw[->] (0,-4) -- (0,4) node[left,yshift=-1em] {$f(x)$};%node[above left]
+		%Zahlen auf y-Achse
+		\foreach \y in {-1,...,-3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		\foreach \y in {1,...,3}
+		\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\y$};
+		%Ursprung
+		\draw[color=black] (0pt,-10pt) node[right] {\footnotesize $0$};
+		
+		
+		
+		\draw[thick,color=blue] plot[samples=200, domain=-2:2] 
+		(\x,{\x}) node[below, xshift=1em]{$f(x)$};
+		
+		\draw[color=red] (0,-2.7) node {\footnotesize $kein\;\; globales,\;\;lokales\; Minimum$};
+		\draw[color=red] (1.5,2.7) node {\footnotesize $globales,\;\;lokales\; Maximum$};
+	\end{tikzpicture}\\
+\end{center}
+
